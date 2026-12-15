@@ -91,4 +91,31 @@ class RecoveryMatchTest {
         assertEquals(3000L, FrameBudget.nextDue(2020L, 2000L))
         assertEquals(4300L, FrameBudget.nextDue(3300L, 2000L))
     }
+
+    @Test fun isolated_conflict_does_not_replace_identity_or_mix_items() {
+        val t = MatchTracker()
+        fun frame(hero: String, ms: Long) = t.observe(listOf(row(hero,
+            listOf(item(name = if (hero == "Layla") "Dagger" else "Blade Armor")))), null, null, ms).players.single()
+        frame("Layla", 1000)
+        val original = frame("Layla", 2000)
+        assertEquals(original, frame("Tigreal", 3000))
+        assertEquals(original.id, frame("Layla", 4000).id)
+        frame("Tigreal", 5000)
+        assertNotEquals(original.id, frame("Tigreal", 6000).id)
+        assertEquals("Blade Armor", frame("Tigreal", 7000).slots.first().item)
+    }
+
+    @Test fun normal_clock_breaks_a_false_restart_sequence() {
+        val t = MatchTracker()
+        val id = t.snapshot(0).matchId
+        listOf(180,181,3,183,5).forEachIndexed { i, s -> t.observeClock(s, i * 1000L) }
+        assertEquals(id, t.snapshot(4000).matchId)
+    }
+
+    @Test fun repeated_slot_indices_cannot_confirm_a_purchase() {
+        val t = MatchTracker()
+        val bad = row(slots = listOf(item(), item(name = "Knife"), item(6)))
+        repeat(2) { t.observe(listOf(bad), null, null, it * 1000L) }
+        assertEquals(SlotState.NOT_OBSERVED, t.snapshot(1000).players.single().slots.first().state)
+    }
 }

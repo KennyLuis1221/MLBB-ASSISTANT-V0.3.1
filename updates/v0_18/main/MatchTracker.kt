@@ -85,6 +85,7 @@ internal class MatchTracker(private val prefix: String = UUID.randomUUID().toStr
     )
 
     private val tracks = mutableListOf<Track>()
+    private val replacements = mutableMapOf<Int, Pair<String, Long>>()
     private var ownId = RepeatedField<Int>(FIELD_TTL_MS)
     private var clock = RepeatedField<Int>(15_000L)
     private var rollback = RepeatedField<Int>(5_000L)
@@ -100,6 +101,7 @@ internal class MatchTracker(private val prefix: String = UUID.randomUUID().toStr
 
     fun reset() {
         tracks.clear()
+        replacements.clear()
         ownId = RepeatedField(FIELD_TTL_MS)
         clock = RepeatedField(15_000L)
         rollback = RepeatedField(5_000L)
@@ -119,6 +121,7 @@ internal class MatchTracker(private val prefix: String = UUID.randomUUID().toStr
             if (rollback.current(at) == null) return
             reset()
         }
+        rollback.observe(null, at)
         clock.observe(seconds, at) { a, b -> b - a in 0..8 }
     }
 
@@ -146,7 +149,21 @@ internal class MatchTracker(private val prefix: String = UUID.randomUUID().toStr
             }
             if (key !in duplicateKeys && found != null && claimed.add(found)) assignments[reading] = found
         }
+        // Keep the old track untouched while a conflicting portrait is unconfirmed.
+        val pending = replacements.toMap()
+        replacements.clear()
         for (reading in rows.filter { it !in assignments }) {
+            val occupant = tracks.singleOrNull {
+                it !in claimed && it.side == reading.side && it.row == reading.row
+            }
+            val known = occupant?.hero?.current(at)?.value
+            if (occupant != null && known != null && reading.hero != null && reading.hero != known) {
+                val previous = pending[occupant.id]
+                if (previous == null || previous.first != reading.hero || at - previous.second > 5000L) {
+                    replacements[occupant.id] = reading.hero to at
+                    continue
+                }
+            }
             val existing = tracks.filter { it !in claimed && it.side == reading.side && it.row == reading.row }
                 .filter { it.hero.current(at)?.value?.let { old -> reading.hero == null || old == reading.hero } != false }
                 .maxByOrNull { it.seenAt }
@@ -169,11 +186,13 @@ internal class MatchTracker(private val prefix: String = UUID.randomUUID().toStr
             track.kda.observe(reading.kda, at)
             track.level.observe(reading.level, at)
             track.readings = reading.slots
-            for (slot in reading.slots) {
+            for ((index, samples) in reading.slots.groupBy { it.index }) {
+                if (index !in track.slots.indices) continue
+                val slot = samples.singleOrNull() ?: continue
                 val field = track.slots[slot.index]
                 val before = field.current(at)?.value
                 val value = when (slot.state) {
-                    SlotState.ITEM_CANDIDATE, SlotState.ITEM_CONFIRMED -> SlotValue(SlotState.ITEM_CONFIRMED, slot.item)
+                    SlotState.ITEM_CANDIDATE, SlotState.ITEM_CONFIRMED -> slot.item?.takeIf { it.isNotBlank() }?.let { SlotValue(SlotState.ITEM_CONFIRMED, it) }
                     SlotState.EMPTY_CONFIRMED -> SlotValue(SlotState.EMPTY_CONFIRMED, null)
                     else -> null
                 }
@@ -206,7 +225,11 @@ internal class MatchTracker(private val prefix: String = UUID.randomUUID().toStr
                 val confirmed = field.current(at)
                 val raw = track.readings.singleOrNull { it.index == index }
                 if (confirmed == null) raw?.copy(
-                    state = if (raw.state == SlotState.EMPTY_CONFIRMED) SlotState.UNREADABLE else raw.state,
+                    state = when (raw.state) {
+                        SlotState.EMPTY_CONFIRMED -> SlotState.UNREADABLE
+                        SlotState.ITEM_CONFIRMED -> SlotState.ITEM_CANDIDATE
+                        else -> raw.state
+                    },
                     observedAt = track.seenAt
                 ) ?: SlotObservation(index, SlotState.NOT_OBSERVED) else SlotObservation(
                     index, confirmed.value.state, confirmed.value.item, raw?.distance, raw?.margin,
