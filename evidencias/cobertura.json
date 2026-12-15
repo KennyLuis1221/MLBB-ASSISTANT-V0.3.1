@@ -1,0 +1,704 @@
+{
+  "data": "2026-12-14",
+  "patch_revisado_parcialmente": "2.2.23",
+  "herois_catalogo": 133,
+  "herois_referenciados": 133,
+  "itens_catalogo": 102,
+  "rotulos_item": 90,
+  "alias": {
+    "Athena's Shield": "Valkyrie's Shield"
+  },
+  "herois_sem_referencia": [],
+  "hero_ref_fora_catalogo": [],
+  "item_ref_fora_catalogo": [],
+  "itens": [
+    {
+      "nome": "Antique Cuirass",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Arcane Boots",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Ares Belt",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Azure Blade",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Berserker's Fury",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Black Ice Shield",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Blade Armor",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Blade of Despair",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Blade of the Heptaseas",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Blood Wings",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Bloodlust Axe",
+      "grupo": "legado",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Book of Sages",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Boots",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Brute Force Breastplate",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Bud of Hope",
+      "grupo": "especial_ou_legado_a_confirmar",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Calamity Reaper",
+      "grupo": "legado",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Chastise Pauldron",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Clock of Destiny",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Concentrated Energy",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Corrosion Scythe",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Cursed Helmet",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Dagger",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Demon Hunter Sword",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Demon Shoes",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Divine Glaive",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Dominance Ice",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Dreadnaught Armor",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Elegant Gem",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Enchanted Talisman",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Endless Battle",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Exotic Veil",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Expert Gloves",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Feather of Heaven",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Flask of the Oasis",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Fleeting Time",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Flower of Hope",
+      "grupo": "especial_ou_legado_a_confirmar",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Fury Hammer",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Genius Wand",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Glowing Wand",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Golden Staff",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Great Dragon Spear",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Guardian Helmet",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Haas' Claws",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Healing Necklace",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Hero's Ring",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Holy Crystal",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Hunter Strike",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Ice Queen Wand",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Immortality",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Iron Hunting Bow",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Javelin",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Knife",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Lantern of Hope",
+      "grupo": "especial_ou_legado_a_confirmar",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Leather Jerkin",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Legion Sword",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Lightning Truncheon",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Magic Blade",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Magic Necklace",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Magic Potion",
+      "grupo": "legado",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Magic Resist Cloak",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Magic Shoes",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Magic Wand",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Malefic Gun",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Malefic Roar",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Molten Essence",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Mystery Codex",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Mystic Container",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Necklace of Durance",
+      "grupo": "legado",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Ogre Tomahawk",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Oracle",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Power Crystal",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Power Potion",
+      "grupo": "legado",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Queen's Wings",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Radiant Armor",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Rapid Boots",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Regular Spear",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Rock Potion",
+      "grupo": "legado",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Rogue Meteor",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Rose Gold Meteor",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Scarlet Phantom",
+      "grupo": "legado",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Sea Halberd",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Shadow Twinblades",
+      "grupo": "legado",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Shimmering Lantern",
+      "grupo": "especial_ou_legado_a_confirmar",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Silence Robe",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Sky Piercer",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Starlium Scythe",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Steel Legplates",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Swift Boots",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Swift Crossbow",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Thunder Belt",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Tome of Evil",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Tough Boots",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Twilight Armor",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Valkyrie's Shield",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Vampire Mallet",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Vitality Crystal",
+      "grupo": "loja_referencia",
+      "tipo": "componente",
+      "referencia_visual": true
+    },
+    {
+      "nome": "War Axe",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Warrior Boots",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Wind of Nature",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Windtalker",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Winter Crown",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    },
+    {
+      "nome": "Wishing Lantern",
+      "grupo": "loja_referencia",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": true
+    }
+  ],
+  "itens_sem_referencia": [
+    {
+      "nome": "Bloodlust Axe",
+      "grupo": "legado",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Bud of Hope",
+      "grupo": "especial_ou_legado_a_confirmar",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Calamity Reaper",
+      "grupo": "legado",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Flower of Hope",
+      "grupo": "especial_ou_legado_a_confirmar",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Lantern of Hope",
+      "grupo": "especial_ou_legado_a_confirmar",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Magic Potion",
+      "grupo": "legado",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Necklace of Durance",
+      "grupo": "legado",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Power Potion",
+      "grupo": "legado",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Rock Potion",
+      "grupo": "legado",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Scarlet Phantom",
+      "grupo": "legado",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Shadow Twinblades",
+      "grupo": "legado",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    },
+    {
+      "nome": "Shimmering Lantern",
+      "grupo": "especial_ou_legado_a_confirmar",
+      "tipo": "equipamento_final_ou_especial",
+      "referencia_visual": false
+    }
+  ],
+  "loja_sem_referencia": [],
+  "cobertura_todos_modos_certificada": false
+}
