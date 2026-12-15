@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="panel_unknown_hero">Não identificado</string>
+    <string name="panel_next_purchase">PRÓXIMA COMPRA RECOMENDADA</string>
+    <string name="panel_waiting_reading">Aguardando leitura atual</string>
+    <string name="panel_no_observation">sem observação</string>
+    <string name="panel_age_seconds">%1$ds</string>
+    <string name="panel_frame_age">Quadros: %1$d  •  Última leitura: %2$s</string>
+    <string name="panel_match_time">%1$s  •  Tempo %2$s</string>
+    <string name="panel_estimated_time">%1$s (estimado)</string>
+</resources>

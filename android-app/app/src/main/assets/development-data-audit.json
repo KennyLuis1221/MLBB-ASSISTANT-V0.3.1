@@ -1,0 +1,285 @@
+{
+  "date": "2026-11-23",
+  "sha256": "ab996854f853d910d41b63a615f97cb915b784787859fe26f696464afed99be2",
+  "rows": {
+    "V": 1,
+    "H": 133,
+    "S": 532,
+    "I": 102,
+    "C": 9444,
+    "Y": 4788,
+    "B": 3883,
+    "D": 532,
+    "E": 102,
+    "Q": 266
+  },
+  "missing_attributes": {
+    "Vale": [
+      "magic_def15"
+    ],
+    "Zetian": [
+      "physical_atk15"
+    ]
+  },
+  "unlinked_combo_steps": [
+    {
+      "hero": "Beatrix",
+      "combo": "teamfight",
+      "step": "Bennett's Rage"
+    },
+    {
+      "hero": "Beatrix",
+      "combo": "teamfight",
+      "step": "Nibiru's Passion"
+    },
+    {
+      "hero": "Edith",
+      "combo": "teamfight",
+      "step": "Lightning Bolt"
+    },
+    {
+      "hero": "Edith",
+      "combo": "teamfight",
+      "step": "Divine Retribution"
+    },
+    {
+      "hero": "Fredrinn",
+      "combo": "teamfight",
+      "step": "Appraiser's Wrath"
+    },
+    {
+      "hero": "Guinevere",
+      "combo": "teamfight",
+      "step": "@UNKNOWN"
+    },
+    {
+      "hero": "Hanzo",
+      "combo": "laning",
+      "step": "Forbidden Ninjutsu: Black Mist"
+    },
+    {
+      "hero": "Hanzo",
+      "combo": "laning",
+      "step": "Forbidden Ninjutsu: Soul Snatch"
+    },
+    {
+      "hero": "Hanzo",
+      "combo": "teamfight",
+      "step": "Forbidden Ninjutsu: Black Mist"
+    },
+    {
+      "hero": "Hanzo",
+      "combo": "teamfight",
+      "step": "Forbidden Ninjutsu: Soul Snatch"
+    },
+    {
+      "hero": "Hirara",
+      "combo": "teamfight",
+      "step": "Infernal Torrent"
+    },
+    {
+      "hero": "Hirara",
+      "combo": "teamfight",
+      "step": "Falling Maple"
+    },
+    {
+      "hero": "Hirara",
+      "combo": "",
+      "step": "Infernal Torrent"
+    },
+    {
+      "hero": "Hirara",
+      "combo": "",
+      "step": "Falling Maple"
+    },
+    {
+      "hero": "Julian",
+      "combo": "laning",
+      "step": "Enhanced Scythe"
+    },
+    {
+      "hero": "Julian",
+      "combo": "teamfight",
+      "step": "Enhanced Chain"
+    },
+    {
+      "hero": "Lapu-Lapu",
+      "combo": "teamfight",
+      "step": "Raging Slash"
+    },
+    {
+      "hero": "Lapu-Lapu",
+      "combo": "teamfight",
+      "step": "Storm Sword"
+    },
+    {
+      "hero": "Lapu-Lapu",
+      "combo": "teamfight",
+      "step": "Land Shaker"
+    },
+    {
+      "hero": "Lukas",
+      "combo": "teamfight",
+      "step": "Shockwave Blast"
+    },
+    {
+      "hero": "Lunox",
+      "combo": "laning",
+      "step": "Cosmic Fission"
+    },
+    {
+      "hero": "Lunox",
+      "combo": "teamfight",
+      "step": "Cosmic Fission"
+    },
+    {
+      "hero": "Lunox",
+      "combo": "teamfight",
+      "step": "Power of Chaos: Darkening"
+    },
+    {
+      "hero": "Lunox",
+      "combo": "teamfight",
+      "step": "Power of Order: Brilliance"
+    },
+    {
+      "hero": "Pharsa",
+      "combo": "teamfight",
+      "step": "Wings by Wings"
+    },
+    {
+      "hero": "Popol and Kupa",
+      "combo": "laning",
+      "step": "Popol's Surprise"
+    },
+    {
+      "hero": "Popol and Kupa",
+      "combo": "teamfight",
+      "step": "Popol's Surprise"
+    },
+    {
+      "hero": "Roger",
+      "combo": "laning",
+      "step": "Bloodthirsty Howl"
+    },
+    {
+      "hero": "Roger",
+      "combo": "laning",
+      "step": "Lycan Pounce"
+    },
+    {
+      "hero": "Roger",
+      "combo": "teamfight",
+      "step": "Bloodthirsty Howl"
+    },
+    {
+      "hero": "Roger",
+      "combo": "teamfight",
+      "step": "Lycan Pounce"
+    },
+    {
+      "hero": "Selena",
+      "combo": "teamfight",
+      "step": "Garotte"
+    },
+    {
+      "hero": "Selena",
+      "combo": "teamfight",
+      "step": "Soul Eater"
+    },
+    {
+      "hero": "Selena",
+      "combo": "teamfight",
+      "step": "Garotte"
+    },
+    {
+      "hero": "Sun",
+      "combo": "laning",
+      "step": "Instantaneous Move"
+    },
+    {
+      "hero": "Sun",
+      "combo": "teamfight",
+      "step": "Instantaneous Move"
+    },
+    {
+      "hero": "Yin",
+      "combo": "teamfight",
+      "step": "Frenzy Strike"
+    },
+    {
+      "hero": "Yu Zhong",
+      "combo": "laning",
+      "step": "Furious Dive"
+    },
+    {
+      "hero": "Yu Zhong",
+      "combo": "teamfight",
+      "step": "Furious Dive"
+    },
+    {
+      "hero": "Zhask",
+      "combo": "laning",
+      "step": "Hive Clones"
+    },
+    {
+      "hero": "Zhask",
+      "combo": "teamfight",
+      "step": "Hive Clones"
+    }
+  ],
+  "counter_coverage": {
+    "all": {
+      "measured_pairs": 1155,
+      "unmeasured_pairs": 7623
+    },
+    "epic": {
+      "measured_pairs": 1266,
+      "unmeasured_pairs": 7512
+    },
+    "legend": {
+      "measured_pairs": 1186,
+      "unmeasured_pairs": 7592
+    },
+    "mythic": {
+      "measured_pairs": 1174,
+      "unmeasured_pairs": 7604
+    },
+    "honor": {
+      "measured_pairs": 1160,
+      "unmeasured_pairs": 7618
+    },
+    "glory": {
+      "measured_pairs": 1135,
+      "unmeasured_pairs": 7643
+    }
+  },
+  "synergy_coverage": {
+    "all": {
+      "measured_pairs": 598,
+      "unmeasured_pairs": 8180
+    },
+    "epic": {
+      "measured_pairs": 677,
+      "unmeasured_pairs": 8101
+    },
+    "legend": {
+      "measured_pairs": 634,
+      "unmeasured_pairs": 8144
+    },
+    "mythic": {
+      "measured_pairs": 613,
+      "unmeasured_pairs": 8165
+    },
+    "honor": {
+      "measured_pairs": 598,
+      "unmeasured_pairs": 8180
+    },
+    "glory": {
+      "measured_pairs": 609,
+      "unmeasured_pairs": 8169
+    }
+  },
+  "release_ready": false,
+  "reason": "Structural audit only; no full per-skill/per-effect oracle, no patch verification, no real independent capture corpus, no approved Android/device checks."
+}

@@ -1,0 +1,215 @@
+package com.mlbb.assistant
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.os.SystemClock
+import com.google.android.gms.tasks.Task
+import com.google.android.gms.tasks.Tasks
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.Text
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import java.util.concurrent.TimeUnit
+import kotlin.math.abs
+
+/** The same analyzer accepts live frames and local authorized replay sequences. */
+class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
+    private val dataset = CatalogStorage.load(context)
+    private val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+    private var ocrLimit = 1920
+    private var scaleX = 1f
+    private var scaleY = 1f
+
+    private fun frameBox(box: android.graphics.Rect?) = box?.let {
+        android.graphics.Rect((it.left * scaleX).toInt(), (it.top * scaleY).toInt(),
+            (it.right * scaleX).toInt(), (it.bottom * scaleY).toInt())
+    }
+
+    private var ocrTask: Task<Text>? = null
+    private val matcher = DetailedMatcher(context)
+    private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    private val match = if (replay) MatchTracker("replay") else MatchTracker()
+    private val boardLayout = BoardCalibration.decode(prefs.getString("board_calibration", null))
+    private val levelProfile = boardLayout?.let { Fields15.decode(prefs.getString("levels_calibration", null), it) }
+    private val cashProfile = Fields15.decode(prefs.getString("budget_calibration", null))
+    private var cash = RepeatedField<Int>(7_000L)
+    private var frames = 0
+    private var phase = ScreenEvidence.UNKNOWN
+    private var cached: Pair<StrategicEngine.State, StrategicEngine.Result>? = null
+
+    internal fun reset() {
+        match.reset()
+        cash = RepeatedField(7_000L)
+        cached = null
+        phase = ScreenEvidence.UNKNOWN
+    }
+
+    fun analyze(bitmap: Bitmap, heroHint: String, now: Long = SystemClock.elapsedRealtime()): AnalysisResult {
+        frames++
+        if (!FrameContent.hasDetail(bitmap)) return failure("Quadro sem detalhes")
+        return try { analyzeValid(bitmap, heroHint, now) }
+        catch (error: Exception) { failure("Falha de leitura: " + error.javaClass.simpleName) }
+    }
+
+    private fun analyzeValid(b: Bitmap, heroHint: String, now: Long): AnalysisResult {
+        val recognized = runCatching { readText(b) }
+        val lines = recognized.getOrNull()?.textBlocks.orEmpty().flatMap { it.lines }
+        val tokens = lines.flatMap { it.elements }
+        val ocrError = recognized.exceptionOrNull()?.javaClass?.simpleName
+        val summary = if (ocrError == null) "${lines.size} linhas • ${tokens.size} elementos" else "Falha OCR ($ocrError)"
+        val screen = ScreenEvidence.classify(lines.map { it.text })
+        val boundary = screen in setOf(ScreenEvidence.POST_MATCH, ScreenEvidence.DRAFT, ScreenEvidence.LOADING)
+        if (boundary && screen != phase) reset()
+        if (screen != ScreenEvidence.UNKNOWN) phase = screen
+        if (boundary) {
+            val picks = if (phase == ScreenEvidence.DRAFT) {
+                val names = lines.mapNotNull { line ->
+                    val x = frameBox(line.boundingBox)?.centerX() ?: return@mapNotNull null
+                    HeroCatalog.find(line.text.trim())?.takeIf { x < b.width * .28 || x > b.width * .72 }
+                }.distinct()
+                Strategy13.draft(prefs.getString("lane_hint", "Selva") ?: "Selva", "", "",
+                    prefs.getString("draft_favorites", "").orEmpty(), names.joinToString(","),
+                    prefs.getString("strategy_rank", "all") ?: "all").take(3)
+            } else emptyList()
+            return AnalysisResult(when (phase) {
+                ScreenEvidence.DRAFT -> "Seleção de personagens"
+                ScreenEvidence.LOADING -> "Carregamento da partida"
+                else -> "Resultado final"
+            }, null, if (picks.isEmpty()) "Aguardando estado da partida" else "Sugestões preliminares de seleção",
+                0, "OCR local", null, 0, 0, summary, draftPicks = picks.map { it.hero },
+                alternatives = picks.map { it.reason }, frameCount = frames, ocrSummary = summary)
+        }
+
+        val timer = tokens.mapNotNull { token ->
+            val bounds = frameBox(token.boundingBox) ?: return@mapNotNull null
+            ObservationParser.clockSeconds(token.text)?.takeIf {
+                bounds.centerY() < b.height * .24 && bounds.centerX() in (b.width / 4)..(b.width * 3 / 4)
+            }
+        }.distinct().singleOrNull()
+        if (timer != null && screen !in setOf(ScreenEvidence.SHOP, ScreenEvidence.INVENTORY)) match.observeClock(timer, now)
+
+        val anchors = tokens.mapNotNull { token ->
+            val bounds = frameBox(token.boundingBox) ?: return@mapNotNull null
+            if (ObservationParser.kda(listOf(token.text)) != null)
+                DetailedMatcher.Anchor(bounds.centerX(), bounds.centerY()) else null
+        }
+        val board = if (b.width > b.height && screen !in setOf(ScreenEvidence.SHOP, ScreenEvidence.INVENTORY, ScreenEvidence.DEATH))
+            matcher.board(b, screen == ScreenEvidence.SCOREBOARD, anchors) else DetailedMatcher.Board(emptyList(), 0)
+        fun inBox(box: Fields15.Box) = tokens.filter { el -> frameBox(el.boundingBox)?.let { q ->
+            box.contains(q.centerX().toDouble() / b.width, q.centerY().toDouble() / b.height)
+        } == true }.sortedBy { frameBox(it.boundingBox)?.left ?: 0 }.map { it.text }
+
+        val bySide = board.rows.groupBy { it.side }.mapValues { (_, rows) -> rows.sortedBy { it.index }.map { it.centerY } }
+        val readings = board.rows.map { row ->
+            val region = tokens.filter { el ->
+                val q = frameBox(el.boundingBox) ?: return@filter false
+                (q.centerX() < b.width / 2) == (row.side == 0) &&
+                    RowBounds.includes(bySide.getValue(row.side), row.index, q.centerY(), (b.height * .05).toInt())
+            }.map { it.text }
+            val level = if (board.layout == "layout calibrado" && boardLayout != null &&
+                levelProfile?.compatible(b.width, b.height) == true)
+                levelProfile.levelBox(boardLayout, row.side, row.index)?.let { Fields15.level(inBox(it)) } else null
+            val named = lines.mapNotNull { line ->
+                val q = frameBox(line.boundingBox) ?: return@mapNotNull null
+                if ((q.centerX() < b.width / 2) == (row.side == 0) &&
+                    abs(q.centerX() - row.centerX) < b.width * .10 &&
+                    RowBounds.includes(bySide.getValue(row.side), row.index, q.centerY(), (b.height * .05).toInt()))
+                    HeroCatalog.find(line.text.trim()) else null
+            }.distinct().singleOrNull()
+            val hero = when {
+                row.hero == null -> named
+                named == null || named == row.hero.name -> row.hero.name
+                else -> null
+            }
+            RowReading(row.side, row.index, hero, row.slots, ObservationParser.gold(region),
+                ObservationParser.kda(region), level, row.hero?.distance, row.hero?.margin)
+        }
+        val highlight = matcher.highlight(b, board.rows)?.let { it.side to it.index }
+        val state = match.observe(readings, highlight, HeroCatalog.find(heroHint), now)
+        val own = state.own
+        val players = state.players.map { row ->
+            val confirmedItems = row.slots.filter { it.state == SlotState.ITEM_CONFIRMED && it.item != null }
+            val current = board.rows.firstOrNull { it.side == row.side && it.index == row.row }
+            val hero = row.hero?.value.orEmpty()
+            val side = if (own == null) "Lado ${row.side + 1}" else if (own.side == row.side) "Aliado" else "Inimigo"
+            ObservedPlayer(hero, side, confirmedItems.mapNotNull { it.item },
+                row.gold?.value, row.kda?.value, current?.hero?.takeIf { it.name == hero }?.let { matcher.thumbnail(b, it) },
+                current?.items.orEmpty().mapNotNull { hit ->
+                    if (confirmedItems.any { it.index == hit.slot && it.item == hit.name }) matcher.thumbnail(b, hit)?.let { hit.name to it } else null
+                }.toMap(), row.level?.value,
+                confirmedItems.map { Evidence14.Slot(it.index, it.item, it.distance, it.margin) },
+                row.distance, row.margin, row.side, row.row, row.id, row.slots, row.observedAt,
+                row.hero?.confirmedAt, row.hero?.lastSeenAt, row.gold?.lastSeenAt, row.kda?.lastSeenAt, row.level?.lastSeenAt)
+        }
+
+        val budget = if (screen == ScreenEvidence.SHOP && own != null && cashProfile?.compatible(b.width, b.height) == true)
+            cashProfile.boxes.singleOrNull()?.let { Fields15.budget(inBox(it)) } else null
+        cash.observe(budget, now)
+        val confirmedCash = cash.current(now)?.takeIf { it.lastSeenAt == now && screen == ScreenEvidence.SHOP }?.value
+        val ownPlayer = players.singleOrNull { it.playerId == own?.id }
+        val rivals = players.filter { it.team == "Inimigo" && it.hero.isNotBlank() }
+        fun strategic(p: ObservedPlayer): StrategicEngine.Player {
+            val kda = p.kda?.split("/")?.mapNotNull { it.toIntOrNull() }.orEmpty()
+            return StrategicEngine.Player(p.hero, p.items, p.gold?.toIntOrNull(), kda.getOrNull(0), kda.getOrNull(1), kda.getOrNull(2), p.level)
+        }
+        val complete = ownPlayer?.slots?.let { slots -> slots.size == 6 && slots.all {
+            it.state in setOf(SlotState.ITEM_CONFIRMED, SlotState.EMPTY_CONFIRMED) && now - it.observedAt <= 8_000L
+        } } == true
+        val strategy = StrategicEngine.State(own?.hero?.value, ownPlayer?.items.orEmpty(),
+            rivals.map(::strategic), players.filter { it.team == "Aliado" && it.playerId != own?.id && it.hero.isNotBlank() }.map(::strategic),
+            ownGold = ownPlayer?.gold?.toIntOrNull(), ownLevel = ownPlayer?.level, budget = confirmedCash,
+            minute = state.clock?.substringBefore(":")?.toIntOrNull(), inventoryKnown = complete,
+            lane = prefs.getString("build_lane", null)?.takeUnless { it == "Automática" },
+            rank = prefs.getString("strategy_rank", "all") ?: "all")
+        val advice = cached?.takeIf { it.first == strategy }?.second ?: Strategy13.recommend(strategy).also { cached = strategy to it }
+        val currentBoard = state.boardAt == now && state.players.any { it.observedAt == now }
+        val status = when {
+            currentBoard && own != null -> "Placar • estado atualizado"
+            currentBoard -> "Placar • confirme seu herói se ele não estiver destacado"
+            screen == ScreenEvidence.SCOREBOARD -> "Placar sem estrutura confirmada • confira a calibração"
+            screen == ScreenEvidence.SHOP -> "Loja • " + (confirmedCash?.let { "saldo confirmado $it" } ?: "saldo desconhecido")
+            screen == ScreenEvidence.INVENTORY -> "Inventário"
+            screen == ScreenEvidence.DEATH -> "Tela de morte"
+            else -> "Abra o placar para atualizar jogadores e itens"
+        }
+        val details = listOf(summary, "${matcher.count} referências", "${board.support} retratos", board.layout,
+            state.changes.take(3).joinToString(" • ")).filter { it.isNotBlank() }.joinToString(" • ")
+        val observations = players.sumOf { (if (it.hero.isBlank()) 0 else 1) + it.items.size }
+        return AnalysisResult(status, advice.next, advice.reason, observations,
+            if (own == null) "Herói próprio desconhecido" else if (state.manualOwn) "Seleção manual • linha associada" else "Destaque visual confirmado",
+            own?.hero?.value, rivals.size, rivals.sumOf { it.items.size }, details,
+            players = players, alternatives = advice.alternatives, threatSummary = advice.threat,
+            matchTime = state.clock, observedAt = state.boardAt.coerceAtLeast(0), frameCount = frames,
+            buildPlan = advice.plan, purchaseDetail = advice.purchase.orEmpty(), currentBoard = currentBoard,
+            ocrSummary = summary, localError = ocrError ?: if (dataset == null) "Banco indisponível" else matcher.referenceError,
+            matchId = state.matchId, stateVersion = state.version, ownPlayerId = own?.id,
+            clockEstimated = state.estimatedClock, inventoryComplete = complete,
+            recommendation = advice.recommendation, futureAlternatives = advice.futureAlternatives)
+    }
+
+    private fun readText(frame: Bitmap): Text {
+        check(ocrTask?.isComplete != false) { "OCR ainda ocupado" }
+        val ratio = (ocrLimit.toFloat() / maxOf(frame.width, frame.height)).coerceAtMost(1f)
+        val image = if (ratio == 1f) checkNotNull(frame.copy(Bitmap.Config.ARGB_8888, false))
+            else Bitmap.createScaledBitmap(frame, (frame.width * ratio).toInt().coerceAtLeast(1),
+                (frame.height * ratio).toInt().coerceAtLeast(1), true)
+        scaleX = frame.width.toFloat() / image.width
+        scaleY = frame.height.toFloat() / image.height
+        val task = try { recognizer.process(InputImage.fromBitmap(image, 0)) }
+        catch (error: Exception) { image.recycle(); throw error }
+        ocrTask = task
+        task.addOnCompleteListener({ action -> action.run() }) { image.recycle() }
+        return try {
+            Tasks.await(task, FrameBudget.OCR_MS, TimeUnit.MILLISECONDS)
+        } catch (timeout: java.util.concurrent.TimeoutException) {
+            ocrLimit = (minOf(ocrLimit, maxOf(frame.width, frame.height)) * 2 / 3).coerceAtLeast(720)
+            throw timeout
+        }
+    }
+
+    private fun failure(message: String) = AnalysisResult(message, null, "Sem leitura suficiente.", 0,
+        "Visão local", null, 0, 0, "Verifique o contador de quadros e a permissão de captura.",
+        frameCount = frames, localError = message, frameValid = false)
+
+    fun close() { recognizer.close(); reset() }
+}
