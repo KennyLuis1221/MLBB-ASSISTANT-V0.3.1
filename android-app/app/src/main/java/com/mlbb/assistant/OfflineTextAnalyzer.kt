@@ -68,12 +68,14 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
 
     private fun analyzeValid(b: Bitmap, heroHint: String, now: Long): AnalysisResult {
         val startNs = System.nanoTime()
-        val recognized = runCatching { readText(b) }
+        val busy = ocrTask?.isComplete == false
+        val recognized = runCatching { if (busy) null else readText(b) }
         val ocrNs = System.nanoTime()
         val lines = recognized.getOrNull()?.textBlocks.orEmpty().flatMap { it.lines }
         val tokens = lines.flatMap { it.elements }
         val ocrError = recognized.exceptionOrNull()?.javaClass?.simpleName
-        val summary = if(lateLabel!=null) "Rótulo reconferido no quadro • OCR anterior ${labelAge}ms"
+        if (busy) lateLabel = null
+        val summary = if (busy) "OCR em processamento" else if(lateLabel!=null) "Rótulo reconferido no quadro • OCR anterior ${labelAge}ms"
             else if (ocrError == null) "${lines.size} linhas • ${tokens.size} elementos" else "Falha OCR ($ocrError)"
         val screen = lateLabel ?: ScreenEvidence.classify(lines.map { it.text })
         val boundary = screen in setOf(ScreenEvidence.POST_MATCH, ScreenEvidence.DRAFT, ScreenEvidence.LOADING)
@@ -278,7 +280,6 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
             lateLabel=recheck(frame,last,old)
             if(lateLabel!=null)return null
         }
-        check(ocrTask?.isComplete != false) { "OCR ainda ocupado" }
         val ratio = (ocrLimit.toFloat() / maxOf(frame.width, frame.height)).coerceAtMost(1f)
         val image = if (ratio == 1f) checkNotNull(frame.copy(Bitmap.Config.ARGB_8888, false))
             else Bitmap.createScaledBitmap(frame, (frame.width * ratio).toInt().coerceAtLeast(1),

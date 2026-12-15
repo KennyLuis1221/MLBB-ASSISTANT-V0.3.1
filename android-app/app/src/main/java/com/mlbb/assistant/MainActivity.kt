@@ -680,8 +680,10 @@ class MainActivity : Activity() {
                 .putExtra(ProjectionService.EXTRA_RESULT_CODE, resultCode)
                 .putExtra(ProjectionService.EXTRA_RESULT_DATA, data)
             startForegroundService(intent)
-            toast("Captura autorizada. Iniciando MLBB.")
             val pkg=prefs.getString("game_package","com.mobile.legends")?:"com.mobile.legends"
+            // The foreground application can itself be the authorized projection source.
+            if (pkg == packageName) return
+            toast("Captura autorizada. Iniciando MLBB.")
             val launch=packageManager.getLaunchIntentForPackage(pkg)
             if(launch!=null)startActivity(launch) else toast("Abra o MLBB manualmente.")
         } else if (requestCode == requestProjection) {

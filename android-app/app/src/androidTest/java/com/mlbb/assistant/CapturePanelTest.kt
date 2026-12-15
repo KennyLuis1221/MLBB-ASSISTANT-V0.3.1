@@ -90,6 +90,7 @@ class CapturePanelTest {
                 var pulse = false
                 await("OCR da projeção e resultado no painel compacto") {
                     main {
+                        check(board.isShown && board.isAttachedToWindow) { "Tela de referência fora de foco" }
                         pulse = !pulse
                         board.background = android.graphics.drawable.GradientDrawable(
                             android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM,
