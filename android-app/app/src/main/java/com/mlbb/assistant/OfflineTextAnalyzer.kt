@@ -33,6 +33,11 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
             (it.right * scaleX).toInt(), (it.bottom * scaleY).toInt())
     }
 
+    private data class Pending(val width:Int,val height:Int,val sourceW:Int,val sourceH:Int,
+                               val pixels:ByteArray,val started:Long)
+    private var pending:Pending?=null
+    private var lateLabel:ScreenEvidence?=null
+    private var labelAge=0L
     private var ocrTask: Task<Text>? = null
     private val matcher = DetailedMatcher(context)
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
@@ -46,6 +51,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
     private var cached: Pair<StrategicEngine.State, StrategicEngine.Result>? = null
 
     internal fun reset() {
+        pending=null
         match.reset()
         cash = RepeatedField(7_000L)
         cached = null
@@ -67,8 +73,9 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         val lines = recognized.getOrNull()?.textBlocks.orEmpty().flatMap { it.lines }
         val tokens = lines.flatMap { it.elements }
         val ocrError = recognized.exceptionOrNull()?.javaClass?.simpleName
-        val summary = if (ocrError == null) "${lines.size} linhas • ${tokens.size} elementos" else "Falha OCR ($ocrError)"
-        val screen = ScreenEvidence.classify(lines.map { it.text })
+        val summary = if(lateLabel!=null) "Rótulo reconferido no quadro • OCR anterior ${labelAge}ms"
+            else if (ocrError == null) "${lines.size} linhas • ${tokens.size} elementos" else "Falha OCR ($ocrError)"
+        val screen = lateLabel ?: ScreenEvidence.classify(lines.map { it.text })
         val boundary = screen in setOf(ScreenEvidence.POST_MATCH, ScreenEvidence.DRAFT, ScreenEvidence.LOADING)
         if (boundary && screen != phase) reset()
         if (screen != ScreenEvidence.UNKNOWN) phase = screen
@@ -233,7 +240,44 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
             recommendation = advice.recommendation)
     }
 
-    private fun readText(frame: Bitmap): Text {
+    private fun gray(b:Bitmap):ByteArray {
+        val row=IntArray(b.width)
+        val result=ByteArray(b.width*b.height)
+        for(y in 0 until b.height){
+            b.getPixels(row,0,b.width,0,y,b.width,1)
+            for(x in row.indices){
+                val rgb=row[x]
+                result[y*b.width+x]=(((rgb shr 16 and 255)*3+(rgb shr 8 and 255)*6+(rgb and 255))/10).toByte()
+            }
+        }
+        return result
+    }
+
+    private fun recheck(frame:Bitmap, task:Task<Text>, old:Pending):ScreenEvidence? {
+        if(!task.isSuccessful || frame.width!=old.sourceW || frame.height!=old.sourceH) return null
+        labelAge=SystemClock.elapsedRealtime()-old.started
+        val labels=task.result.textBlocks.flatMap { it.lines }.mapNotNull { line ->
+            val type=ScreenEvidence.classify(listOf(line.text))
+            val bounds=line.boundingBox ?: return@mapNotNull null
+            if(type in StableLabel.accepted) type to bounds else null
+        }
+        if(labels.isEmpty())return null
+        val scaled=Bitmap.createScaledBitmap(frame,old.width,old.height,true)
+        val current=try { gray(scaled) } finally { if(scaled!==frame)scaled.recycle() }
+        return labels.filter { (_,r) ->
+            StableLabel.matches(old.pixels,current,old.width,r.left,r.top,r.right,r.bottom)
+        }.map{it.first}.distinct().singleOrNull()
+    }
+
+    private fun readText(frame: Bitmap): Text? {
+        lateLabel=null
+        val last=ocrTask
+        val old=pending
+        if(last!=null && last.isComplete && old!=null){
+            pending=null
+            lateLabel=recheck(frame,last,old)
+            if(lateLabel!=null)return null
+        }
         check(ocrTask?.isComplete != false) { "OCR ainda ocupado" }
         val ratio = (ocrLimit.toFloat() / maxOf(frame.width, frame.height)).coerceAtMost(1f)
         val image = if (ratio == 1f) checkNotNull(frame.copy(Bitmap.Config.ARGB_8888, false))
@@ -241,15 +285,19 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
                 (frame.height * ratio).toInt().coerceAtLeast(1), true)
         scaleX = frame.width.toFloat() / image.width
         scaleY = frame.height.toFloat() / image.height
+        val started=SystemClock.elapsedRealtime()
         val task = try { recognizer.process(InputImage.fromBitmap(image, 0)) }
         catch (error: Exception) { image.recycle(); throw error }
         ocrTask = task
-        task.addOnCompleteListener({ action -> action.run() }) { image.recycle() }
+
         return try {
             Tasks.await(task, FrameBudget.OCR_MS, TimeUnit.MILLISECONDS)
         } catch (timeout: java.util.concurrent.TimeoutException) {
-            ocrLimit = (minOf(ocrLimit, maxOf(frame.width, frame.height)) * 2 / 3).coerceAtLeast(720)
+            pending=Pending(image.width,image.height,frame.width,frame.height,gray(image),started)
+            ocrLimit = (minOf(ocrLimit, maxOf(frame.width, frame.height)) * 2 / 3).coerceAtLeast(480)
             throw timeout
+        } finally {
+            task.addOnCompleteListener({ action -> action.run() }) { image.recycle() }
         }
     }
 
