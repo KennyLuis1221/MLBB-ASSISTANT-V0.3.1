@@ -1,3 +1,5 @@
+> Consulte a [validação operacional de 7f50bd8](OPERACIONAL.md) para os resultados atuais. O registro abaixo é histórico.
+
 # Situação da recuperação
 
 A **0.18.0 de validação** está na branch `codex/mlbb-recuperacao-v3`, sobre a referência `1a08dde`. A aprovação operacional está pendente de Android físico, corpus visual autorizado e cobertura dos detectores restantes.

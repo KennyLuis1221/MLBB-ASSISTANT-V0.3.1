@@ -1,3 +1,5 @@
+> Consulte a [validação operacional de 7f50bd8](OPERACIONAL.md) para os resultados atuais. O registro abaixo é histórico.
+
 # Continuidade
 
 1. Instalar Base e IA de validação nos aparelhos previstos. Registrar instalação, permissões, início e parada da captura, rotação, mudança de foco, retomada e episódio de falha. Validar Base em modo avião e IA com o endpoint publicado. [Procedimento](VALIDACAO_ANDROID.md)

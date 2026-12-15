@@ -1,16 +1,14 @@
-# Relatório de validação Android
+# Android 0.18.0 de validação
 
-As duas variantes usam o mesmo núcleo local. A Base não solicita INTERNET no manifesto mesclado. A IA usa a rede apenas para o complemento quando habilitado. As distribuições de validação usam Android mínimo 29, código de versão 19 e pacotes próprios. O certificado de debug é identificado nos artefatos.
+[Execução 49536044948](https://github.com/KennyLuis1221/MLBB-ASSISTANT-V0.3.1/actions/runs/49536044948) · [Pacote com ambas as edições](https://github.com/KennyLuis1221/MLBB-ASSISTANT-V0.3.1/actions/runs/49536044948/artifacts/16878125031) · [Instalação e ensaio](VALIDACAO_ANDROID.md)
 
-Os testes Kotlin da recuperação passaram com 63 casos em cada edição. Eles cobrem fusão temporal, duplicidades, catálogo, recomendação, orçamento, correção de alternativas e contratos de dados. Lint e integridade dos APKs são registrados pelo GitHub Actions.
+A compilação usa `7f50bd866a544eec1c67237fcddb82addc367d5d`, código de versão 19, API mínima 29, alvo 35. O fluxo atual é development-v023.yml. Commits posteriores de documentação e validação não integram o APK. As fontes Android materializadas localmente foram comparadas recursivamente com o ZIP da execução, sem diferença. Também coincidiram os fontes do servidor, excluídos caches Python.
 
-O ambiente não oferece aparelho Android físico nem USB. A tentativa anterior com emulador Android 15 por CPU não chegou a uma sessão ADB funcional e o ambiente continua sem KVM. Instalação, projeção real, overlay, comportamento em Xiaomi, comunicação APK → Render e ensaio de partida permanecem pendentes. [Procedimento](VALIDACAO_ANDROID.md) · [Testes](TEST_REPORT.md)
+| Edição | Pacote | INTERNET | SHA-256 do APK |
+|---|---|---|---|
+| Base | com.mlbb.assistant.validation | Ausente | `008d0d400e16175bc1152a0bb67b578c5bc9923e3bb761ee8f757efa7b17e123` |
+| IA | com.mlbb.assistant.ia.validation | Presente | `9a868dfbd67a4e00852a7db243543b3c7c59606e9752edfdab578bef073a8cd8` |
 
-## Identificação dos APKs
+Ambos passaram no apksigner com assinatura v2 Android Debug. O SHA-256 do certificado é `1b419ca2be481d163e6e1c03ce21afaefd96bedef80d0d0e736cbc7fa0187851`. O pacote foi baixado e verificado novamente com sha256sum. [Saídas de assinatura, manifesto e hashes](evidencias/operacional/)
 
-| Arquivo | SHA-256 |
-| --- | --- |
-| `MLBB-Base-0.18.0-validacao.apk` | `ad9c32e4a561dca26f1c834eeecc4906a5bb491f992b5c6a266265fc13cee617` |
-| `MLBB-IA-0.18.0-validacao.apk` | `9f048539629e32214a76a95952e7cb97b7b578cd3a07f97ca3357f4e60b6a446` |
-
-O commit dentro dos dois APKs é `f54b658579d7d9e39fa450bc335db0b1413cca63`. A assinatura Android Debug v2 usa o certificado SHA-256 `5d9acccf5acb3fbc2f1b799b5afc6703abbc5318e1cf55f924d013c3fe778502`. Cada versão de validação pode ter um certificado debug diferente. [Execução verificada](https://github.com/KennyLuis1221/MLBB-ASSISTANT-V0.3.1/actions/runs/45419410410)
+Um certificado debug de outra execução pode impedir atualização mesmo com o mesmo identificador. Preserve a instalação existente se houver divergência. Use outro aparelho para o ensaio ou exporte os dados e avalie o impacto antes de remover uma edição antiga. Não houve publicação de release. O link de artefato requer acesso ao GitHub e está sujeito à retenção do Actions.

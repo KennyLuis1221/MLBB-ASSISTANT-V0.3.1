@@ -1,3 +1,5 @@
+> Consulte a [validação operacional de 7f50bd8](OPERACIONAL.md) para os resultados atuais. O registro abaixo é histórico.
+
 # Matriz de rastreabilidade V3
 
 🟢 Verificado no escopo da coluna. 🟡 Parcial ou com validação pendente. 🔴 Ausente ou reprovado.

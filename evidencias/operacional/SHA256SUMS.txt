@@ -1,0 +1,2 @@
+008d0d400e16175bc1152a0bb67b578c5bc9923e3bb761ee8f757efa7b17e123  ./MLBB-Base-0.18.0-validacao.apk
+9a868dfbd67a4e00852a7db243543b3c7c59606e9752edfdab578bef073a8cd8  ./MLBB-IA-0.18.0-validacao.apk

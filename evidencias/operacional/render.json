@@ -1,0 +1,24 @@
+{
+  "health": {
+    "status": "ok",
+    "version": "0.18.0",
+    "strategy": "available",
+    "strategy_contract": 1,
+    "commit": "ad46ce24b6a5751f03bd2e364b63ce9b4cd08857",
+    "vision_verified": false,
+    "provider": "gemini-free-project",
+    "sessions_enabled": true,
+    "templates": 0,
+    "data_patch": "perfis experimentais e fallback por classe; patch não validado"
+  },
+  "post_sem_token": 403,
+  "caso": "server/test_strategy_live.py PAYLOAD",
+  "sessao_http": 200,
+  "sessao_ms": 647,
+  "strategy_http": 200,
+  "strategy_ms": 968,
+  "item": "Malefic Roar",
+  "evidencia": "p1:item_observed:0",
+  "heroi": "Tigreal",
+  "valor": "Blade Armor"
+}

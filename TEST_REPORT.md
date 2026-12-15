@@ -1,3 +1,23 @@
+# Testes de 7f50bd8
+
+[Execução Android](https://github.com/KennyLuis1221/MLBB-ASSISTANT-V0.3.1/actions/runs/49536044948) · [Casos individuais](evidencias/operacional/android.json) · [JUnit Python](evidencias/operacional/backend-tests.xml)
+
+| Ensaio | Resultado | Interpretação |
+|---|---|---|
+| Python materializado | 67 aprovados, 1 pulado | Imagens externas de test_live_v03 ausentes. Não somar as execuções intermediárias |
+| Verificação de diagnóstico | 3 aprovados | Privacidade do resumo, ausência, consistência e máximo de sessão |
+| Kotlin Base e IA | 69 aprovados por edição | Mesmo conjunto em cada variante |
+| Android 10 | 10 aprovados por edição | Emulador API 29 |
+| Android 15 | 10 aprovados por edição | Emulador API 35 |
+| Lint | 0 erros e 21 avisos por edição | 16 SetTextI18n, 2 GradleDependency, 1 OldTargetApi, 1 DataExtractionRules e 1 ViewConstructor |
+| Regressão JVM em dois catálogos | 399 casos por catálogo | Zero violação das três regras verificadas. Em 50 por catálogo não houve indicação de próximo item |
+
+O primeiro ajuste de cache causou uma falha no teste intermittentShortChangesReuseAdviceButCacheExpires em a9668e7. O ajuste seguinte manteve a granularidade exata de ouro inimigo e preservou a reutilização do resultado em pequenas variações aliadas. O teste original e a regressão de ouro inimigo passaram.
+
+Os emuladores projetam uma atividade controlada com consentimento Android. As asserções cobrem captura, pausa, retomada, parada, invalidação, rotação do painel, toque, acessibilidade, posição, minimização e separação de inventários. Não houve MLBB real, rede da edição IA a partir do celular, ensaio de 30 minutos ou dados de Xiaomi.
+
+> Consulte a [validação operacional de 7f50bd8](OPERACIONAL.md) para os resultados atuais. O registro abaixo é histórico.
+
 # Relatório de testes
 
 | Ensaio | Resultado |

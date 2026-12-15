@@ -1,3 +1,5 @@
+> Consulte a [validação operacional de 7f50bd8](OPERACIONAL.md) para os resultados atuais. O registro abaixo é histórico.
+
 # Painel de situação
 
 A aprovação operacional continua pendente. 🟢 indica evidência suficiente para o requisito especificado. 🟡 indica validação parcial ou pendente. 🔴 indica uma capacidade ausente ou reprovada.

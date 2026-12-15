@@ -36,3 +36,9 @@ As causas acima foram identificadas no código. A contribuição de cada uma par
 `Strategy13` recebe o estado consolidado e chama a simulação de receitas, que verifica espaço, consumo de componentes e orçamento. O motor local alimenta ambas as edições. Na edição IA, `CloudEvidence` limita os candidatos e evidencia apenas o estado recente. O backend permite que o provedor escolha um item e cite IDs de evidências. O servidor e o cliente montam a mensagem a partir dos fatos validados.
 
 O painel mantém a vista compacta e a expandida. O diagnóstico registra recepção, descarte, integridade, tentativas de análise, validade dos campos e entrega ao painel separadamente.
+
+## Ajustes em 7f50bd8
+
+O aplicador 0.18 integra contract.patch ao backend antes do ramo exclusivo de Android. operational.patch, evidence.patch e minimize.patch são aplicados depois dos patches históricos e antes da cópia dos arquivos Kotlin adicionais. Os testes usam a árvore resultante. A projeção mantém a geração de captura e a análise lê o mesmo bitmap para OCR e descritores. A fase anterior deixa de impedir a avaliação de um quadro sem texto. A identidade divergente fica em espera por até cinco segundos sem atualizar o inventário antigo. Uma divergência repetida abre uma nova linha, ainda sujeita à confirmação temporal normal. Essa proteção prioriza evitar mistura entre jogadores e pode atrasar uma nova confirmação.
+
+O contrato usa apenas candidatos e informações estruturadas. O cache conserva o ouro exato de inimigos porque o backend pode citar esse valor. O ouro aliado permanece em faixas para pequenas oscilações. A janela de diagnóstico limita a 300 os tempos retidos por etapa. A compilação lê as estatísticas de 23/11. A importação opcional atualiza o catálogo por arquivo atômico após validação do esquema. Consulte a [matriz e os limites](OPERACIONAL.md).

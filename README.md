@@ -1,5 +1,11 @@
 # MLBB Assistant 0.18.0 · validação
 
+[Entrega de validação operacional](OPERACIONAL.md) · [APKs, hash e assinatura](RELATORIO_ANDROID.md) · [Estatísticas opcionais](validacao/README.md)
+[ZIP materializado e documentação atualizada](https://github.com/KennyLuis1221/MLBB-ASSISTANT-V0.3.1/raw/refs/heads/codex/validacao-operacional/entrega/MLBB-7f50bd8-fontes.zip)
+
+
+Toque no cabeçalho para expandir ou recolher. Mantenha pressionado e solte para minimizar. Um toque restaura o compacto. Arraste pelo cabeçalho para reposicionar. O ícone depende de uma imagem do item já observada.
+
 Aplicativo Android para analisar as informações visíveis de Mobile Legends: Bang Bang. A edição Base roda localmente. A edição IA também roda o motor Base e pode consultar um servidor HTTPS compatível que usa Gemini. Ambas exigem Android 10 ou superior.
 
 ## Compilação

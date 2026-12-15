@@ -19,3 +19,9 @@ O Render usa a branch `main`. A publicação manual incluiu apenas o backend. O 
 A chamada real ao provedor usou um caso controlado para verificar transporte, autenticação, contrato e validação de evidência. A comunicação de um APK instalado, o fallback visto no celular, a latência local e a qualidade em partidas reais seguem para o ensaio físico.
 
 [Saúde pública](https://mlbb-assistant-vision.onrender.com/health) · [Commit em produção](https://github.com/KennyLuis1221/MLBB-ASSISTANT-V0.3.1/commit/ad46ce24b6a5751f03bd2e364b63ce9b4cd08857) · [Prazo e diagnóstico](DIAGNOSTICS.md) · [Modelo e plano oficial](https://ai.google.dev/gemini-api/docs/pricing/)
+
+## Nova execução do contrato
+
+[Resultado sanitizado](evidencias/operacional/render.json). O servidor respondeu com 0.18.0, commit ad46ce2 e contrato 1. POST sem credencial retornou 403. O cliente de teste Python abriu sessão em 647 ms e consultou /strategy em 968 ms, ambos HTTP 200. A resposta selecionou Malefic Roar e referenciou Blade Armor de Tigreal, conforme a entrada controlada. A requisição usou apenas campos estruturados do caso PAYLOAD. Uma resposta do endpoint não fornece uma medição de disponibilidade continuada do Gemini.
+
+O servidor ainda informa vision_verified=false e templates=0. A análise visual do app é local. A checagem adicional de consistência entre estados dos slots e inventário em contract.patch passou no backend da branch. Essa mudança não foi implantada em produção. Ainda falta verificar sessão, consentimento, perda de rede, rotação e resposta tardia com o APK instalado.

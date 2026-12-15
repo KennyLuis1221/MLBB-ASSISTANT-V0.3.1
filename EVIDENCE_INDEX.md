@@ -1,3 +1,7 @@
+[Resultados desta versão](TEST_REPORT.md) · [Evidências de 7f50bd8](evidencias/operacional/) · [Execução completa](https://github.com/KennyLuis1221/MLBB-ASSISTANT-V0.3.1/actions/runs/49536044948)
+
+> Consulte a [validação operacional de 7f50bd8](OPERACIONAL.md) para os resultados atuais. O registro abaixo é histórico.
+
 # Índice de evidências
 
 - Referência 0.17.0 com APKs, fonte e testes publicados. [Execução GitHub Actions](https://github.com/KennyLuis1221/MLBB-ASSISTANT-V0.3.1/actions/runs/45410533740)

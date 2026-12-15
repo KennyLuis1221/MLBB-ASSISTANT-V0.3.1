@@ -1,0 +1,1082 @@
+{
+  "tests-base": [
+    {
+      "classe": "com.mlbb.assistant.BoardCalibrationTest",
+      "teste": "validGeometry",
+      "segundos": 0.003,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Audit131Test",
+      "teste": "noImpossibleFirstPurchase",
+      "segundos": 0.38,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Audit131Test",
+      "teste": "exactEconomy",
+      "segundos": 0.38,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Audit131Test",
+      "teste": "matchupsSymmetry",
+      "segundos": 0.286,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Audit131Test",
+      "teste": "rankLane",
+      "segundos": 0.15,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Audit131Test",
+      "teste": "referenceIntegrity",
+      "segundos": 0.099,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Audit131Test",
+      "teste": "manualPlayers",
+      "segundos": 0.084,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.BuildCompare14Test",
+      "teste": "swaps",
+      "segundos": 0.031,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.BuildCompare14Test",
+      "teste": "compare",
+      "segundos": 0.028,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Combat132Test",
+      "teste": "formula",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Combat132Test",
+      "teste": "everyHeroStats",
+      "segundos": 0.031,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Combat132Test",
+      "teste": "attributes",
+      "segundos": 0.042,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Combat132Test",
+      "teste": "teamsAndLoadouts",
+      "segundos": 0.356,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Combat132Test",
+      "teste": "skillEvents",
+      "segundos": 0.114,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Development14Test",
+      "teste": "timeline",
+      "segundos": 0.06,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Development14Test",
+      "teste": "comboCoverage",
+      "segundos": 0.07,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Development14Test",
+      "teste": "loadoutAttributes",
+      "segundos": 0.064,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Development14Test",
+      "teste": "banCandidates",
+      "segundos": 0.107,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Effects16Test",
+      "teste": "targetDependentSkills",
+      "segundos": 0.058,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Effects16Test",
+      "teste": "explicitEffects",
+      "segundos": 0.033,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Evidence14Test",
+      "teste": "stableSlotsAndRepeatedItems",
+      "segundos": 0.002,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Evidence14Test",
+      "teste": "history",
+      "segundos": 0.004,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Fields15Test",
+      "teste": "boxes",
+      "segundos": 0.004,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Fields15Test",
+      "teste": "parse",
+      "segundos": 0.003,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Fields15Test",
+      "teste": "repeats",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.LivePipelineTest",
+      "teste": "intermittentShortChangesReuseAdviceButCacheExpires",
+      "segundos": 0.005,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.LivePipelineTest",
+      "teste": "failureRetainsBaseAndAllowsRetryAfterCooldown",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.LivePipelineTest",
+      "teste": "oneSecondBudgetAlsoPermitsTemporalConfirmation",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.LivePipelineTest",
+      "teste": "remoteConsultationRequiresCurrentScoreboardAndKnownTeams",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.LivePipelineTest",
+      "teste": "localUpdatesContinueWhileRemoteAdviceIsInFlight",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Panel16Test",
+      "teste": "groupsAndCoverage",
+      "segundos": 0.008,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Panel16Test",
+      "teste": "observedThreats",
+      "segundos": 0.029,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "ocr_regions_are_disjoint_and_scheduling_recovers_phase",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "isolated_conflict_does_not_replace_identity_or_mix_items",
+      "segundos": 0.007,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "normal_clock_breaks_a_false_restart_sequence",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "a_row_keeps_items_without_portrait_and_duplicate_heroes_stay_separate",
+      "segundos": 0.002,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "reordering_preserves_player_and_a_partial_frame_preserves_older_rows",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "unreadable_candidate_drop_and_confirmed_empty_have_distinct_meanings",
+      "segundos": 0.007,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "cached_gold_must_match_exactly",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "latency_percentiles_rotate_but_session_maximum_remains",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "replacement_is_confirmed_once_without_removing_old_item_early",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "repeated_slot_indices_cannot_confirm_a_purchase",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "manual_identity_is_distinct_from_highlight",
+      "segundos": 0.003,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "clocks_expire_and_a_confirmed_rollback_starts_new_match",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryRulesTest",
+      "teste": "six_slot_alternatives_only_offer_items_that_consume_a_component",
+      "segundos": 0.087,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryRulesTest",
+      "teste": "documented_patch_numbers_match_the_shared_effect_constants",
+      "segundos": 0.031,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryRulesTest",
+      "teste": "catalog_rejects_negative_price_duplicate_ids_and_cycles",
+      "segundos": 0.195,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryRulesTest",
+      "teste": "budget_is_used_only_with_confirmed_inventory",
+      "segundos": 0.04,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Review081Test",
+      "teste": "inventoryTier",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Review081Test",
+      "teste": "catalogFacts",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Review081Test",
+      "teste": "parsing",
+      "segundos": 0.003,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Review081Test",
+      "teste": "aggregateArmor",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Review081Test",
+      "teste": "aggregateMagic",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Review081Test",
+      "teste": "stalePriceNotAffordability",
+      "segundos": 0.002,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Review081Test",
+      "teste": "individualProfiles",
+      "segundos": 0.004,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "catalogCoverage",
+      "segundos": 0.158,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "noCritWithGoldenStaff",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "magicNotPhysical",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "noDuplicateAntiheal",
+      "segundos": 0.004,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "draftExclusions",
+      "segundos": 0.003,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "missingHero",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "contextualArmor",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "deterministicStress",
+      "segundos": 0.637,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "fullInventory",
+      "segundos": 0.002,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "budgetNotTotalGold",
+      "segundos": 0.002,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "noRepeatAndBootConflict",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Strategy13Test",
+      "teste": "integratedDataAndScenarios",
+      "segundos": 5.807,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Team15Test",
+      "teste": "completeComposition",
+      "segundos": 0.056,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Team15Test",
+      "teste": "assignment",
+      "segundos": 0.023,
+      "estado": "ok"
+    }
+  ],
+  "tests-ia": [
+    {
+      "classe": "com.mlbb.assistant.Audit131Test",
+      "teste": "noImpossibleFirstPurchase",
+      "segundos": 0.494,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Audit131Test",
+      "teste": "exactEconomy",
+      "segundos": 0.34,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Audit131Test",
+      "teste": "matchupsSymmetry",
+      "segundos": 0.242,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Audit131Test",
+      "teste": "rankLane",
+      "segundos": 0.179,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Audit131Test",
+      "teste": "referenceIntegrity",
+      "segundos": 0.085,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Audit131Test",
+      "teste": "manualPlayers",
+      "segundos": 0.03,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.BoardCalibrationTest",
+      "teste": "validGeometry",
+      "segundos": 0.003,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.BuildCompare14Test",
+      "teste": "swaps",
+      "segundos": 0.034,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.BuildCompare14Test",
+      "teste": "compare",
+      "segundos": 0.04,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Combat132Test",
+      "teste": "formula",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Combat132Test",
+      "teste": "everyHeroStats",
+      "segundos": 0.059,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Combat132Test",
+      "teste": "attributes",
+      "segundos": 0.027,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Combat132Test",
+      "teste": "teamsAndLoadouts",
+      "segundos": 0.389,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Combat132Test",
+      "teste": "skillEvents",
+      "segundos": 0.104,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Development14Test",
+      "teste": "timeline",
+      "segundos": 0.061,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Development14Test",
+      "teste": "comboCoverage",
+      "segundos": 0.079,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Development14Test",
+      "teste": "loadoutAttributes",
+      "segundos": 0.075,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Development14Test",
+      "teste": "banCandidates",
+      "segundos": 0.058,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Effects16Test",
+      "teste": "targetDependentSkills",
+      "segundos": 0.039,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Effects16Test",
+      "teste": "explicitEffects",
+      "segundos": 0.053,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Evidence14Test",
+      "teste": "stableSlotsAndRepeatedItems",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Evidence14Test",
+      "teste": "history",
+      "segundos": 0.003,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Fields15Test",
+      "teste": "boxes",
+      "segundos": 0.002,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Fields15Test",
+      "teste": "parse",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Fields15Test",
+      "teste": "repeats",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.LivePipelineTest",
+      "teste": "intermittentShortChangesReuseAdviceButCacheExpires",
+      "segundos": 0.003,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.LivePipelineTest",
+      "teste": "failureRetainsBaseAndAllowsRetryAfterCooldown",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.LivePipelineTest",
+      "teste": "oneSecondBudgetAlsoPermitsTemporalConfirmation",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.LivePipelineTest",
+      "teste": "remoteConsultationRequiresCurrentScoreboardAndKnownTeams",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.LivePipelineTest",
+      "teste": "localUpdatesContinueWhileRemoteAdviceIsInFlight",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Panel16Test",
+      "teste": "groupsAndCoverage",
+      "segundos": 0.004,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Panel16Test",
+      "teste": "observedThreats",
+      "segundos": 0.026,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "ocr_regions_are_disjoint_and_scheduling_recovers_phase",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "isolated_conflict_does_not_replace_identity_or_mix_items",
+      "segundos": 0.01,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "normal_clock_breaks_a_false_restart_sequence",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "a_row_keeps_items_without_portrait_and_duplicate_heroes_stay_separate",
+      "segundos": 0.004,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "reordering_preserves_player_and_a_partial_frame_preserves_older_rows",
+      "segundos": 0.002,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "unreadable_candidate_drop_and_confirmed_empty_have_distinct_meanings",
+      "segundos": 0.012,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "cached_gold_must_match_exactly",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "latency_percentiles_rotate_but_session_maximum_remains",
+      "segundos": 0.002,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "replacement_is_confirmed_once_without_removing_old_item_early",
+      "segundos": 0.007,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "repeated_slot_indices_cannot_confirm_a_purchase",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "manual_identity_is_distinct_from_highlight",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryMatchTest",
+      "teste": "clocks_expire_and_a_confirmed_rollback_starts_new_match",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryRulesTest",
+      "teste": "six_slot_alternatives_only_offer_items_that_consume_a_component",
+      "segundos": 0.16,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryRulesTest",
+      "teste": "documented_patch_numbers_match_the_shared_effect_constants",
+      "segundos": 0.042,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryRulesTest",
+      "teste": "catalog_rejects_negative_price_duplicate_ids_and_cycles",
+      "segundos": 0.128,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.RecoveryRulesTest",
+      "teste": "budget_is_used_only_with_confirmed_inventory",
+      "segundos": 0.053,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Review081Test",
+      "teste": "inventoryTier",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Review081Test",
+      "teste": "catalogFacts",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Review081Test",
+      "teste": "parsing",
+      "segundos": 0.006,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Review081Test",
+      "teste": "aggregateArmor",
+      "segundos": 0.003,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Review081Test",
+      "teste": "aggregateMagic",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Review081Test",
+      "teste": "stalePriceNotAffordability",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Review081Test",
+      "teste": "individualProfiles",
+      "segundos": 0.01,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "catalogCoverage",
+      "segundos": 0.191,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "noCritWithGoldenStaff",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "magicNotPhysical",
+      "segundos": 0.002,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "noDuplicateAntiheal",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "draftExclusions",
+      "segundos": 0.01,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "missingHero",
+      "segundos": 0.0,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "contextualArmor",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "deterministicStress",
+      "segundos": 0.686,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "fullInventory",
+      "segundos": 0.001,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "budgetNotTotalGold",
+      "segundos": 0.002,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.StrategicEngineTest",
+      "teste": "noRepeatAndBootConflict",
+      "segundos": 0.01,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Strategy13Test",
+      "teste": "integratedDataAndScenarios",
+      "segundos": 6.607,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Team15Test",
+      "teste": "completeComposition",
+      "segundos": 0.094,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.Team15Test",
+      "teste": "assignment",
+      "segundos": 0.049,
+      "estado": "ok"
+    }
+  ],
+  "api35-base": [
+    {
+      "classe": "com.mlbb.assistant.CapturePanelTest",
+      "teste": "consentCapturePauseResumeAndStop",
+      "segundos": 14.703,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "opponentInventoryCannotMarkOwnBuildAsPurchased",
+      "segundos": 0.443,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "reattachingDoesNotDuplicateViewsOrCallbacks",
+      "segundos": 0.485,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "minimizeRestoreAndExpand",
+      "segundos": 0.228,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "draggingClampsAtTheEdgeWithoutExpanding",
+      "segundos": 0.302,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "expandedWindowReflowsAfterRotation",
+      "segundos": 1.365,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "interruptedDiagnosticsDiscardCurrentAdvice",
+      "segundos": 0.179,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "compactDraftIndicatorAndTitleFollowTheCurrentReading",
+      "segundos": 0.565,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "expiredReadingCannotReviveAdviceInCompactMode",
+      "segundos": 0.408,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "accessibilityAndTouchToggleTheSameWindowAndControlsWork",
+      "segundos": 0.229,
+      "estado": "ok"
+    }
+  ],
+  "api35-ia": [
+    {
+      "classe": "com.mlbb.assistant.CapturePanelTest",
+      "teste": "consentCapturePauseResumeAndStop",
+      "segundos": 14.193,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "opponentInventoryCannotMarkOwnBuildAsPurchased",
+      "segundos": 0.165,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "reattachingDoesNotDuplicateViewsOrCallbacks",
+      "segundos": 0.376,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "minimizeRestoreAndExpand",
+      "segundos": 0.286,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "draggingClampsAtTheEdgeWithoutExpanding",
+      "segundos": 0.286,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "expandedWindowReflowsAfterRotation",
+      "segundos": 1.646,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "interruptedDiagnosticsDiscardCurrentAdvice",
+      "segundos": 0.208,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "compactDraftIndicatorAndTitleFollowTheCurrentReading",
+      "segundos": 0.595,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "expiredReadingCannotReviveAdviceInCompactMode",
+      "segundos": 0.228,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "accessibilityAndTouchToggleTheSameWindowAndControlsWork",
+      "segundos": 0.211,
+      "estado": "ok"
+    }
+  ],
+  "api29-base": [
+    {
+      "classe": "com.mlbb.assistant.CapturePanelTest",
+      "teste": "consentCapturePauseResumeAndStop",
+      "segundos": 15.899,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "opponentInventoryCannotMarkOwnBuildAsPurchased",
+      "segundos": 0.458,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "reattachingDoesNotDuplicateViewsOrCallbacks",
+      "segundos": 0.418,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "minimizeRestoreAndExpand",
+      "segundos": 0.28,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "draggingClampsAtTheEdgeWithoutExpanding",
+      "segundos": 0.19,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "expandedWindowReflowsAfterRotation",
+      "segundos": 1.268,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "interruptedDiagnosticsDiscardCurrentAdvice",
+      "segundos": 0.204,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "compactDraftIndicatorAndTitleFollowTheCurrentReading",
+      "segundos": 0.325,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "expiredReadingCannotReviveAdviceInCompactMode",
+      "segundos": 0.285,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "accessibilityAndTouchToggleTheSameWindowAndControlsWork",
+      "segundos": 0.183,
+      "estado": "ok"
+    }
+  ],
+  "api29-ia": [
+    {
+      "classe": "com.mlbb.assistant.CapturePanelTest",
+      "teste": "consentCapturePauseResumeAndStop",
+      "segundos": 7.097,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "opponentInventoryCannotMarkOwnBuildAsPurchased",
+      "segundos": 0.486,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "reattachingDoesNotDuplicateViewsOrCallbacks",
+      "segundos": 0.392,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "minimizeRestoreAndExpand",
+      "segundos": 0.326,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "draggingClampsAtTheEdgeWithoutExpanding",
+      "segundos": 0.284,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "expandedWindowReflowsAfterRotation",
+      "segundos": 0.981,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "interruptedDiagnosticsDiscardCurrentAdvice",
+      "segundos": 0.181,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "compactDraftIndicatorAndTitleFollowTheCurrentReading",
+      "segundos": 0.356,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "expiredReadingCannotReviveAdviceInCompactMode",
+      "segundos": 0.428,
+      "estado": "ok"
+    },
+    {
+      "classe": "com.mlbb.assistant.OverlayPanelTest",
+      "teste": "accessibilityAndTouchToggleTheSameWindowAndControlsWork",
+      "segundos": 0.175,
+      "estado": "ok"
+    }
+  ]
+}

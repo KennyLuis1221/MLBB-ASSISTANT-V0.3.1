@@ -24,7 +24,7 @@ O diagnóstico copia apenas campos selecionados. A exportação exclui imagens, 
 Acesse Diagnóstico da captura e exporte um JSON após cada cenário. A partir da raiz do código entregue, execute em Python 3.
 
 ```sh
-python3 validacao/conferir.py mlbb-diagnostico.json --commit $(cat COMMIT.txt)
+python3 validacao/conferir.py mlbb-diagnostico.json --commit 7f50bd866a544eec1c67237fcddb82addc367d5d
 ```
 
 O resumo separa processamento, publicação, intervalo entre tentativas, entrega confirmada pelo Android e resultados expirados. Cada janela registra n e percentis p50, p95 e p99 pelo posto mais próximo superior nas últimas 300 amostras. O máximo cobre a sessão inteira. A entrega mede submissão de quadro pelo Android. A janela de publicação inclui apenas leituras aceitas. Verifique os descartes e entregas sem medição antes de interpretar percentis. Usar somente o p95 pode esconder congelamentos. A ausência de alertas não aprova uma sessão.

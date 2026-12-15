@@ -9,3 +9,7 @@
 | Campo | Capturas anotadas independentes fornecidas nesta execução | 0 partidas, 0 imagens e 0 vídeos. Sem taxa de precisão, recall, F1, associação ou identificação própria |
 
 A auditoria rastreia descritores e aliases do snapshot empacotado. Para validar o patch e os modos, obtenha referências legítimas dos especiais em falta e capture uma amostra independente para a calibração e a avaliação. Lantern of Hope é associado a Floryn e segue sem descritor. [Auditoria automatizada](tools/audit_visual_catalog.py) · [Registro de Lantern of Hope](https://mlbbdex.com/en/items/lantern-of-hope)
+
+## Reprodução em 7f50bd8
+
+[Auditoria por item](evidencias/operacional/visual-coverage.json) e [estrutura do catálogo](evidencias/operacional/development-data-audit.json). Oito registros sem referência são legados. Bud of Hope, Flower of Hope, Lantern of Hope e Shimmering Lantern precisam de conciliação. Não há denominador comprovado de equipamentos ativos em todos os modos. Os 90 rótulos de loja do recorte têm referência. Para avaliação, o relatório agora separa equipamentos ocupados, itens falsos em vazios e quantidade de partidas com três quadros únicos. Hash igual é excluído. Quadros semelhantes ainda exigem revisão. A amostra autorizada de campo continua vazia.
