@@ -154,6 +154,10 @@ def score(expected, actual, totals, identities):
             observation = visible_item(observed_slot)
             if truth_item is None:
                 continue
+            if truth_item != EMPTY:
+                totals["equipamentos_ocupados"].add(truth_item, observation)
+            elif observation not in (EMPTY, None):
+                totals["itens_falsos_em_vazios"].add(EMPTY, observation)
             totals["itens"].add(truth_item, observation)
             totals[f"slot_{slot_id}"].add(truth_item, observation)
             if expected_hero is not None:
@@ -202,6 +206,7 @@ def evaluate(pairs, directory):
         if split == "avaliacao":
             eligible.append((match, frame, digest, sample, actual))
 
+    frames_per_match = Counter()
     scored = set()
     origins = Counter()
     ids = defaultdict(dict)
@@ -216,7 +221,10 @@ def evaluate(pairs, directory):
         origins[sample["origem"]] += 1
         score(truth, observed, totals, ids[match])
         scored.add(digest)
+        frames_per_match[match] += 1
     return {
+        "partidas_com_tres_quadros": sum(n >= 3 for n in frames_per_match.values()),
+        "quadros_unicos_por_partida": dict(frames_per_match),
         "amostras": len(scored), "partidas": len(ids), "duplicatas_excluidas": duplicates, "origens": origins,
         "metricas": {group: metric.report() for group, metric in sorted(totals.items())},
     }

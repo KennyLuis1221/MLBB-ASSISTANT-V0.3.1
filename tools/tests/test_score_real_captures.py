@@ -78,3 +78,21 @@ def test_duplicate_content_does_not_raise_sample_size(tmp_path):
     assert result["amostras"] == 2
     assert result["duplicatas_excluidas"] == 1
     assert result["metricas"]["itens_atribuidos"]["f1"] == 1
+
+
+def test_empty_slots_cannot_inflate_occupied_slot_recall():
+    expected = row()
+    expected["slots"].append({"slot": 2, "estado": "EMPTY_CONFIRMED"})
+    actual = row(state="UNREADABLE", item=None)
+    actual["slots"].append({"slot": 2, "estado": "EMPTY_CONFIRMED"})
+    result = evaluate_row(expected, actual)
+    assert result["itens"]["recall"] == 0.5
+    assert result["equipamentos_ocupados"]["recall"] == 0
+
+
+def test_duplicate_does_not_count_toward_minimum_frames(tmp_path):
+    pairs = [inputs(tmp_path, "m", "avaliacao", i, d * 64)
+             for i, d in enumerate("abb", start=1)]
+    report = evaluate(pairs, tmp_path)
+    assert report["quadros_unicos_por_partida"] == {"m": 2}
+    assert report["partidas_com_tres_quadros"] == 0
