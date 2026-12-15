@@ -30,7 +30,6 @@ import android.widget.TextView
 import android.widget.Toast
 
 /** V0.4: home simples, draft e dicas offline multi-heroi.
- * Analise automatica so com backend HTTPS realmente configurado.
  */
 class MainActivity : Activity() {
     private val requestProjection = 7301
@@ -38,8 +37,6 @@ class MainActivity : Activity() {
     private var statusLabel: TextView? = null
     private var permissionLabel: TextView? = null
     private var consentBox: CheckBox? = null
-    private var cloudConsent: CheckBox? = null
-    private var sessionCloudAllowed=false
     private var page = "home"
     private var replayExport: String? = null
     private val navy = 0xFF091525.toInt()
@@ -90,7 +87,7 @@ class MainActivity : Activity() {
         page = "home"
         val ui = root()
         ui.addView(label("MLBB", 15, cyan, true))
-        ui.addView(label("ASSISTANT PRO", 29, gold, true))
+        ui.addView(label("ASSISTANT SME", 29, gold, true))
         ui.addView(label("Sua estratégia, antes e durante a partida", 13, muted))
         ui.addView(space(19))
         val stateCard = card()
@@ -117,18 +114,8 @@ class MainActivity : Activity() {
             isChecked = false
         }
         ui.addView(consentBox)
-        if (BuildConfig.CLOUD_AVAILABLE) {
-            cloudConsent = CheckBox(this).apply {
-                text = "Permito enviar observações do placar e candidatos de build ao servidor e ao Gemini."
-                setTextColor(white)
-                textSize = 12f
-            }
-            ui.addView(cloudConsent)
-            ui.addView(button("▶  INICIAR COM IA", true) { startCapture(true) })
-            ui.addView(space(9))
-        }
-        ui.addView(button("▶  INICIAR COM APP BASE", true) { startCapture(false) })
-        ui.addView(label("Motor estratégico local • nenhuma imagem enviada • sem cota de API",12,muted))
+        ui.addView(button("▶  INICIAR ANÁLISE OFFLINE", true) { startCapture() })
+        ui.addView(label("SME 0.19 • leitura e decisão no aparelho",12,muted))
         ui.addView(space(11))
         ui.addView(button("♜  SUGESTÃO DE PERSONAGEM") { showDraft() })
         ui.addView(space(9))
@@ -180,7 +167,7 @@ class MainActivity : Activity() {
         val ui = root()
         back(ui, "ESCOLHA INTELIGENTE DE HERÓIS")
         ui.addView(label("Smart Hero Pick", 24, gold, true))
-        ui.addView(label("Dados comunitários e regras locais, sem IA. Ausências de medida não são taxas de vitória.", 12, muted))
+        ui.addView(label("Dados comunitários e regras locais. Ausências de medida não são taxas de vitória.", 12, muted))
         ui.addView(space(15))
         val lanes = arrayOf("Selva", "EXP", "Meio", "Ouro", "Roam")
         val lane = Spinner(this)
@@ -540,18 +527,6 @@ class MainActivity : Activity() {
                 result.addView(label("CONFIGURAÇÃO DE REFERÊNCIA • "+loadout.source,12,cyan,true))
                 result.addView(label(loadout.emblem+" • "+loadout.talents.joinToString(", ")+" • "+loadout.spell+" • "+loadout.support+" registros (não partidas)",12,white))
             }
-            val desiredLane=mapOf("Selva" to "Jungle","EXP" to "Exp","Meio" to "Mid","Ouro" to "Gold","Roam" to "Roam")[pos.selectedItem.toString()]
-            val ref=db.builds[hero].orEmpty().filter{it.rank==ranks.selectedItem.toString()&&(desiredLane==null||it.lane==desiredLane)}
-            val played=ref.filter{it.type=="played"}.maxByOrNull{it.frequency}
-            val guide=ref.firstOrNull{it.type in setOf("guide","curated")}
-            for(b in listOfNotNull(played,guide)){
-                result.addView(label(if(b.type=="curated")"GUIA EDITORIAL • MLBBGuides" else if(b.type=="guide")"GUIA DE JOGADOR • NÃO É TAXA MEDIDA" else "ITENS-CHAVE OBSERVADOS",12,cyan,true))
-                result.addView(label(b.items.joinToString(" → "),12,white))
-                result.addView(label("Emblema: "+b.emblem.ifBlank{"não informado"}+" • Talentos: "+b.talents.joinToString(", ").ifBlank{"não informados"}+" • Feitiço: "+b.spell.ifBlank{"não informado"},12,muted))
-                if(b.type=="played"&&b.winRate!=null)result.addView(label("Vitórias de referência: "+b.winRate+"% • não é previsão desta partida.",11,muted))
-            }
-            result.addView(label("Plano: "+advice.plan.joinToString(" → "),13,gold,true))
-            result.addView(label("Alternativas: "+advice.alternatives.joinToString(", "),12,muted))
             result.addView(label(advice.threat,12,muted))
             result.addView(label(advice.purchase.orEmpty(),12,muted))
             result.addView(label("Combinações avaliadas: "+advice.evaluated,12,muted))
@@ -583,7 +558,7 @@ class MainActivity : Activity() {
             })
         }
         ui.addView(space(15))
-        ui.addView(label("A captura de tela só começa com sua autorização. Na versão IA, o envio opcional inclui somente observações estruturadas do placar e candidatos de build.", 13, muted))
+        ui.addView(label("A captura requer autorização. Imagens e análises permanecem no aparelho.",12,muted))
     }
 
     private fun showAdvanced() {
@@ -592,25 +567,16 @@ class MainActivity : Activity() {
         back(ui, "CONFIGURAÇÕES AVANÇADAS")
         val game = input("Pacote MLBB", prefs.getString("game_package", "com.mobile.legends").orEmpty())
         val hero = input("Confirmar seu herói na próxima captura", prefs.getString("live_hero_hint", "").orEmpty())
-        val url = input("URL do servidor HTTPS", prefs.getString("url", "").orEmpty())
-        val token = input("Token de acesso ao servidor", prefs.getString("token", "").orEmpty()).apply {
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-        }
-        val inputs = if (BuildConfig.CLOUD_AVAILABLE) listOf(game, hero, url, token) else listOf(game, hero)
+        val inputs = listOf(game, hero)
         for (field in inputs) {
             ui.addView(field)
             ui.addView(space(9))
         }
         ui.addView(button("SALVAR CONFIGURAÇÃO", true) {
-            val address = url.text.toString().trim().trimEnd('/')
-            if (BuildConfig.CLOUD_AVAILABLE && address.isNotBlank() && !address.startsWith("https://")) {
-                return@button toast("Use uma URL HTTPS")
-            }
             val chosen = HeroCatalog.find(hero.text.toString())
             if (hero.text.isNotBlank() && chosen == null) return@button toast("Confira o nome do herói")
             val editor = prefs.edit().putString("game_package", game.text.toString().trim())
                 .putString("live_hero_hint", chosen.orEmpty())
-            if (BuildConfig.CLOUD_AVAILABLE) editor.putString("url", address).putString("token", token.text.toString().trim())
             editor.apply()
             showHome()
         })
@@ -637,7 +603,7 @@ class MainActivity : Activity() {
     }
 
     private fun refreshStatus() {
-        statusLabel?.text = if (BuildConfig.CLOUD_AVAILABLE) "Base local • IA opcional" else "Base local • uso offline"
+        statusLabel?.text = "Strategic Memory Engine • offline"
         permissionLabel?.text = "Painel: " + if (Settings.canDrawOverlays(this)) "permitido" else "aguarda permissão"
         permissionLabel?.append("   •   Acesso de uso: " + if (hasUsageAccess()) "permitido" else "aguarda permissão")
     }
@@ -648,18 +614,13 @@ class MainActivity : Activity() {
             AppOpsManager.MODE_ALLOWED
     }
 
-    private fun startCapture(useCloud:Boolean) {
+    private fun startCapture() {
         if(GameData13.current==null){toast("Banco offline inválido. Reinstale o APK.");return}
-        val url = prefs.getString("url", "")?.trim().orEmpty()
         if (consentBox?.isChecked != true) return toast("Autorize a captura para esta sessão")
         if (!Settings.canDrawOverlays(this)) return toast("Autorize o painel flutuante nas permissões")
         if (!hasUsageAccess()) return toast("Autorize o acesso de uso nas permissões")
         val gamePackage = prefs.getString("game_package", "com.mobile.legends") ?: "com.mobile.legends"
         if (!gamePackage.contains('.')) return toast("Pacote do jogo inválido nas configurações")
-        if (useCloud && url.isNotBlank() && !url.startsWith("https://"))
-            return toast("Endereço do servidor inválido")
-        if(useCloud&&cloudConsent?.isChecked!=true)return toast("Autorize o envio opcional para iniciar com I.A.")
-        sessionCloudAllowed=useCloud
         val mgr = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
         if (Build.VERSION.SDK_INT >= 34) toast("No seletor do Android, escolha somente o aplicativo MLBB")
         startActivityForResult(mgr.createScreenCaptureIntent(), requestProjection)
@@ -716,7 +677,6 @@ class MainActivity : Activity() {
         if (requestCode == requestProjection && resultCode == RESULT_OK && data != null) {
             val intent = Intent(this, ProjectionService::class.java)
                 .setAction(ProjectionService.ACTION_START)
-                .putExtra("cloud_allowed",sessionCloudAllowed)
                 .putExtra(ProjectionService.EXTRA_RESULT_CODE, resultCode)
                 .putExtra(ProjectionService.EXTRA_RESULT_DATA, data)
             startForegroundService(intent)

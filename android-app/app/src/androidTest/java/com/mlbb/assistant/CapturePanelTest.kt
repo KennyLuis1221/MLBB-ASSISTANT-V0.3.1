@@ -60,7 +60,7 @@ class CapturePanelTest {
             main {
                 val controls = tree(activity.window.decorView).filterIsInstance<TextView>().toList()
                 (controls.single { it.text.startsWith("Autorizo analisar") } as CheckBox).performClick()
-                controls.single { it.text.contains("INICIAR COM APP BASE") }.performClick()
+                controls.single { it.text.contains("INICIAR ANÁLISE OFFLINE") }.performClick()
             }
             // Android 15 system dialog on the English AOSP emulator.
             val positive = By.res("android", "button1")

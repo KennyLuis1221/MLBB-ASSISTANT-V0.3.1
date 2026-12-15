@@ -98,7 +98,7 @@ class OverlayPanelTest {
         panel.showResult(reading().copy(hero = null, item = null, draftPicks = listOf("Layla"), observedAt = 0))
         label("M •")
         tap()
-        label("SMART HERO PICK")
+        label("SELEÇÃO DE HERÓI")
         panel.clearResult("Captura pausada")
         label("PRÓXIMA COMPRA RECOMENDADA")
         tap()
@@ -161,7 +161,7 @@ class OverlayPanelTest {
         val enemy = ObservedPlayer("Layla", "Inimigo", listOf("Dagger"))
         panel.showResult(reading().copy(players = listOf(enemy), buildPlan = listOf("Dagger")))
         tap()
-        label("PLANO CANDIDATO\n▶ Dagger")
+        assertFalse(views(root()).filterIsInstance<TextView>().any { it.text.contains("PLANO CANDIDATO") || it.text.contains("✓ Dagger") })
         Unit
     }
 
@@ -201,9 +201,8 @@ class OverlayPanelTest {
 
     @Test fun interruptedDiagnosticsDiscardCurrentAdvice() {
         val diag = LiveDiagnostics(context)
-        diag.start("IA")
+        diag.start("SME")
         diag.analyzed(reading(), 30, 20)
-        diag.cloud("IA disponível para esta leitura")
         diag.invalidate("Captura pausada", null)
         val prefs = context.getSharedPreferences("capture_diagnostics", Context.MODE_PRIVATE)
         val result = JSONObject(prefs.getString("ultimo", null)!!)

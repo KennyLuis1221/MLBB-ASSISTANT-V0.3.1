@@ -140,7 +140,7 @@ internal class LiveDiagnostics(context: Context) {
         fields.put("placar_atual", false).put("dados_atuais", false)
             .put("jogadores", JSONArray()).put("heroi_proprio", JSONObject.NULL)
             .put("base", JSONObject.NULL).put("tempo_partida", JSONObject.NULL)
-        for (key in listOf("idade_observacao_ms", "justificativa_base", "ocr", "estado_versao", "ia",
+        for (key in listOf("idade_observacao_ms", "justificativa_base", "ocr", "estado_versao",
                 "tempo_estimado", "inventario_completo")) fields.remove(key)
         fields.put("estado", status)
         state(status, reason)
@@ -152,12 +152,6 @@ internal class LiveDiagnostics(context: Context) {
         persist(true)
     }
 
-    @Synchronized
-    fun cloud(status: String) {
-        if (fields.optString("ia") == status) return
-        fields.put("ia", status).put("backend", CloudSession.backendVersion ?: JSONObject.NULL)
-        persist(true)
-    }
 
     @Synchronized
     fun ended() {

@@ -30,7 +30,6 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.view.Display
 import java.nio.ByteBuffer
-import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicLong
 
 class ProjectionService : Service() {
@@ -45,7 +44,6 @@ class ProjectionService : Service() {
     }
 
     private val ui = Handler(Looper.getMainLooper())
-    private val cloudWorker = Executors.newSingleThreadExecutor()
     private val prefs by lazy { getSharedPreferences("settings", MODE_PRIVATE) }
     private val diagnostic by lazy { LiveDiagnostics(this) }
     private val displays by lazy { checkNotNull(getSystemService(DisplayManager::class.java)) }
@@ -71,17 +69,10 @@ class ProjectionService : Service() {
     private var packedBuffer: ByteBuffer? = null
     private var gamePackage = "com.mobile.legends"
     private var heroHint = ""
-    private var url = ""
-    private var configuredToken = ""
-    private var token = ""
     private var nextRecoveryAt = 0L
     private var startedAt = 0L
-    private val cloud = CloudAnalysis()
-    private var currentEvidence: CloudEvidence? = null
-    private var currentEvidenceAt = 0L
     private var lastForegroundCheck = 0L
     private var foregroundActivity: Pair<String?, String?>? = null
-    private var latestResult: AnalysisResult? = null
 
     private val watchdog = object : Runnable {
         override fun run() {
@@ -147,16 +138,7 @@ class ProjectionService : Service() {
             @Suppress("DEPRECATION")
             val consent = intent.getParcelableExtra<Intent>(EXTRA_RESULT_DATA)
             check(Settings.canDrawOverlays(this) && consent != null)
-            val mode = if (BuildConfig.CLOUD_AVAILABLE && intent.getBooleanExtra("cloud_allowed", false)) "IA" else "Base"
-            diagnostic.start(mode)
-            if (mode == "IA") {
-                url = prefs.getString("url", "").orEmpty().ifBlank { BuildConfig.DEFAULT_API_URL }.takeIf {
-                    it.startsWith("https://")
-                }.orEmpty()
-                configuredToken = prefs.getString("token", "").orEmpty()
-                token = configuredToken
-                if (url.isBlank()) cloud.unavailable("IA sem endpoint HTTPS")
-            }
+            diagnostic.start("SME")
             gamePackage = prefs.getString("game_package", "com.mobile.legends").orEmpty()
             heroHint = prefs.getString("live_hero_hint", "").orEmpty()
             prefs.edit().remove("live_hero_hint").apply()
@@ -348,64 +330,11 @@ class ProjectionService : Service() {
 
     private fun publishLocal(result: AnalysisResult, generation: Long) {
         if (!active || paused || generation != revision.get()) return
-        val now = SystemClock.elapsedRealtime()
-        latestResult = result
-        val evidence = CloudEvidence.from(result, now)
-        if (evidence != null || result.currentBoard || result.observedAt != currentEvidenceAt) {
-            currentEvidence = evidence
-            currentEvidenceAt = if (evidence != null) result.observedAt else 0L
-        }
-        render()
-        if (url.isBlank() || evidence == null || !cloud.start(evidence, SystemClock.elapsedRealtime())) return
-        render()
-        cloudWorker.execute {
-            val response = try {
-                if (!active || paused || generation != revision.get() || !gameInForeground()) {
-                    CloudOutcome(null, "IA aguardando MLBB em foco")
-                } else {
-                    if (token.isBlank()) token = CloudSession.connect(url)
-                    if (!active || paused || generation != revision.get() || !gameInForeground()) {
-                        CloudOutcome(null, "IA aguardando MLBB em foco")
-                    } else {
-                        CloudOutcome(UploadClient.supplement(url, token, evidence), null)
-                    }
-                }
-            } catch (error: CloudConfigurationError) {
-                CloudOutcome(null, "IA indisponível: " + error.detail)
-            } catch (error: CloudHttpError) {
-                if (error.code == 401 && configuredToken.isBlank()) token = ""
-                CloudOutcome(null, "IA indisponível (HTTP ${error.code})")
-            } catch (error: Exception) {
-                CloudOutcome(null, "IA indisponível (${error.javaClass.simpleName})")
-            }
-            ui.post {
-                if (!active) return@post
-                cloud.finish(evidence, response, generation == revision.get(), SystemClock.elapsedRealtime())
-                if (response.error?.startsWith("IA indisponível") == true) diagnostic.error(response.error)
-                render()
-            }
-        }
-    }
-
-    private fun render() {
-        val now = SystemClock.elapsedRealtime()
-        val evidence = currentEvidence?.takeIf { Evidence14.fresh(now, currentEvidenceAt) }
-        val state = cloud.status(evidence, now)
-        if (BuildConfig.CLOUD_AVAILABLE && diagnostic.mode == "IA") diagnostic.cloud(state)
-        val local = latestResult ?: return
-        overlay?.showResult(local.copy(
-            cloudStatus = if (diagnostic.mode == "IA") state else "",
-            supplement = cloud.supplement(evidence, now)
-        ))
+        overlay?.showResult(result)
     }
 
     private fun interruptResult(message: String, error: String? = null) {
         revision.incrementAndGet()
-        currentEvidence = null
-        currentEvidenceAt = 0L
-        latestResult = null
-        cloud.clear()
-        UploadClient.cancelPending()
         diagnostic.invalidate(message, error)
         overlay?.clearResult(message)
     }
@@ -504,8 +433,6 @@ class ProjectionService : Service() {
         active = false
         revision.incrementAndGet()
         ui.removeCallbacks(watchdog)
-        UploadClient.cancelPending()
-        cloudWorker.shutdownNow()
         overlay?.remove()
         overlay = null
         if (Build.VERSION.SDK_INT < 34) displays.unregisterDisplayListener(rotationListener)

@@ -17,29 +17,15 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 29
         targetSdk = 35
-        versionCode = 19
-        versionName = "0.18.0-validation"
+        versionCode = 20
+        versionName = "0.19.0"
         val source = providers.gradleProperty("mlbbCommit").orElse("desconhecido").get()
         require(source == "desconhecido" || source.matches(Regex("[a-f0-9]{7,40}")))
         buildConfigField("String", "SOURCE_REVISION", "\"$source\"")
-        buildConfigField("String", "DEFAULT_API_URL", "\"https://mlbb-assistant-vision.onrender.com\"")
+        manifestPlaceholders["appEdition"] = "MLBB Assistant SME"
         manifestPlaceholders["cleartextTraffic"] = "false"
     }
 
-    flavorDimensions += "edition"
-    productFlavors {
-        create("base") {
-            dimension = "edition"
-            buildConfigField("boolean", "CLOUD_AVAILABLE", "false")
-            manifestPlaceholders["appEdition"] = "MLBB Assistant Base"
-        }
-        create("ia") {
-            dimension = "edition"
-            applicationIdSuffix = ".ia"
-            buildConfigField("boolean", "CLOUD_AVAILABLE", "true")
-            manifestPlaceholders["appEdition"] = "MLBB Assistant IA"
-        }
-    }
 
     buildTypes {
         getByName("debug") {

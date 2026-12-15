@@ -132,9 +132,4 @@ class RecoveryMatchTest {
         assertFalse(t.observe(listOf(row()), 0 to 0, "Layla", 3000).manualOwn)
     }
 
-    @Test fun cached_gold_must_match_exactly() {
-        val p = CloudPlayer("Tigreal", "enemy", emptyList(), 4100, 8)
-        val initial = CloudEvidence("Layla", listOf(p), listOf("Malefic Roar"), 7)
-        assertNotEquals(initial.key(), initial.copy(players = listOf(p.copy(gold = 4200))).key())
-    }
 }

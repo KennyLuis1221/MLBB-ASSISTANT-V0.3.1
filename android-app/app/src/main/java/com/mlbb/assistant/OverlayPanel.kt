@@ -100,13 +100,9 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
     private val reason=label("Abra o placar durante a partida.",12,white)
     private val threats=label("Sem ameaças confirmadas",11,muted)
     private val playerRows=column()
-    private val alternate=label("",11,muted)
-    private val plan=label("",11,gold)
     private val economy=label("",10,muted)
     private val clock=label("Quadros analisados: 0",10,muted)
     private val diagnostic=label("",10,muted)
-    private val iaStatus=label("",10,muted)
-    private val iaAdvice=label("",12,white)
     private val p=WindowManager.LayoutParams(dp(62),WindowManager.LayoutParams.WRAP_CONTENT,
         WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
         WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
@@ -128,7 +124,7 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
             addView(row().apply{gravity=Gravity.CENTER_VERTICAL;addView(itemArt,LinearLayout.LayoutParams(dp(40),dp(40)))
                 addView(item,LinearLayout.LayoutParams(0,-2,1f))})
             addView(label("JUSTIFICATIVA ESTRATÉGICA",10,cyan,true));addView(reason)
-            addView(alternate);addView(plan);addView(economy);addView(iaStatus);addView(iaAdvice)
+            addView(economy)
         })
         content.addView(card(0xFF345776.toInt()).apply{
             addView(label("AMEAÇAS DETECTADAS",11,cyan,true));addView(threats)
@@ -229,13 +225,7 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
         itemArt.visibility = View.GONE
         reason.text = ""
         threats.text = ""
-        plan.text = ""
-        alternate.text = ""
         economy.text = ""
-        iaStatus.text = ""
-        iaAdvice.text = ""
-        iaStatus.visibility = View.GONE
-        iaAdvice.visibility = View.GONE
         playerRows.removeAllViews()
     }
 
@@ -273,28 +263,13 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
         }
         heroPortrait.setImageBitmap(own?.portrait)
         heroPortrait.visibility=if(own?.portrait!=null)View.VISIBLE else View.GONE
-        title.text=if(result.draftPicks.isNotEmpty())"SMART HERO PICK" else context.getString(R.string.panel_next_purchase)
+        title.text=if(result.draftPicks.isNotEmpty())"SELEÇÃO DE HERÓI" else context.getString(R.string.panel_next_purchase)
         item.text=if(result.draftPicks.isNotEmpty())result.draftPicks.mapIndexed{i,s->"${i+1}. $s"}.joinToString("\n") else result.item?:"Aguardando dados"
         val art=result.players.asSequence().mapNotNull{it.itemImages[result.item]}.firstOrNull()
         itemArt.setImageBitmap(art)
         itemArt.visibility=if(art!=null&&result.draftPicks.isEmpty())View.VISIBLE else View.GONE
         reason.text=result.reason
-        alternate.text = listOf(
-            result.alternatives.take(3).joinToString("\n"),
-            result.futureAlternatives.takeIf { it.isNotEmpty() }?.let { "Opções futuras • libere um slot\n" + it.joinToString(", ") }.orEmpty()
-        ).filter { it.isNotBlank() }.joinToString("\n")
-        plan.text=if(result.buildPlan.isEmpty())"" else "PLANO CANDIDATO\n"+result.buildPlan.mapIndexed { i,n ->
-            val owned=own?.items.orEmpty().any{GameData13.normalizeItem(it).equals(GameData13.normalizeItem(n),true)}
-            (if(owned)"✓ " else if(n==result.item)"▶ " else (i+1).toString()+". ")+n
-        }.joinToString("\n")
         economy.text=result.purchaseDetail
-        iaStatus.text = result.cloudStatus
-        iaAdvice.text = result.supplement?.let {
-            (it.item?.let { item -> "IA • $item\n" } ?: "IA\n") + it.advice +
-                "\nObservações citadas • " + it.evidenceHeroes.joinToString(", ")
-        }.orEmpty()
-        iaStatus.visibility = if (result.cloudStatus.isBlank()) View.GONE else View.VISIBLE
-        iaAdvice.visibility = if (result.supplement == null) View.GONE else View.VISIBLE
         threats.text=result.threatSummary.ifBlank{"Sem evidência de ameaças"}
         playerRows.removeAllViews()
         if(result.players.isEmpty())playerRows.addView(label("Nenhum jogador confirmado por leituras repetidas.",11,muted))
@@ -342,7 +317,7 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
         val state = when {
             !result.currentBoard && result.players.isNotEmpty() -> "Anterior"
             result.item != null && !result.inventoryComplete -> "Provisório"
-            else -> "Base"
+            else -> "SME"
         }
         compact.text = if (result.item == null) result.status + age
             else "$state$age\n${result.item}\n${result.reason.substringBefore('.').take(40)}"
