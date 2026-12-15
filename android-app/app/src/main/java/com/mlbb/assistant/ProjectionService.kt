@@ -267,7 +267,9 @@ class ProjectionService : Service() {
                 local.reset()
                 analyzerRevision = generation
             }
-            val result = local.analyze(frame, heroHint, now)
+            val preparationUs = (SystemClock.elapsedRealtime() - now)*1000
+            val raw = local.analyze(frame, heroHint, now)
+            val result = raw.copy(stages = raw.stages + ("preparacao_us" to preparationUs))
             val duration = SystemClock.elapsedRealtime() - now
             if (result.frameValid && active && generation == revision.get()) {
                 diagnostic.count("quadros_validos")

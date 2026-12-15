@@ -69,7 +69,7 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
         scaleType = ImageView.ScaleType.CENTER_CROP
     }
     private val compact = label("Aguardando captura", 11, white).apply {
-        setLines(3)
+        setLines(4)
         ellipsize = android.text.TextUtils.TruncateAt.END
     }
     private val header = row().apply {
@@ -323,8 +323,8 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
             else -> "SME"
         }
         compact.text = if (result.item == null) result.status + age
-            else "$state$age\n${result.item}\n" + (result.recommendation?.componentNow?.let { "Agora • $it" }
-                ?: result.reason.substringBefore('.').take(40))
+            else "$state$age\n${result.item}\n" + result.recommendation?.componentNow?.let { "Agora • $it\n" }.orEmpty() +
+                result.reason.substringBefore('.').take(44)
     }
     private fun refreshAge(result:AnalysisResult) {
         val now = SystemClock.elapsedRealtime()

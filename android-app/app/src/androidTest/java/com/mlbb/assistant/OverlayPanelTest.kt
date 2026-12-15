@@ -89,6 +89,21 @@ class OverlayPanelTest {
         assertEquals(1, android.provider.Settings.Global.getInt(context.contentResolver, android.provider.Settings.Global.AIRPLANE_MODE_ON, 0))
     }
 
+    @Test fun internalCandidatesStayOutOfCompactAndExpandedViews() = main {
+        val data = reading().copy(item = "Swift Boots", purchaseDetail = "Componente agora • Boots",
+            buildPlan = listOf("Swift Boots","Blade Armor","Immortality"),
+            alternatives = listOf("Malefic Gun"), futureAlternatives = listOf("Golden Staff"),
+            recommendation = StrategicEngine.Recommendation("Swift Boots",emptyList(),emptyList(),710,false,"Boots",true))
+        panel.showResult(data)
+        repeat(2) {
+            val visible = views(root()).filterIsInstance<TextView>().filter { it.isShown }.joinToString { it.text }
+            assertTrue(visible.contains("Swift Boots"))
+            for (hiddenName in listOf("Blade Armor","Immortality","Malefic Gun","Golden Staff"))
+                assertFalse(visible.contains(hiddenName))
+            tap()
+        }
+    }
+
     @Test fun minimizeRestoreAndExpand() = main {
         val width = (root().layoutParams as WindowManager.LayoutParams).width
         assertTrue(header().performLongClick())

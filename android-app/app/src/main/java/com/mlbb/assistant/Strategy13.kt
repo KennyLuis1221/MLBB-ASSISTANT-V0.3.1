@@ -109,8 +109,9 @@ object Strategy13 {
   val owned=s.owned.mapNotNull(db::canonicalItem)
   val full=owned.filter{db.items[it]?.let{v->eligible(db,v)}==true}
   val unknown=s.owned.size!=owned.size||s.owned.size>6
+  if(unknown)return waiting("Confira os equipamentos reconhecidos e os seis slots")
   val foes=s.enemies.mapNotNull{p->db.hero(p.hero)?.let{it to p}}.distinctBy{it.first.name}.take(5)
-  val allies=s.allies.mapNotNull{db.hero(it.hero)}
+
   val allBuilds=db.builds[h.name].orEmpty()
   val lane=laneMap[s.lane]?:s.lane
   val ranked=allBuilds.filter{it.rank==s.rank&& (lane==null||it.lane==lane)}
@@ -186,7 +187,11 @@ object Strategy13 {
   val evaluatedBuilds=if(comparisonTargets.isNotEmpty()&&s.ownLevel!=null&&beam.first().items.isNotEmpty())
       BuildCompare14.rank(db,h.name,s.ownLevel,beam.map{full+it.items},comparisonTargets).associateBy{it.items}
       else emptyMap()
-  val path=beam.maxWithOrNull(compareBy<Path>{it.score+(evaluatedBuilds[full+it.items]?.score?.coerceIn(-10.0,20.0)?:0.0)}.thenByDescending{it.items.joinToString("|")})!!.items
+  fun pathScore(p:Path)=p.score+(evaluatedBuilds[full+p.items]?.score?.coerceIn(-10.0,20.0)?:0.0)
+  val orderedPaths=beam.sortedWith(compareByDescending<Path>{pathScore(it)}.thenBy{it.items.joinToString("|")})
+  val path=orderedPaths.first().items
+  val runner=orderedPaths.firstOrNull { it.items.firstOrNull()!=path.firstOrNull() }
+  val pathMargin=runner?.let{((pathScore(orderedPaths.first())-pathScore(it))*100).toInt()}
   val next=path.firstOrNull();val choice=candidates.firstOrNull{it.name==next}
   val decision=next?.let{buy(db,it,owned,s.budget,s.inventoryKnown&&!unknown,s.prices.entries.firstOrNull{e->db.canonicalItem(e.key)==it}?.value)}
   val purchase=decision?.detail
@@ -203,7 +208,7 @@ object Strategy13 {
     if(seeds.isEmpty())"Perfil factual + regras, sem build observada" else "Perfil factual + "+seeds.size+" builds de referência; "+seeds.first().rank+"/"+seeds.first().lane,purchase,evaluated,
     explanation, alternatives.second.take(3).map { it.name },
     trace=choice?.let { it.trace+" #"+(it.score*100).toInt()+
-      " • margem local "+((it.score-(alternatives.first.firstOrNull()?.score?:0.0))*100).toInt()+
+      " • rota "+(pathScore(orderedPaths.first())*100).toInt()+" • margem rota "+(pathMargin?:"n/d")+" • margem local "+((it.score-(alternatives.first.firstOrNull()?.score?:0.0))*100).toInt()+
       if(incumbent==it.name&&!team.urgent)" • continuidade" else "" }.orEmpty(), urgent=team.urgent)
  }
 }

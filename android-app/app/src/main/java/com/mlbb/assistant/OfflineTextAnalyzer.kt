@@ -15,6 +15,11 @@ import kotlin.math.abs
 /** The same analyzer accepts live frames and local authorized replay sequences. */
 class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
     private val dataset = CatalogStorage.load(context)
+    init {
+        // Done once per loaded snapshot, on the analysis worker before acquiring the first image.
+        dataset?.knowledge
+        dataset?.digest
+    }
     private val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
     private var ocrLimit = 1440
     private val memory = SituationCache(java.io.File(context.noBackupFilesDir, "sme19"))
@@ -187,7 +192,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
             old != null && reused -> old.second
             else -> {
                 val incumbent = old?.takeIf { it.first.hero==strategy.hero && it.first.owned==strategy.owned &&
-                    it.first.enemies.map { p -> p.items }==strategy.enemies.map { p -> p.items } }?.second?.next
+                    it.first.enemies.map { p -> p.hero to p.items }==strategy.enemies.map { p -> p.hero to p.items } }?.second?.next
                 Strategy13.recommend(strategy,memory,incumbent).also { cached = strategy to it }
             }
         }

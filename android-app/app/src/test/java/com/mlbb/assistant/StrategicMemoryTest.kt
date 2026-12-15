@@ -57,6 +57,14 @@ class StrategicMemoryTest {
         assertNull(decide(base.copy(hero=null)).next)
         assertNull(decide(base.copy(budget=null)).recommendation?.buyableNow)
     }
+    @Test fun known_armor_and_repeated_components_are_not_double_counted() {
+        val target=foe("Tigreal",5000,listOf("Blade Armor"))
+        assertEquals(80,StrategicMemory.analyze(db,base.copy(enemies=listOf(target))).first!!.addedArmor)
+        val stock=listOf("Knife","Knife","Fury Hammer")
+        val q=requireNotNull(Recipe131.quote(db,"Malefic Gun",stock,null))
+        assertEquals(setOf(0,1,2),q.consumedIndices)
+        assertEquals(3,q.consumed)
+    }
     @Test fun cache_reopens_expires_rejects_corruption_and_catalog_changes() {
         val dir=Files.createTempDirectory("sme").toFile()
         try {

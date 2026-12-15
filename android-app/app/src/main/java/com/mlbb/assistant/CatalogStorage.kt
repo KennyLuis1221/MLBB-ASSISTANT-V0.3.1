@@ -37,7 +37,10 @@ internal object CatalogStorage {
         val bundled = context.assets.open(NAME).use(GameData13::parse)
         val file = AtomicFile(File(context.filesDir, NAME))
         val current = runCatching { file.openRead().use(GameData13::parse) }.getOrDefault(bundled)
-        require(proposed.heroes.keys == bundled.heroes.keys && proposed.items.keys.containsAll(bundled.items.keys))
+        require(proposed.heroes.keys == bundled.heroes.keys && proposed.items.keys == bundled.items.keys)
+        require(proposed.skills.keys == bundled.skills.keys && proposed.heroes.all { (name, hero) ->
+            hero.slug == bundled.heroes.getValue(name).slug && proposed.skills.getValue(name).size == bundled.skills.getValue(name).size
+        })
         val date = LocalDate.parse(proposed.date)
         require(date >= LocalDate.parse(current.date))
         val previous = runCatching { file.openRead().use { it.readBytes() } }.getOrNull()
