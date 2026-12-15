@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [codex/mlbb-recuperacao-v3]
   push:
-    branches: [development-v023, codex/mlbb-auditoria, codex/mlbb-recuperacao-v3]
+    branches: [development-v023, codex/mlbb-auditoria, codex/mlbb-recuperacao-v3, codex/validacao-operacional]
     paths:
       - 'updates/v0_14/**'
       - 'updates/v0_15/**'
