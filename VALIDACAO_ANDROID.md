@@ -36,3 +36,12 @@ python tools/score_real_captures.py manifesto.json > metricas.json
 ```
 
 Envie os JSONs, o manifesto e as amostras autorizadas relevantes. O replay exercita reconhecimento local. O teste ao vivo mede adicionalmente captura, entrega ao painel, estabilidade e integração do APK.
+
+## Instalação segura e coleta adicional
+
+1. Extraia o pacote de APKs em uma pasta vazia. Confira COMMIT.txt e execute `sha256sum -c SHA256SUMS.txt`. No Windows, use `Get-FileHash -Algorithm SHA256 caminho.apk` para cada arquivo. Compare com o relatório da mesma execução.
+2. Compare o certificado com `apksigner verify --verbose --print-certs caminho.apk`. Para verificar a versão instalada, obtenha o caminho com `adb shell pm path com.mlbb.assistant.validation`, copie o base.apk com adb pull e verifique o certificado. Repita para a IA. Use apenas APKs da mesma execução neste ensaio.
+3. Se houver conflito de assinatura, preserve a instalação anterior. Use outro aparelho sem o pacote instalado. Se a remoção for indispensável, primeiro exporte os dados disponíveis, anote calibrações e confirme que aceita perder os dados privados daquela edição. Evite desinstalar automaticamente. O certificado debug pode mudar entre execuções.
+4. No Xiaomi/HyperOS registre versão, restrição de bateria e permissão de janela flutuante. Comece com configurações padrão. Teste bloqueio, desbloqueio, interrupção de projeção, multitarefa e retorno. Registre cada mudança de permissão separadamente. Não contorne uma recusa de captura do sistema.
+5. Confira o texto de seleção manual e destaque visual separadamente. Faça uma compra em treino, feche e reabra a loja, cubra o saldo e verifique se o valor anterior deixa de autorizar a compra. Alterne entre o placar e HUD e confira a indicação de dados anteriores.
+6. Para a triagem de campo, verifique `partidas_com_tres_quadros` e a diversidade das origens. `itens` inclui vazios. `equipamentos_ocupados` mede os slots anotados com equipamento. Cruze com `itens_falsos_em_vazios` e `itens_atribuidos`. Nenhum indicador isolado certifica a meta.
