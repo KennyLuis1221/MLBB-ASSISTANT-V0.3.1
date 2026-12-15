@@ -125,4 +125,16 @@ class RecoveryMatchTest {
         assertArrayEquals(longArrayOf(100, 50, 95, 99), window.record(100))
         assertEquals(2000L, window.maximum)
     }
+    @Test fun manual_identity_is_distinct_from_highlight() {
+        val t = MatchTracker()
+        repeat(3) { t.observe(listOf(row()), null, "Layla", it * 1000L) }
+        assertTrue(t.snapshot(2000).manualOwn)
+        assertFalse(t.observe(listOf(row()), 0 to 0, "Layla", 3000).manualOwn)
+    }
+
+    @Test fun cached_gold_must_match_exactly() {
+        val p = CloudPlayer("Tigreal", "enemy", emptyList(), 4100, 8)
+        val initial = CloudEvidence("Layla", listOf(p), listOf("Malefic Roar"), 7)
+        assertNotEquals(initial.key(), initial.copy(players = listOf(p.copy(gold = 4200))).key())
+    }
 }

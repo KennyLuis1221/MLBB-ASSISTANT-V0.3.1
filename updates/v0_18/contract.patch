@@ -1,0 +1,37 @@
+--- a/server/strategy_live.py
++++ b/server/strategy_live.py
+@@ -81,7 +81,13 @@
+             raise ValueError("Item observado fora do catálogo")
+         if not set(self.candidates) <= ITEMS or len(set(map(canonical_item, self.candidates))) != len(self.candidates):
+             raise ValueError("Candidatos inválidos")
+-        self.own_player()
++        own = self.own_player()
++        for player in self.players:
++            if player.slot_states and player.slot_states.count("ITEM_CONFIRMED") != len(player.items):
++                raise ValueError("Itens incompatíveis com os slots confirmados")
++        if self.inventory_complete and (len(own.slot_states) != 6 or
++                set(own.slot_states) - {"ITEM_CONFIRMED", "EMPTY_CONFIRMED"}):
++            raise ValueError("Inventário completo exige seis slots confirmados")
+         if not 1 <= sum(p.team == "enemy" for p in self.players) <= 5 or sum(p.team == "ally" for p in self.players) > 5:
+             raise ValueError("Equipes incompatíveis com placar 5v5 observável")
+         return self
+--- a/server/test_strategy_live.py
++++ b/server/test_strategy_live.py
+@@ -14,6 +14,17 @@
+     "candidates": ["Malefic Roar"],
+     "minute": 7,
+ }
++
++
++@pytest.mark.parametrize("states, complete", [
++    (["EMPTY_CONFIRMED"] * 6, False),
++    (["ITEM_CONFIRMED", "UNREADABLE"] + ["EMPTY_CONFIRMED"] * 4, True),
++    ([], True),
++])
++def test_rejects_inconsistent_inventory(states, complete):
++    own, enemy = PAYLOAD["players"]
++    payload = {**PAYLOAD, "players": [{**own, "slot_states": states}, enemy], "inventory_complete": complete}
++    assert client.post("/strategy", json=payload).status_code == 422
+ 
+ 
+ def test_rejects_unknown_hero_and_fields():

@@ -81,12 +81,13 @@ internal class MatchTracker(private val prefix: String = UUID.randomUUID().toStr
 
     data class Snapshot(
         val matchId: String, val version: Long, val players: List<Player>, val own: Player?,
-        val clock: String?, val estimatedClock: Boolean, val changes: List<String>, val boardAt: Long
+        val clock: String?, val estimatedClock: Boolean, val changes: List<String>, val boardAt: Long, val manualOwn: Boolean
     )
 
     private val tracks = mutableListOf<Track>()
     private val replacements = mutableMapOf<Int, Pair<String, Long>>()
     private var ownId = RepeatedField<Int>(FIELD_TTL_MS)
+    private var manualOwn = false
     private var clock = RepeatedField<Int>(15_000L)
     private var rollback = RepeatedField<Int>(5_000L)
     private var serial = 0
@@ -105,6 +106,7 @@ internal class MatchTracker(private val prefix: String = UUID.randomUUID().toStr
         ownId = RepeatedField(FIELD_TTL_MS)
         clock = RepeatedField(15_000L)
         rollback = RepeatedField(5_000L)
+        manualOwn = false
         serial++
         version = 0L
         boardAt = -1L
@@ -212,6 +214,7 @@ internal class MatchTracker(private val prefix: String = UUID.randomUUID().toStr
         }
         // Visual evidence takes priority. An explicit manual selection assists only a uniquely matching row.
         ownId.observe((highlighted ?: manual)?.id, at)
+        if (ownId.current(at)?.lastSeenAt == at) manualOwn = highlighted == null
         recentChanges = changes
         boardAt = at
         version++
@@ -245,7 +248,7 @@ internal class MatchTracker(private val prefix: String = UUID.randomUUID().toStr
         val elapsed = clockValue?.let { ((at - it.lastSeenAt) / 1000).toInt().coerceAtLeast(0) } ?: 0
         val seconds = clockValue?.value?.plus(elapsed)
         val display = seconds?.let { java.lang.String.format(java.util.Locale.ROOT, "%02d:%02d", it / 60, it % 60) }
-        return Snapshot(matchId, version, players, own, display, elapsed > 0, recentChanges, boardAt)
+        return Snapshot(matchId, version, players, own, display, elapsed > 0, recentChanges, boardAt, own != null && manualOwn)
     }
 
     private fun rosterKeysWithDuplicates(rows: List<RowReading>) = rows.map { it.side to it.hero }

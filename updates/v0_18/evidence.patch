@@ -1,0 +1,37 @@
+--- a/android-app/app/src/main/java/com/mlbb/assistant/OfflineTextAnalyzer.kt
++++ b/android-app/app/src/main/java/com/mlbb/assistant/OfflineTextAnalyzer.kt
+@@ -176,7 +176,7 @@
+             state.changes.take(3).joinToString(" • ")).filter { it.isNotBlank() }.joinToString(" • ")
+         val observations = players.sumOf { (if (it.hero.isBlank()) 0 else 1) + it.items.size }
+         return AnalysisResult(status, advice.next, advice.reason, observations,
+-            if (own == null) "Herói próprio desconhecido" else "Herói associado à linha do jogador",
++            if (own == null) "Herói próprio desconhecido" else if (state.manualOwn) "Seleção manual • linha associada" else "Destaque visual confirmado",
+             own?.hero?.value, rivals.size, rivals.sumOf { it.items.size }, details,
+             players = players, alternatives = advice.alternatives, threatSummary = advice.threat,
+             matchTime = state.clock, observedAt = state.boardAt.coerceAtLeast(0), frameCount = frames,
+--- a/android-app/app/src/main/java/com/mlbb/assistant/CloudAnalysis.kt
++++ b/android-app/app/src/main/java/com/mlbb/assistant/CloudAnalysis.kt
+@@ -13,7 +13,7 @@
+     val ownPlayerId: String? = null, val ageMs: Long = 0, val inventoryComplete: Boolean = false
+ ) {
+     // Cache identity changes when the inputs that can materially alter the advice change.
+-    fun key() = copy(players = players.map { it.copy(gold = it.gold?.div(1000)) }, minute = minute?.div(3), stateVersion = 0, ageMs = 0)
++    fun key() = copy(stateVersion = 0, ageMs = 0)
+ 
+     companion object {
+         fun from(result: AnalysisResult, now: Long): CloudEvidence? {
+--- a/android-app/app/src/main/java/com/mlbb/assistant/OverlayPanel.kt
++++ b/android-app/app/src/main/java/com/mlbb/assistant/OverlayPanel.kt
+@@ -230,7 +230,11 @@
+         }
+         lastResult=result
+         status.text=result.status
+-        compact.text = listOf("Leitura ${result.frameCount}", result.item ?: result.status).joinToString(" • ")
++        compact.text = listOf("Leitura ${result.frameCount}", when {
++            !result.currentBoard && result.players.isNotEmpty() -> result.status + " • dados anteriores"
++            result.item != null && !result.inventoryComplete -> "Provisório • " + result.item
++            else -> result.item ?: result.status
++        }).joinToString(" • ")
+         if (!expanded) {
+             updateHeading()
+             return
