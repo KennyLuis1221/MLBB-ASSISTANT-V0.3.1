@@ -27,3 +27,9 @@ O teste de captura usa uma tela controlada com texto VICTORY e fundo variável. 
 - O conhecimento é parcial para mecânicas de passivas, interações condicionais de habilidades, objetivos globais, minimapa e disponibilidade individual de habilidades. A revisão do patch e a conciliação de itens especiais permanecem incompletas. Consulte o [relatório de cobertura](RELATORIO_PRECISAO.md).
 - A simulação compara condições aproximadas. Desempenho contra referências em cenários controlados não estabelece recomendação ótima, ganho de vitória ou aderência às regras de cada competição. Acesso e captura dependem de consentimento e das restrições do Android e do jogo.
 - O APK é de validação. Não há assinatura de produção, distribuição pública em loja ou atualização automática. A retenção do artefato depende do GitHub.
+
+## Retomada da árvore e6aba47
+
+Conferimos o SHA-256 do APK baixado da execução 49545021725. A árvore android-app coincide com f5a184c. A revisão altera somente o avaliador externo, seus testes e a documentação. Foram aprovados 17 testes Python. A auditoria de catálogo reproduziu cobertura.json.
+
+O roteiro JVM com Java 21 e Gradle 8.9 reproduziu os cenários A–J e a progressão sem diferenças nos dois TSV. Foram 399 casos sem violação, 1.800 consultas com 1.740 reutilizações e zero divergências, 1.141 estados com 1.114 compras simuladas. Em 133 composições o p95 foi de 28,930 ms para cálculo e gravação e 24,028 ms na reabertura. Estes tempos excluem captura e reconhecimento. Os resultados Android acima são da execução anterior. As pendências físicas e de cobertura continuam abertas.

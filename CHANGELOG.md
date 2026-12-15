@@ -1,5 +1,10 @@
 # 0.19.0 • Mudanças e correções
 
+## Retomada da validação 0.19.0
+
+O avaliador separa herói automático, manual e sem origem declarada. Desconta vazios corretos da detecção de equipamentos, contabiliza falsos positivos e informa classes sem amostra e associações sem anotação de dono. O APK permanece o da execução 49545021725.
+
+
 A branch parte de 8de8df9, posterior à referência de995d6. O histórico da V0.18 permanece preservado. Nenhum serviço externo foi alterado.
 
 - d5c2b45 recuperou a árvore materializada e separou os documentos históricos.

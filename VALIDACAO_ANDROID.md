@@ -23,6 +23,7 @@ O manifesto é uma lista de registros. Os caminhos são relativos ao manifesto. 
     "quadro": 3,
     "conjunto": "avaliacao",
     "origem": "aparelho-A e patch anotado",
+    "modo_heroi": "automatico",
     "esperado": "anotacoes/sessao-01-q3.json",
     "observado": "replays/sessao-01.json"
   }
@@ -57,3 +58,9 @@ python3 validacao/medir_android.py aparelhoA-sessao01.csv --minutos 30 --interva
 O CSV filtra o processo do assistente e guarda apenas tempo, PSS em KiB, CPU, carga, temperatura da bateria e estado térmico informado pelo sistema. Campo vazio indica métrica indisponível. A temperatura da bateria não é temperatura da CPU. Verifique se o cabo está carregando o aparelho antes de interpretar o consumo. Para medir impacto no jogo, repita o mesmo replay com painel desligado e ligado, fixando brilho, FPS, qualidade, rede e condições térmicas. Registre o contador visível de FPS quando disponível. Não atribua variações de uma rodada à captura sem repetição.
 
 Verifique a persistência em duas aberturas com o mesmo replay. No diagnóstico, compare decisão e origem da memória. Faça uma cópia das evidências antes de restaurar um catálogo. Confira nova consulta após alteração do conhecimento. A tela minimizada retorna ao compacto por toque e o cabeçalho permite arrastar o painel. Não compartilhe identificadores pessoais, capturas ou notificações de terceiros sem autorização.
+
+### Interpretação das métricas
+
+Declare `modo_heroi` por quadro como `automatico` para o replay sem indicação ou `manual` para uma seleção assistida. Sem essa declaração a medição fica em `heroi_proprio_indefinido`. Só `heroi_proprio` mede a meta automática. O avaliador depende da declaração correta de quem coleta.
+
+Use as métricas de `deteccao_itens` para avaliar identificações, incluindo falsos positivos em vazios. A linha de confusão de vazio representa alarmes falsos. `associacao_completa` mede pelo recall a fração de equipamentos ocupados com item, posição, equipe, herói e identidade corretos. Examine também `sem_anotacao_de_dono` antes de aceitar o resultado. Os totais antigos de slots incluem vazios. A lista `sem_amostra` usa os descritores desta distribuição.

@@ -96,3 +96,42 @@ def test_duplicate_does_not_count_toward_minimum_frames(tmp_path):
     report = evaluate(pairs, tmp_path)
     assert report["quadros_unicos_por_partida"] == {"m": 2}
     assert report["partidas_com_tres_quadros"] == 0
+
+
+def test_detection_excludes_true_negatives_and_counts_false_positives():
+    truth = row()
+    truth["slots"] += [{"slot": i, "estado": "EMPTY_CONFIRMED"} for i in range(2, 7)]
+    observed = json.loads(json.dumps(truth))
+    observed["slots"][1] = dict(observed["slots"][0], slot=2)
+    result = evaluate_row(truth, observed)
+    assert result["deteccao_itens"]["precisao"] == 0.5
+    assert result["deteccao_itens"]["recall"] == 1
+    assert result["associacao_completa"]["amostras"] == 1
+
+
+def test_missing_owner_and_wrong_owner():
+    assert evaluate_row(row(player=None), row())["sem_anotacao_de_dono"]["amostras"] == 1
+    assert evaluate_row(row(), row(hero="Nana"))["associacao_completa"]["recall"] == 0
+
+
+def test_manual_and_unknown_are_separate():
+    totals = defaultdict(Scores)
+    for mode in ("manual", "automatico", "indefinido"):
+        score({"placar": False, "jogadores": [], "heroi_proprio": "Layla"},
+              {"placar_atual": False, "jogadores": [],
+               "heroi_proprio": None if mode == "automatico" else "Layla"}, totals, {}, mode)
+    assert totals["heroi_proprio"].report()["abstencao"] == 1
+    for suffix in ("manual", "indefinido"):
+        assert totals["heroi_proprio_" + suffix].report()["tp"] == 1
+
+
+def test_full_evaluation_with_empty_prediction(tmp_path):
+    sample = inputs(tmp_path, "m1", "avaliacao", 1, "a" * 64)
+    path = tmp_path / sample["observado"]
+    replay = json.loads(path.read_text())
+    replay["quadros"][0]["jogadores"] = [row(state="EMPTY_CONFIRMED", item=None)]
+    path.write_text(json.dumps(replay))
+    result = evaluate([sample], tmp_path)["metricas"]
+    assert result["deteccao_itens"]["recall"] == 0
+    assert result["deteccao_itens"]["precisao"] is None
+    assert result["deteccao_slot_1"]["fn"] == 1

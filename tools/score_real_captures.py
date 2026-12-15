@@ -11,6 +11,7 @@ EMPTY = "<vazio>"
 MISATTRIBUTED = "<atribuição incorreta>"
 GROUPS = (
     "herois", "itens", "itens_atribuidos", "slots", "ocr", "equipe",
+    "deteccao_itens", "associacao_completa", "heroi_proprio_manual", "heroi_proprio_indefinido",
     "identidade", "inventario_completo", "heroi_proprio", "placar",
 )
 SLOT_STATES = {
@@ -30,13 +31,15 @@ class Scores:
         prediction = ABSTAIN if observed is None else str(observed)
         self.pairs[truth, prediction] += 1
 
-    def report(self):
+    def report(self, detection=False):
         def ratio(n, d):
             return round(n / d, 4) if d else None
 
         classes = sorted(
             {a for a, _ in self.pairs} | {b for _, b in self.pairs} - {ABSTAIN, MISATTRIBUTED}
         )
+        if detection:
+            classes = [label for label in classes if label != EMPTY]
         per_class = {}
         for label in classes:
             tp = self.pairs[label, label]
@@ -49,8 +52,13 @@ class Scores:
             }
         total = sum(self.pairs.values())
         covered = sum(n for (_, b), n in self.pairs.items() if b != ABSTAIN)
+        predictions = covered
+        if detection:
+            # A false alarm on an empty slot adds a prediction but no ground truth.
+            total = sum(n for (a, _), n in self.pairs.items() if a != EMPTY)
+            covered = sum(n for (a, b), n in self.pairs.items() if a != EMPTY and b != ABSTAIN)
         tp = sum(n for (a, b), n in self.pairs.items() if a == b)
-        fp = covered - tp
+        fp = predictions - tp
         fn = total - tp
         macro = [entry["f1"] for entry in per_class.values() if entry["amostras"]]
 
@@ -63,6 +71,11 @@ class Scores:
             "classes": per_class,
             "confusao": [{"esperado": a, "observado": b, "n": n} for (a, b), n in sorted(self.pairs.items())],
         }
+
+
+class DetectionScores(Scores):
+    def report(self):
+        return super().report(detection=True)
 
 
 def load(path):
@@ -109,7 +122,13 @@ def frame_for(export, number):
     return hits[0]
 
 
-def score(expected, actual, totals, identities):
+def score(expected, actual, totals, identities, mode="indefinido"):
+    if mode not in ("automatico", "manual", "indefinido"):
+        raise ValueError("Modo de identificação inválido")
+    if type(expected["placar"]) is not bool or type(actual["placar_atual"]) is not bool:
+        raise ValueError("Placar precisa ser booleano")
+    if not expected["placar"] and expected["jogadores"]:
+        raise ValueError("Tela sem placar não admite jogadores anotados")
     actual_board = bool(actual["placar_atual"])
     truth_board = bool(expected["placar"])
     totals["placar"].add(truth_board, actual_board)
@@ -123,6 +142,7 @@ def score(expected, actual, totals, identities):
                 label = visible_item(slot)
                 if label not in (None, EMPTY):
                     totals["itens"].add(EMPTY, label)
+                    totals.setdefault("deteccao_itens", DetectionScores()).add(EMPTY, label)
     for coords, truth in rows.items():
         prediction = predictions.get(coords, {})
         truth_id = truth.get("jogador_id")
@@ -154,7 +174,18 @@ def score(expected, actual, totals, identities):
             observation = visible_item(observed_slot)
             if truth_item is None:
                 continue
+            if truth_item != EMPTY or observation not in (None, EMPTY):
+                detected = None if observation == EMPTY else observation
+                totals.setdefault("deteccao_itens", DetectionScores()).add(truth_item, detected)
+                totals.setdefault(f"deteccao_slot_{slot_id}", DetectionScores()).add(truth_item, detected)
             if truth_item != EMPTY:
+                if expected_hero and expected_side and truth_id:
+                    owner_hit = proper_owner and observation == truth_item
+                    totals["associacao_completa"].add(
+                        truth_item, truth_item if owner_hit else
+                        None if observation in (None, EMPTY) else MISATTRIBUTED)
+                else:
+                    totals["sem_anotacao_de_dono"].add(truth_item, None)
                 totals["equipamentos_ocupados"].add(truth_item, observation)
             elif observation not in (EMPTY, None):
                 totals["itens_falsos_em_vazios"].add(EMPTY, observation)
@@ -175,6 +206,8 @@ def score(expected, actual, totals, identities):
                 totals[f"ocr_{field}"].add(truth[field], prediction.get(field))
     for field, group in (("tempo_partida", "ocr"), ("heroi_proprio", "heroi_proprio")):
         if expected.get(field) is not None:
+            if field == "heroi_proprio" and mode != "automatico":
+                group += "_" + mode
             totals[group].add(expected[field], actual.get(field))
             if field == "tempo_partida":
                 totals["ocr_tempo"].add(expected[field], actual.get(field))
@@ -182,10 +215,12 @@ def score(expected, actual, totals, identities):
 
 def evaluate(pairs, directory):
     totals = defaultdict(Scores, {label: Scores() for label in GROUPS})
+    totals["deteccao_itens"] = DetectionScores()
     seen = set()
     content_splits = {}
     splits = {}
     eligible = []
+    exports = {}
     for sample in pairs:
         match = sample["partida"]
         split = sample["conjunto"]
@@ -197,7 +232,10 @@ def evaluate(pairs, directory):
         if (match, frame) in seen:
             raise ValueError(f"Quadro repetido no manifesto: {match}/{frame}")
         seen.add((match, frame))
-        actual = frame_for(load(directory / sample["observado"]), frame)
+        path = directory / sample["observado"]
+        if path not in exports:
+            exports[path] = load(path)
+        actual = frame_for(exports[path], frame)
         digest = actual.get("sha256")
         if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
             raise ValueError(f"Quadro {match}/{frame}: SHA-256 ausente ou inválido")
@@ -219,7 +257,8 @@ def evaluate(pairs, directory):
         if truth.get("partida") != match or truth.get("quadro") != frame:
             raise ValueError(f"Anotação aponta para outro quadro: {match}/{frame}")
         origins[sample["origem"]] += 1
-        score(truth, observed, totals, ids[match])
+        mode = sample.get("modo_heroi", "indefinido")
+        score(truth, observed, totals, ids[match], mode)
         scored.add(digest)
         frames_per_match[match] += 1
     return {
@@ -243,6 +282,15 @@ def main():
         parser.error(str(error))
     if report["amostras"] == 0:
         parser.error("Conjunto sem quadros independentes de avaliação")
+    assets = Path(__file__).resolve().parents[1] / "android-app/app/src/main/assets"
+    from audit_visual_catalog import ALIASES, read_refs
+    heroes, items = read_refs(assets / "references_v7.txt")
+    report["sem_amostra"] = {}
+    for group, labels in (("herois", heroes), ("heroi_proprio", heroes),
+                          ("deteccao_itens", {ALIASES.get(i, i) for i in items})):
+        classes = report["metricas"][group]["classes"]
+        report["sem_amostra"][group] = sorted(
+            name for name in labels if not classes.get(name, {}).get("amostras"))
     print(json.dumps(report, indent=2, ensure_ascii=False))
 
 
