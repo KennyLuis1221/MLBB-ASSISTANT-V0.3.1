@@ -4,7 +4,7 @@ package com.mlbb.assistant
  * All prices are reference prices, no live sale value assumed.
  */
 object Recipe131 {
- data class Quote(val cost:Int,val consumed:Int,val component:String?=null)
+ data class Quote(val cost:Int,val consumed:Int,val component:String?=null, val consumedIndices:Set<Int> = emptySet())
  private data class Node(val name:String,val price:Int,val children:List<Node>)
  private data class Allocation(val mask:Int,val cost:Int,val actions:List<Action>)
  private data class Action(val name:String,val cost:Int,val consumed:Int)
@@ -38,6 +38,6 @@ object Recipe131 {
   val best=solve(root,0,false).sortedWith(compareBy<Allocation>{it.cost}.thenByDescending{Integer.bitCount(it.mask)}).firstOrNull()?:return null
   val free=budget?.takeIf{it>=0}
   val action=if(free!=null&&free<best.cost)best.actions.filter{it.name!=root.name&&it.cost in 1..free&&(stock.size<6||it.consumed>0)}.maxWithOrNull(compareBy<Action>{it.cost}.thenBy{it.consumed}.thenBy{it.name}) else null
-  return Quote(best.cost,Integer.bitCount(best.mask),action?.name)
+  return Quote(best.cost,Integer.bitCount(best.mask),action?.name,stock.indices.filter { best.mask and (1 shl it) != 0 }.toSet())
  }
 }

@@ -147,11 +147,14 @@ object Combat132 {
   if(attackRate !in 0.0..10.0)return null
   return hit(Hit(raw,type,critAllowed=true),a,d)?.times(attackRate)
  }
- /** A modest numerical marginal signal, not a simulated skill rotation. Missing level uses explicit level-15 reference. */
+ /** A modest numerical marginal signal, not a simulated skill rotation. Unknown level disables marginal simulation. */
  fun marginal(db:GameData13.Snapshot,hero:String,owned:List<String>,candidate:String,level:Int?,foes:List<StrategicEngine.Player>):Double{
-  if(owned.size>=6||candidate in owned)return 0.0
-  val before=stats(db,hero,level?:15,owned)?:return 0.0
-  val after=stats(db,hero,level?:15,owned+candidate)?:return 0.0
+  if(level==null||candidate in owned)return 0.0
+  val consumed=Recipe131.quote(db,candidate,owned,null)?.consumedIndices?:return 0.0
+  val kept=owned.filterIndexed{index,_->index !in consumed}
+  if(kept.size>=6)return 0.0
+  val before=stats(db,hero,level,owned)?:return 0.0
+  val after=stats(db,hero,level,kept+candidate)?:return 0.0
   val h=db.hero(hero)?:return 0.0
   val p=foes.mapNotNull{foe->foe.level?.let{stats(db,foe.hero,it,foe.items.take(6))}}
   val events=events(db,hero).filter{!it.conditional}.distinctBy{it.skill}

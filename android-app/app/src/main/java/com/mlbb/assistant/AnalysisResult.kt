@@ -38,5 +38,7 @@ data class AnalysisResult(
     val matchId: String? = null, val stateVersion: Long = 0, val ownPlayerId: String? = null,
     val clockEstimated: Boolean = false, val inventoryComplete: Boolean = false,
     val frameValid: Boolean = true, val recommendation: StrategicEngine.Recommendation? = null,
+    val stages:Map<String,Long> = emptyMap(), val scoreTrace:String = "",
+    val memorySource:String = "", val events:List<String> = emptyList(),
     val futureAlternatives: List<String> = emptyList()
 )

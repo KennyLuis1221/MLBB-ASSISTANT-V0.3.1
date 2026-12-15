@@ -250,8 +250,8 @@ class MainActivity : Activity() {
         val hero=input("Seu herói","Layla")
         val level=input("Seu nível","15")
         val targets=input("Alvos: nome|ouro|nível|K/D/A|item+item; próximo","Tigreal||15||Valkyrie's Shield")
-        val first=input("Build A: itens separados por vírgula","Swift Boots, Berserker's Fury, Windtalker")
-        val second=input("Build B: itens separados por vírgula","Swift Boots, Demon Hunter Sword, Corrosion Scythe")
+        val first=input("Build A: itens separados por vírgula","")
+        val second=input("Build B: itens separados por vírgula","")
         val sale=input("Valores de venda reais por slot: 1=ouro,2=ouro (opcional)","")
         val budget=input("Saldo atual real (opcional)","")
         val pool=input("Itens candidatos a troca (opcional)","")
@@ -269,7 +269,7 @@ class MainActivity : Activity() {
             if(results.size!=listOf(a,b).distinct().size)out.addView(label("Build inválida ou com conflito de equipamento.",12,muted))
             for(r in results){
                 val m=r.metrics
-                out.addView(label(r.items.joinToString(" → "),14,gold,true))
+                out.addView(label(if(r.items==a)"Cenário A" else "Cenário B",14,gold,true))
                 out.addView(label("Preço de referência: "+m.price+" • Pontuação do modelo: "+fmt(r.score)+" • Hit básico "+fmt(m.basicHit)+" • média de eventos "+fmt(m.sampleSkillDamage)+" ("+m.skillSamples+" amostras) • HP efetivo físico "+fmt(m.physicalEhp)+" • mágico "+fmt(m.magicEhp),12,white))
             }
             val pairs=sale.text.toString().split(",",";").mapNotNull{v->v.split("=",limit=2).takeIf{it.size==2}?.let{parts->val idx=parts[0].trim().toIntOrNull();val value=parts[1].trim().toIntOrNull();if(idx!=null&&value!=null)(idx-1) to value else null}}.toMap()
@@ -277,7 +277,7 @@ class MainActivity : Activity() {
                 val swaps=BuildCompare14.swaps(db,h.name,l,a,list(pool.text.toString()),pairs,budget.text.toString().toIntOrNull(),players.players)
                 out.addView(label("TROCAS CONDICIONAIS (1 OU 2 SLOTS)",12,cyan,true))
                 if(swaps.isEmpty())out.addView(label("Nenhuma troca positiva e acessível no modelo. Informe seis itens e valores reais.",12,muted))
-                for(s in swaps)out.addView(label(s.oldItems.joinToString(" + ")+" → "+s.newItems.joinToString(" + ")+" • custo líquido "+s.netCost+" ouro • ganho "+fmt(s.score),12,white))
+                for(s in swaps.take(1))out.addView(label(s.oldItems.joinToString(" + ")+" → "+s.newItems.joinToString(" + ")+" • custo líquido "+s.netCost+" ouro • ganho "+fmt(s.score),12,white))
             }
         })
         ui.addView(out)

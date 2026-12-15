@@ -66,8 +66,7 @@ jobs:
           disable-animations: true
           working-directory: android-app
           script: |
-            adb shell settings put global airplane_mode_on 1
-            adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true
+            adb shell cmd connectivity airplane-mode enable
             adb shell svc wifi disable
             adb shell svc data disable
             gradle --no-daemon -PmlbbCommit="$GITHUB_SHA" :app:connectedDebugAndroidTest
@@ -86,7 +85,6 @@ jobs:
           working-directory: android-app
           script: |
             adb shell settings put global airplane_mode_on 1
-            adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true
             adb shell svc wifi disable
             adb shell svc data disable
             gradle --no-daemon -PmlbbCommit="$GITHUB_SHA" :app:connectedDebugAndroidTest

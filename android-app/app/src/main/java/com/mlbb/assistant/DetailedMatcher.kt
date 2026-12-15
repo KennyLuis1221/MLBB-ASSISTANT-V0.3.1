@@ -99,11 +99,16 @@ class DetailedMatcher(context: Context) {
             } }
             val portraitTotal = portraitCounts.sum()
             val anchorTotal = anchorsBySide.sum()
-            val valid = anchorsBySide.all { it >= 2 } ||
+            val itemRows = if (calibrated && portraitTotal < 4 && anchorTotal < 4) (0..1).map { side ->
+                geometry.count { row -> row.side == side && row.slots.take(2).any { box ->
+                    match(b,box.x,box.y,box.size,'i') != null
+                } }
+            } else emptyList()
+            val valid = itemRows.size == 2 && itemRows.all { it >= 2 } || anchorsBySide.all { it >= 2 } ||
                 hasScoreboardText && anchorTotal >= 3 ||
                 calibrated && hasScoreboardText && portraitTotal + anchorTotal >= 2 ||
                 portraitCounts.all { it >= 2 }
-            return Trial(name, geometry, portraits, anchorTotal * 3 + portraitTotal * 2 + if (calibrated) 2 else 0, valid)
+            return Trial(name, geometry, portraits, itemRows.sum() + anchorTotal * 3 + portraitTotal * 2 + if (calibrated) 2 else 0, valid)
         }
         fun pixel(slot: BoardCalibration.Slot) = Box((slot.x*w).toInt(), (slot.y*h).toInt(), (slot.size*w).toInt().coerceAtLeast(12))
         val trials = mutableListOf<Trial>()

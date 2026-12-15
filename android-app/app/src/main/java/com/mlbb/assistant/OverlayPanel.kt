@@ -62,6 +62,7 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
         setPadding(dp(7), dp(6), dp(7), dp(6))
         background = bg(navy, gold, 15)
     }
+    private val badge=ImageView(context).apply { setImageResource(R.drawable.ic_assistant);visibility=View.GONE }
     private val heading=label("M",18,gold,true)
     private val compactArt = ImageView(context).apply {
         visibility = View.GONE
@@ -75,6 +76,7 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
         gravity = Gravity.CENTER_VERTICAL
         minimumHeight = dp(48)
         isFocusable = true
+        addView(badge,LinearLayout.LayoutParams(dp(22),dp(22)))
         addView(heading)
         addView(compactArt, LinearLayout.LayoutParams(dp(26), dp(26)))
         setOnLongClickListener {
@@ -162,7 +164,8 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
         val data = lastResult
         val hasEvidence = data != null &&
             (data.hero != null || data.players.isNotEmpty() || data.draftPicks.isNotEmpty() || data.item != null)
-        heading.text = if (expanded) "◈  MLBB ASSISTANT   −" else if (hasEvidence) "M •" else "M"
+        badge.visibility=if(minimized) View.VISIBLE else View.GONE
+        heading.text = if (minimized) { if(paused) "Ⅱ" else if(hasEvidence) "●" else "…" } else if (expanded) "◈  MLBB ASSISTANT   −" else if (hasEvidence) "M •" else "M"
         heading.setTextColor(if (!minimized) gold else if (paused) muted else if (hasEvidence) cyan else gold)
         compactArt.visibility = if (!expanded && !minimized && compactArt.drawable != null) View.VISIBLE else View.GONE
         compact.visibility = if (expanded || minimized) View.GONE else View.VISIBLE
@@ -308,7 +311,7 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
             })
         }
         }
-        diagnostic.text=result.visionStatus
+        diagnostic.text=listOf(result.visionStatus,result.memorySource).filter { it.isNotBlank() }.joinToString(" • ")
         refreshAge(result)
     }
     private fun renderCompact(result: AnalysisResult) {
@@ -320,7 +323,8 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
             else -> "SME"
         }
         compact.text = if (result.item == null) result.status + age
-            else "$state$age\n${result.item}\n${result.reason.substringBefore('.').take(40)}"
+            else "$state$age\n${result.item}\n" + (result.recommendation?.componentNow?.let { "Agora • $it" }
+                ?: result.reason.substringBefore('.').take(40))
     }
     private fun refreshAge(result:AnalysisResult) {
         val now = SystemClock.elapsedRealtime()

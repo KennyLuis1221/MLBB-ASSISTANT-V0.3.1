@@ -1,0 +1,58 @@
+package com.mlbb.assistant
+
+import java.io.File
+import com.mlbb.assistant.StrategicMemory.Grade
+
+/** One private file per SHA-256 key. Never stores images or player identifiers. */
+class SituationCache(private val root: File, private val limit: Int = 96,
+                     private val ttl:Long = 7L*24*3600*1000) {
+    var hit=false
+        private set
+    var lookupUs=0L
+    var teamUs=0L
+    var simulationUs=0L
+    var signature=""
+        private set
+
+    fun key(db:GameData13.Snapshot,s:StrategicEngine.State):String {
+        fun players(p:List<StrategicEngine.Player>) = p.map { it.copy(items=it.items.sorted()) }.sortedBy{it.toString()}
+        val normalized=s.copy(owned=s.owned.sorted(),enemies=players(s.enemies),allies=players(s.allies),
+            prices=s.prices.toSortedMap(),enemyItemsAggregate=s.enemyItemsAggregate.sorted())
+        return StrategicMemory.hash(listOf(StrategicMemory.VERSION,Patch15.version,db.digest,normalized).joinToString("|"))
+    }
+
+    fun read(key:String, now:Long=System.currentTimeMillis()):List<Grade>? {
+        val start=System.nanoTime()
+        signature=key
+        val rows=runCatching {
+            val file=File(root,key)
+            require(file.length() in 1L..65536L && now-file.lastModified() in 0..ttl)
+            val lines=file.readLines()
+            val payload=lines.drop(1).joinToString("\n")
+            require(lines.first()==StrategicMemory.hash(key+payload))
+            lines.drop(1).map { line ->
+                val a=line.split('\t')
+                Grade(a[0],a[1].toDouble().also{require(it.isFinite())},a[2],a[3])
+            }.also{require(it.isNotEmpty())}
+        }.getOrNull()
+        hit=rows!=null
+        lookupUs=(System.nanoTime()-start)/1000
+        return rows
+    }
+
+    fun write(key:String, rows:List<Grade>) {
+        hit=false
+        runCatching {
+            root.mkdirs()
+            val payload=rows.joinToString("\n") { listOf(it.name,it.score,it.reason,it.trace).joinToString("\t") }
+            val temp=File.createTempFile("sme", ".tmp",root)
+            try {
+                temp.writeText(StrategicMemory.hash(key+payload)+"\n"+payload)
+                check(temp.renameTo(File(root,key)))
+            } finally { temp.delete() }
+            val now=System.currentTimeMillis()
+            root.listFiles()?.filter{it.name.length==64}?.sortedByDescending{it.lastModified()}
+                ?.forEachIndexed { index,f -> if(index>=limit || now-f.lastModified() !in 0..ttl) f.delete() }
+        }
+    }
+}

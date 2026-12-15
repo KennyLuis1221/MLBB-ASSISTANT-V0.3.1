@@ -65,6 +65,10 @@ internal class LiveDiagnostics(context: Context) {
 
     @Synchronized
     fun analyzed(result: AnalysisResult, duration: Long, processing: Long) {
+        fields.put("etapas_us", JSONObject(result.stages))
+            .put("memoria",result.memorySource).put("utilidade",result.scoreTrace)
+            .put("historico",JSONArray(result.events)).put("ameacas",result.threatSummary)
+            .put("motor",StrategicMemory.VERSION)
         measure("publicacao", duration)
         measure("processamento", processing)
         if (result.currentBoard) {
@@ -141,7 +145,7 @@ internal class LiveDiagnostics(context: Context) {
             .put("jogadores", JSONArray()).put("heroi_proprio", JSONObject.NULL)
             .put("base", JSONObject.NULL).put("tempo_partida", JSONObject.NULL)
         for (key in listOf("idade_observacao_ms", "justificativa_base", "ocr", "estado_versao",
-                "tempo_estimado", "inventario_completo")) fields.remove(key)
+                "tempo_estimado", "inventario_completo", "historico", "etapas_us", "utilidade", "memoria", "ameacas")) fields.remove(key)
         fields.put("estado", status)
         state(status, reason)
     }

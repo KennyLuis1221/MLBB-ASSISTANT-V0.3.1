@@ -13,7 +13,7 @@ object StrategicEngine {
                      val budget:Int?=null,val prices:Map<String,Int> = emptyMap(),
                      val inventoryKnown:Boolean=false,val armorHint:Boolean=false,
                      val healingHint:Boolean=false,val magicHint:Boolean=false,
-                     val enemyItemsAggregate:List<String> = emptyList(),val lane:String?=null,val rank:String="all")
+                     val enemyItemsAggregate:List<String> = emptyList(),val lane:String?=null,val rank:String="all", val confidence:String="")
     data class Choice(val item:String,val score:Double,val why:List<String>)
     data class Recommendation(
         val item: String, val reasons: List<String>, val enemyEvidence: List<String>,
@@ -22,7 +22,7 @@ object StrategicEngine {
     )
     data class Result(val next:String?,val reason:String,val alternatives:List<String>,val plan:List<String>,
                       val threat:String,val profile:String,val purchase:String?,val evaluated:Int,
-                      val recommendation: Recommendation? = null, val futureAlternatives: List<String> = emptyList())
+                      val recommendation: Recommendation? = null, val futureAlternatives: List<String> = emptyList(), val trace:String="", val urgent:Boolean=false)
     private val armor=setOf("Antique Cuirass","Blade Armor","Brute Force Breastplate","Dominance Ice","Dreadnaught Armor","Steel Legplates","Leather Jerkin")
     private val resist=setOf("Athena's Shield","Radiant Armor","Oracle","Magic Resist Cloak","Silence Robe")
     private val hp=setOf("Guardian Helmet","Cursed Helmet","Ares Belt","Vitality Crystal")

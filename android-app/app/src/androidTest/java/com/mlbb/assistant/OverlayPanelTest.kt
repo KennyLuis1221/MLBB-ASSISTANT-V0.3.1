@@ -82,6 +82,13 @@ class OverlayPanelTest {
         assertEquals(View.GONE, scroll().visibility)
     }
 
+    @Test fun offlinePackageAndAirplaneMode() {
+        val permissions = context.packageManager.getPackageInfo(context.packageName, android.content.pm.PackageManager.GET_PERMISSIONS).requestedPermissions.orEmpty()
+        assertFalse("android.permission.INTERNET" in permissions)
+        assertFalse("android.permission.ACCESS_NETWORK_STATE" in permissions)
+        assertEquals(1, android.provider.Settings.Global.getInt(context.contentResolver, android.provider.Settings.Global.AIRPLANE_MODE_ON, 0))
+    }
+
     @Test fun minimizeRestoreAndExpand() = main {
         val width = (root().layoutParams as WindowManager.LayoutParams).width
         assertTrue(header().performLongClick())

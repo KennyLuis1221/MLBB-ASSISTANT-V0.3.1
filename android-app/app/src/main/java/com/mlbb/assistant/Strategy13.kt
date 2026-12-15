@@ -99,10 +99,13 @@ object Strategy13 {
   return Buy(name,remaining,component,detail)
  }
 
- fun recommend(s:StrategicEngine.State):StrategicEngine.Result {
-  val db=GameData13.current?:return StrategicEngine.recommend(s)
-  val h=db.hero(s.hero)?:return StrategicEngine.recommend(s)
-  val legacy=StrategicEngine.recommend(s)
+ fun waiting(reason:String)=StrategicEngine.Result(null,reason,emptyList(),emptyList(),"","SME",null,0)
+ fun recommend(input:StrategicEngine.State, memory:SituationCache?=null, incumbent:String?=null):StrategicEngine.Result {
+  fun ordered(players:List<StrategicEngine.Player>)=players.map{it.copy(items=it.items.sorted())}.sortedBy{it.toString()}
+  val s=input.copy(enemies=ordered(input.enemies),allies=ordered(input.allies),owned=input.owned.sorted())
+  val db=GameData13.current?:return waiting("Catálogo indisponível")
+  val h=db.hero(s.hero)?:return waiting("Confirme seu herói no placar")
+
   val owned=s.owned.mapNotNull(db::canonicalItem)
   val full=owned.filter{db.items[it]?.let{v->eligible(db,v)}==true}
   val unknown=s.owned.size!=owned.size||s.owned.size>6
@@ -115,62 +118,33 @@ object Strategy13 {
   val builds=ranked.ifEmpty{sameLane}.ifEmpty{allBuilds.filter{it.rank=="all"}}
   val seeds=(builds.filter{it.type=="played"}.sortedByDescending{it.frequency}.take(6)+
     builds.filter{it.type in setOf("guide","curated")}.take(4)).ifEmpty{builds.take(8)}
-  val legacyNames=legacy.plan.mapNotNull(db::canonicalItem)
   val skillTags=db.skills[h.name].orEmpty().flatMap{it.tags}.toSet()
-  val aggregate=s.enemyItemsAggregate.mapNotNull(db::canonicalItem)
-  fun weight(p:StrategicEngine.Player):Double{
-   val g=if(s.ownGold!=null&&s.ownGold>0&&p.totalGold!=null)((p.totalGold.toDouble()/s.ownGold)-1).coerceIn(-.3,1.0)else 0.0
-   val l=if(p.level!=null&&s.ownLevel!=null)((p.level-s.ownLevel)*.07).coerceIn(-.2,.4)else 0.0
-   val k=if(p.kills!=null&&p.deaths!=null)((p.kills-p.deaths)*.04).coerceIn(-.2,.4)else 0.0
-   return (1+g+l+k).coerceIn(.5,2.5)
+  val collectiveStart=System.nanoTime()
+  val team=StrategicMemory.analyze(db,s)
+  memory?.teamUs=(System.nanoTime()-collectiveStart)/1000
+  val rows=db.knowledge.rows.getValue(h.name)
+  val eligibleItems=db.items.values.filter { i ->
+    eligible(db,i) && i.price!=null && (seeds.any{i.name in it.items} ||
+      !(h.damage=="Magic" && i.category=="Attack" && "Physical Attack" in i.bonus && "Adaptive" !in i.bonus ||
+        h.damage=="Physical" && "Support" !in h.roles && i.category=="Magic" && "Magic Power" in i.bonus))
   }
-  fun threat(pred:(GameData13.Hero,StrategicEngine.Player)->Boolean)=foes.filter{pred(it.first,it.second)}.sumOf{weight(it.second)}
-  val a=threat{_,p->p.items.mapNotNull(db::canonicalItem).any{it in armor}}.coerceAtLeast(aggregate.count{it in armor}.coerceAtMost(5).toDouble()).coerceAtLeast(if(s.armorHint)2.0 else 0.0)
-  val m=threat{_,p->p.items.mapNotNull(db::canonicalItem).any{it in resist}}.coerceAtLeast(aggregate.count{it in resist}.coerceAtMost(5).toDouble())
-  val heal=threat{v,p->"Regen" in v.traits||v.name in setOf("Estes","Floryn","Angela","Rafaela")||p.items.mapNotNull(db::canonicalItem).any{db.items[it]?.bonus?.contains("Vamp",true)==true||db.items[it]?.bonus?.contains("Lifesteal",true)==true}}.coerceAtLeast(if(s.healingHint)2.0 else 0.0)
-  val magic=threat{v,_->v.damage in setOf("Magic","Mixed")&&"Burst" in v.traits}.coerceAtLeast(if(s.magicHint)2.0 else 0.0)
-  val physical=threat{v,_->v.damage in setOf("Physical","Mixed")&&("Burst" in v.traits||"Marksman" in v.roles)}
-  val tank=threat{v,_->"Tank" in v.roles}
-  val cc=threat{v,_->has(v,control)}
-  val allyAnti=s.allies.any{p->p.items.mapNotNull(db::canonicalItem).any{it in antiHeal}}
-  data class Candidate(val name:String,val score:Double,val why:List<String>)
-  val candidates=db.items.values.filter{eligible(db,it)}.mapNotNull{i->
-   val pureMagic=h.damage=="Magic";val purePhysical=h.damage=="Physical"
-   val tankRole="Tank" in h.roles&&"Marksman" !in h.roles
-   val support="Support" in h.roles
-   val observed=seeds.any{i.name in it.items}
-   if(!observed&&((pureMagic&&i.category=="Attack"&&"Physical Attack" in i.bonus&&"Adaptive" !in i.bonus)||(purePhysical&&!support&&i.category=="Magic"&&"Magic Power" in i.bonus)))return@mapNotNull null
-   var score=3.0;val why=mutableListOf<String>()
-   fun bonus(v:Double,r:String){score+=v;why.add(r)}
-   val seedScore=seeds.mapNotNull{b->b.items.indexOf(i.name).takeIf{it>=0}?.let{pos->
-     (if(b.type=="played")24.0 else 18.0)-pos*2+b.frequency.coerceIn(0.0,100.0)*.06}}.maxOrNull()
-   if(seedScore!=null)bonus(seedScore,"equipamento em build comunitária de referência")
-   val old=legacyNames.indexOf(i.name);if(old>=0)bonus(17.0-old*1.8,"candidato do perfil anterior")
-   if("Attack Speed" in i.bonus&&"basic attack" in skillTags&&h.damage!="Magic")bonus(7.0,"sinergia possível com ataques básicos")
-   if("Cooldown" in i.bonus&&("Mage" in h.roles||support))bonus(5.0,"recarga de habilidades")
-   if(i.category=="Defense"&&tankRole)bonus(8.0,"função de linha de frente")
-   if(i.category=="Attack"&&purePhysical&&"Physical Attack" in i.bonus)bonus(4.0,"atributo de ataque físico")
-   if(i.category=="Magic"&&pureMagic&&"Magic Power" in i.bonus)bonus(4.0,"atributo de poder mágico")
-   if("Spell Vamp" in i.bonus&&("Regen" in h.traits||"Fighter" in h.roles))bonus(3.0,"sustentação possível")
-   if("Lifesteal" in i.bonus&&"Marksman" in h.roles)bonus(3.0,"sustentação de ataques")
-   if(s.inventoryKnown&&s.budget!=null&&s.budget>=0&&owned.size<=6&&i.name !in full){
-     val cost=Recipe131.quote(db,i.name,owned,null)?.cost
-     if(cost!=null&&cost<=s.budget)bonus(4.0,"custo estimado cabe no saldo informado")
-   }
-   if(i.name in penetration&&h.damage!="Magic"&&a>0)bonus(15+14*a,"armadura adversária")
-   if(i.name=="Divine Glaive"&&h.damage!="Physical"&&m>0)bonus(15+14*m,"resistência mágica adversária")
-   if(i.name in antiHeal&&heal>0)bonus((if(allyAnti)7 else 18)+12*heal,"cura/sustentação"+if(allyAnti)" (aliado já tem anti-cura)" else "")
-   if(i.name=="Valkyrie's Shield"&&magic>0)bonus(14+13*magic,"explosão mágica")
-   if(i.name in setOf("Antique Cuirass","Blade Armor")&&physical>0)bonus(10+9*physical,"ameaça física")
-   if(i.name=="Tough Boots"&&cc>0)bonus(6+4*cc,"controle adversário")
-   if(i.name=="Demon Hunter Sword"&&tank>0&&"basic attack" in skillTags&&h.damage!="Magic")bonus(8+10*tank,"alvos resistentes e ataques básicos")
-   if(i.category=="Movement"&&full.none{db.items[it]?.category=="Movement"}&&s.minute!=null&&s.minute in 0..5)bonus(15.0,"fase inicial")
-   if(i.name=="Immortality"&&(s.minute?:0)>=15)bonus(14.0,"fase avançada")
-   if(i.name=="Sky Piercer"&&s.ownGold!=null&&foes.isNotEmpty()&&foes.all{p->p.second.totalGold?.let{g->s.ownGold>g}==true})bonus(8.0,"vantagem econômica observada")
-   val gain=Combat132.marginal(db,h.name,owned,i.name,s.ownLevel,s.enemies)
-   if(gain>0.01)bonus(gain,"ganho numérico estimado de atributos/hit/EHP (modelo parcial)")
-   Candidate(i.name,score,why.ifEmpty{listOf("candidato situacional")})
-  }.sortedWith(compareByDescending<Candidate>{it.score}.thenBy{it.name})
+  val key=memory?.key(db,s)
+  val loaded=if(memory!=null && key!=null) memory.read(key)?.takeIf { grades ->
+    grades.map{it.name}.sorted()==eligibleItems.map{it.name}.sorted()
+  } else null
+  val simulationStart=System.nanoTime()
+  val candidates=loaded ?: eligibleItems.map { i ->
+    val reference=seeds.maxOfOrNull { b ->
+      val pos=b.items.indexOf(i.name)
+      if(pos<0)0.0 else (1-.12*pos)*(if(b.type=="played")1.0 else .85)
+    } ?: 0.0
+    val gain=Combat132.marginal(db,h.name,owned,i.name,s.ownLevel,s.enemies)
+    val quote=if(s.inventoryKnown&&!unknown)Recipe131.quote(db,i.name,owned,s.budget)else null
+    StrategicMemory.grade(team,h,i,rows.getValue(i.name),s,reference,gain,quote)
+  }.sortedWith(compareByDescending<StrategicMemory.Grade>{it.score}.thenBy{it.name}).also{
+    if(memory!=null && key!=null)memory.write(key,it)
+  }
+  memory?.simulationUs=(System.nanoTime()-simulationStart)/1000
   fun valid(n:String,inv:List<String>):Boolean{
    if(n in inv)return false
    val i=db.items[n]?:return false
@@ -180,19 +154,19 @@ object Strategy13 {
    if(n=="Golden Staff"&&inv.any{it in crit}||n in crit&&"Golden Staff" in inv)return false
    return true
   }
-  val threatText=listOfNotNull(if(a>0)"armadura" else null,if(m>0)"resistência mágica" else null,if(heal>0)"cura" else null,if(magic>0)"burst mágico" else null,if(physical>0)"dano físico" else null,if(cc>0)"controle" else null).joinToString(" • ").ifBlank{"sem ameaça específica confirmada"}+
-   " | "+foes.size+"/5 inimigos • "+allies.size+"/4 aliados"
+  val threatText=team.summary.ifBlank{"Sem ameaça confirmada"}+" • "+foes.size+"/5 inimigos"
   if(full.size>=6||s.owned.size>=6&&unknown){
    val scores=candidates.associateBy{it.name}
    val replacements=if(s.inventoryKnown&&!unknown&&full.size==6)full.flatMap{old->
     candidates.filter{it.name!=old&&valid(it.name,full-old)&&(db.items[old]?.category!="Movement"||db.items[it.name]?.category=="Movement")}.map{Triple(old,it,it.score-(scores[old]?.score?:10.0)+Combat132.marginal(db,h.name,full-old,it.name,s.ownLevel,s.enemies)-Combat132.marginal(db,h.name,full-old,old,s.ownLevel,s.enemies))}
    }.filter{it.third>=22}.maxByOrNull{it.third}else null
-   val detail=replacements?.let{"Avaliar troca: "+it.first+" → "+it.second.name+"; "+it.second.why.joinToString("; ")+"; custo de revenda não confirmado."}?:"Inventário cheio/incerto: não indicar venda sem evidência."
+   val detail=replacements?.let{"Avaliar troca: "+it.first+" → "+it.second.name+"; "+it.second.reason+"; custo de revenda não confirmado."}?:"Inventário cheio/incerto: não indicar venda sem evidência."
    return StrategicEngine.Result(null,detail,emptyList(),full.take(6),threatText,"Banco comunitário "+db.date,detail,0)
   }
   val firstQuotes = mutableMapOf<String, Recipe131.Quote?>()
   fun canStart(name: String): Boolean {
-   if (owned.size < 6 && s.owned.size < 6) return true
+   if (unknown) return false
+   if (owned.size < 6) return Recipe131.quote(db,name,owned,null)!=null
    return !unknown && firstQuotes.getOrPut(name) { Recipe131.quote(db,name,owned,null) }?.consumed?.let { it > 0 } == true
   }
   data class Path(val items:List<String>,val score:Double)
@@ -201,8 +175,9 @@ object Strategy13 {
    val next=beam.flatMap{path->candidates.filter{valid(it.name,full+path.items)&&
     (depth!=0||canStart(it.name))}.map{c->
     evaluated++
-    val combo=if(c.name in setOf("Golden Staff","Demon Hunter Sword","Corrosion Scythe")&&(full+path.items).any{it in setOf("Golden Staff","Demon Hunter Sword","Corrosion Scythe")}&&"basic attack" in skillTags)6.0 else 0.0
-    Path(path.items+c.name,path.score+(c.score+combo)/(1+depth*.28))
+    val combo=if(c.name in setOf("Golden Staff","Demon Hunter Sword","Corrosion Scythe")&&path.items.any{it in setOf("Golden Staff","Demon Hunter Sword","Corrosion Scythe")}&&"basic attack" in skillTags)6.0 else 0.0
+    val continuity=if(depth==0 && !team.urgent && incumbent==c.name) 2.0 else 0.0
+    Path(path.items+c.name,path.score+(c.score+combo+continuity)/(1+depth*.65))
    }}
    if(next.isEmpty())break
    beam=next.sortedWith(compareByDescending<Path>{it.score}.thenBy{it.items.joinToString("|")}).take(24)
@@ -216,16 +191,19 @@ object Strategy13 {
   val decision=next?.let{buy(db,it,owned,s.budget,s.inventoryKnown&&!unknown,s.prices.entries.firstOrNull{e->db.canonicalItem(e.key)==it}?.value)}
   val purchase=decision?.detail
      ?:if(s.owned.size>=6)"Sem compra segura: inventário cheio; confirme componentes ou libere espaço." else null
-  val reason=(choice?.why?.joinToString("; ")?: "Sem compra válida")+
+  val reason=(choice?.reason?: "Sem compra válida").trimEnd('.')+
    (if(!s.inventoryKnown||unknown)". Inventário parcial: sugestão provisória" else "")+". Dados comunitários "+db.date+"; não certificados pelo patch."
   val alternatives = candidates.filter { valid(it.name, full) && it.name != next }.partition { canStart(it.name) }
   val explanation = if (choice == null) null else StrategicEngine.Recommendation(
-      item = choice.name, reasons = choice.why, enemyEvidence = foes.map { it.first.name },
+      item = choice.name, reasons = listOf(choice.reason), enemyEvidence = foes.map { it.first.name },
       remainingCost = decision?.remaining, buyableNow = decision?.remaining?.let { cost ->
           s.budget?.let { it >= cost && canStart(choice.name) }
       }, componentNow = decision?.component, inventoryConfirmed = s.inventoryKnown && !unknown)
   return StrategicEngine.Result(next,reason,alternatives.first.take(3).map{it.name},(full+path).take(6),threatText,
     if(seeds.isEmpty())"Perfil factual + regras, sem build observada" else "Perfil factual + "+seeds.size+" builds de referência; "+seeds.first().rank+"/"+seeds.first().lane,purchase,evaluated,
-    explanation, alternatives.second.take(3).map { it.name })
+    explanation, alternatives.second.take(3).map { it.name },
+    trace=choice?.let { it.trace+" #"+(it.score*100).toInt()+
+      " • margem local "+((it.score-(alternatives.first.firstOrNull()?.score?:0.0))*100).toInt()+
+      if(incumbent==it.name&&!team.urgent)" • continuidade" else "" }.orEmpty(), urgent=team.urgent)
  }
 }

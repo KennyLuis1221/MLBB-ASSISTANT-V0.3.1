@@ -13,6 +13,8 @@ object GameData13 {
  data class ComboRef(val hero:String,val type:String,val steps:List<String>)
  data class Gap(val from:String,val to:String,val rank:String,val value:Double)
  data class Snapshot(val date:String,val heroes:Map<String,Hero>,val skills:Map<String,List<Skill>>,val items:Map<String,Item>,val builds:Map<String,List<Build>>,val counters:Map<Triple<String,String,String>,Double>,val synergy:Map<Triple<String,String,String>,Double>,val combos:Map<String,List<ComboRef>> = emptyMap()) {
+  val knowledge by lazy { StrategicMemory.Knowledge(this) }
+  val digest by lazy { StrategicMemory.hash(toString()) }
   fun hero(s:String?)=heroes.values.firstOrNull{it.name.equals(s?.trim(),true)}
   fun canonicalItem(s:String):String?{
    val v=normalizeItem(s)

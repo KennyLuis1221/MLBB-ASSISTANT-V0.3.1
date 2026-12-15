@@ -16,7 +16,10 @@ import kotlin.math.abs
 class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
     private val dataset = CatalogStorage.load(context)
     private val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-    private var ocrLimit = 1920
+    private var ocrLimit = 1440
+    private val memory = SituationCache(java.io.File(context.noBackupFilesDir, "sme19"))
+    private var session = ""
+    private val history = ArrayDeque<String>()
     private var scaleX = 1f
     private var scaleY = 1f
 
@@ -41,6 +44,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         match.reset()
         cash = RepeatedField(7_000L)
         cached = null
+        history.clear()
         phase = ScreenEvidence.UNKNOWN
     }
 
@@ -52,7 +56,9 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
     }
 
     private fun analyzeValid(b: Bitmap, heroHint: String, now: Long): AnalysisResult {
+        val startNs = System.nanoTime()
         val recognized = runCatching { readText(b) }
+        val ocrNs = System.nanoTime()
         val lines = recognized.getOrNull()?.textBlocks.orEmpty().flatMap { it.lines }
         val tokens = lines.flatMap { it.elements }
         val ocrError = recognized.exceptionOrNull()?.javaClass?.simpleName
@@ -126,10 +132,16 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         }
         val highlight = matcher.highlight(b, board.rows)?.let { it.side to it.index }
         val state = match.observe(readings, highlight, HeroCatalog.find(heroHint), now)
+        if (state.matchId != session) {
+            session = state.matchId
+            cached = null
+            history.clear()
+            cash = RepeatedField(7_000L)
+        }
         val own = state.own
         val players = state.players.map { row ->
             val confirmedItems = row.slots.filter { it.state == SlotState.ITEM_CONFIRMED && it.item != null }
-            val current = board.rows.firstOrNull { it.side == row.side && it.index == row.row }
+            val current = board.rows.takeIf { row.observedAt == now }?.firstOrNull { it.side == row.side && it.index == row.row }
             val hero = row.hero?.value.orEmpty()
             val side = if (own == null) "Lado ${row.side + 1}" else if (own.side == row.side) "Aliado" else "Inimigo"
             ObservedPlayer(hero, side, confirmedItems.mapNotNull { it.item },
@@ -155,15 +167,42 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         val complete = ownPlayer?.slots?.let { slots -> slots.size == 6 && slots.all {
             it.state in setOf(SlotState.ITEM_CONFIRMED, SlotState.EMPTY_CONFIRMED) && now - it.observedAt <= 8_000L
         } } == true
+        val visionNs = System.nanoTime()
         val strategy = StrategicEngine.State(own?.hero?.value, ownPlayer?.items.orEmpty(),
             rivals.map(::strategic), players.filter { it.team == "Aliado" && it.playerId != own?.id && it.hero.isNotBlank() }.map(::strategic),
             ownGold = ownPlayer?.gold?.toIntOrNull(), ownLevel = ownPlayer?.level, budget = confirmedCash,
             minute = state.clock?.substringBefore(":")?.toIntOrNull(), inventoryKnown = complete,
             lane = prefs.getString("build_lane", null)?.takeUnless { it == "Automática" },
-            rank = prefs.getString("strategy_rank", "all") ?: "all")
-        val advice = cached?.takeIf { it.first == strategy }?.second ?: Strategy13.recommend(strategy).also { cached = strategy to it }
+            rank = prefs.getString("strategy_rank", "all") ?: "all",
+            confidence = state.players.map { row ->
+                row.hero?.value.orEmpty() + "/" + row.slots.count {
+                    it.state == SlotState.ITEM_CONFIRMED || it.state == SlotState.EMPTY_CONFIRMED
+                }
+            }.sorted().joinToString())
+        val old = cached
+        val reused = old?.first == strategy
+        val ready = own != null && rivals.isNotEmpty()
+        val advice = when {
+            !ready -> Strategy13.waiting("Aguardando seu herói e pelo menos um adversário")
+            old != null && reused -> old.second
+            else -> {
+                val incumbent = old?.takeIf { it.first.hero==strategy.hero && it.first.owned==strategy.owned &&
+                    it.first.enemies.map { p -> p.items }==strategy.enemies.map { p -> p.items } }?.second?.next
+                Strategy13.recommend(strategy,memory,incumbent).also { cached = strategy to it }
+            }
+        }
+        if (!ready) cached = null
+        if (state.boardAt==now && state.changes.isNotEmpty()) history.addLast("$now • "+state.changes.joinToString())
+        if (advice.next != old?.second?.next) history.addLast("$now • "+(advice.next?:"aguardando")+" • "+advice.threat)
+        while (history.size>12) history.removeFirst()
+        val calculated = ready && !reused
+        val metrics = mutableMapOf("ocr_us" to (ocrNs-startNs)/1000,
+            "visao_estado_us" to (visionNs-ocrNs)/1000, "decisao_total_us" to (System.nanoTime()-visionNs)/1000)
+        if (calculated) metrics.putAll(mapOf("consulta_us" to memory.lookupUs,
+            "equipe_us" to memory.teamUs,"simulacao_ranking_us" to memory.simulationUs))
         val currentBoard = state.boardAt == now && state.players.any { it.observedAt == now }
         val status = when {
+            currentBoard && !ready -> advice.reason
             currentBoard && own != null -> "Placar • estado atualizado"
             currentBoard -> "Placar • confirme seu herói se ele não estiver destacado"
             screen == ScreenEvidence.SCOREBOARD -> "Placar sem estrutura confirmada • confira a calibração"
@@ -178,13 +217,15 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         return AnalysisResult(status, advice.next, advice.reason, observations,
             if (own == null) "Herói próprio desconhecido" else if (state.manualOwn) "Seleção manual • linha associada" else "Destaque visual confirmado",
             own?.hero?.value, rivals.size, rivals.sumOf { it.items.size }, details,
-            players = players, alternatives = advice.alternatives, threatSummary = advice.threat,
+            players = players, threatSummary = advice.threat,
+            stages = metrics, scoreTrace = advice.trace, events = history.toList(),
+            memorySource = when { !ready -> "aguardando"; reused -> "RAM"; memory.hit -> "disco"; else -> "cálculo" },
             matchTime = state.clock, observedAt = state.boardAt.coerceAtLeast(0), frameCount = frames,
-            buildPlan = advice.plan, purchaseDetail = advice.purchase.orEmpty(), currentBoard = currentBoard,
+            purchaseDetail = advice.purchase.orEmpty(), currentBoard = currentBoard,
             ocrSummary = summary, localError = ocrError ?: if (dataset == null) "Banco indisponível" else matcher.referenceError,
             matchId = state.matchId, stateVersion = state.version, ownPlayerId = own?.id,
             clockEstimated = state.estimatedClock, inventoryComplete = complete,
-            recommendation = advice.recommendation, futureAlternatives = advice.futureAlternatives)
+            recommendation = advice.recommendation)
     }
 
     private fun readText(frame: Bitmap): Text {
