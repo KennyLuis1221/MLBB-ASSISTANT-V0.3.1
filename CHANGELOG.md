@@ -20,10 +20,11 @@
 - Complemento pelo Gemini com observações estruturadas e candidatos locais, consentimento próprio e fallback Base.
 - Importação de atualizações do catálogo TSV compatível com as referências incluídas no APK.
 
-## Validação operacional a9668e7
+## Validação operacional
 
 - Continuidade de de995d6 em branch separada, com CI para as duas edições.
 - Preservação da linha diante de conflito isolado, contagem de slots inequívocos e reinício após recuos consecutivos.
 - Retomada da visão após carregamento, saldo atual na loja e diferenciação entre seleção manual e destaque.
-- Aviso de inventário parcial no painel compacto, cache condicionado ao ouro exato e checagem de inventários no servidor.
+- Aviso de inventário parcial no painel compacto, cache condicionado ao ouro inimigo exato e checagem de inventários no servidor.
 - Distribuições de latência, teste de pior caso, contagem de quadros únicos por partida e métricas separadas de equipamentos ocupados.
+- Minimização por toque prolongado, idade e motivo no painel compacto, ícone quando observado.

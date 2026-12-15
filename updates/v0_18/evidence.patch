@@ -16,7 +16,7 @@
  ) {
      // Cache identity changes when the inputs that can materially alter the advice change.
 -    fun key() = copy(players = players.map { it.copy(gold = it.gold?.div(1000)) }, minute = minute?.div(3), stateVersion = 0, ageMs = 0)
-+    fun key() = copy(stateVersion = 0, ageMs = 0)
++    fun key() = copy(players = players.map { if (it.team == "enemy") it else it.copy(gold = it.gold?.div(1000)) }, minute = minute?.div(3), stateVersion = 0, ageMs = 0)
  
      companion object {
          fun from(result: AnalysisResult, now: Long): CloudEvidence? {

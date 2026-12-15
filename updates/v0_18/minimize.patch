@@ -1,0 +1,132 @@
+--- a/android-app/app/src/main/java/com/mlbb/assistant/OverlayPanel.kt
++++ b/android-app/app/src/main/java/com/mlbb/assistant/OverlayPanel.kt
+@@ -32,6 +32,7 @@
+     private val gold=0xFFECC16B.toInt();private val white=0xFFF0F6FF.toInt()
+     private val muted=0xFFB6C9DE.toInt()
+     private var attached=false;private var expanded=false;private var paused=false
++    private var minimized = false
+     private var lastResult:AnalysisResult?=null
+     private val timer=android.os.Handler(android.os.Looper.getMainLooper())
+     private var layoutSize = Point()
+@@ -62,8 +63,12 @@
+         background = bg(navy, gold, 15)
+     }
+     private val heading=label("M",18,gold,true)
++    private val compactArt = ImageView(context).apply {
++        visibility = View.GONE
++        scaleType = ImageView.ScaleType.CENTER_CROP
++    }
+     private val compact = label("Aguardando captura", 11, white).apply {
+-        maxLines = 3
++        setLines(3)
+         ellipsize = android.text.TextUtils.TruncateAt.END
+     }
+     private val header = row().apply {
+@@ -71,6 +76,14 @@
+         minimumHeight = dp(48)
+         isFocusable = true
+         addView(heading)
++        addView(compactArt, LinearLayout.LayoutParams(dp(26), dp(26)))
++        setOnLongClickListener {
++            minimized = !minimized
++            expanded = false
++            updateHeading()
++            layoutPanel()
++            true
++        }
+         addView(compact, LinearLayout.LayoutParams(0, -2, 1f))
+         setOnClickListener { toggle() }
+         setOnTouchListener(Drag())
+@@ -154,12 +167,14 @@
+         val hasEvidence = data != null &&
+             (data.hero != null || data.players.isNotEmpty() || data.draftPicks.isNotEmpty() || data.item != null)
+         heading.text = if (expanded) "◈  MLBB ASSISTANT   −" else if (hasEvidence) "M •" else "M"
+-        compact.visibility = if (expanded) View.GONE else View.VISIBLE
+-        header.contentDescription = if (expanded) "Recolher painel" else "Expandir painel"
++        heading.setTextColor(if (!minimized) gold else if (paused) muted else if (hasEvidence) cyan else gold)
++        compactArt.visibility = if (!expanded && !minimized && compactArt.drawable != null) View.VISIBLE else View.GONE
++        compact.visibility = if (expanded || minimized) View.GONE else View.VISIBLE
++        header.contentDescription = if (minimized) "Restaurar painel compacto" else if (expanded) "Recolher painel" else "Expandir painel"
+     }
+ 
+     private fun toggle() {
+-        expanded = !expanded
++        if (minimized) minimized = false else expanded = !expanded
+         updateHeading()
+         layoutPanel()
+         if (expanded) lastResult?.let(::renderExpanded)
+@@ -178,7 +193,7 @@
+     private fun layoutPanel() {
+         val size = availableSize()
+         layoutSize = size
+-        val preferred = if (expanded) (size.x * .44).toInt().coerceIn(dp(220), dp(320)) else dp(168)
++        val preferred = if (expanded) (size.x * .44).toInt().coerceIn(dp(220), dp(320)) else if (minimized) dp(62) else dp(202)
+         p.width = minOf(preferred, size.x)
+         val headerWidth = (p.width - surface.paddingLeft - surface.paddingRight).coerceAtLeast(0)
+         header.measure(View.MeasureSpec.makeMeasureSpec(headerWidth, View.MeasureSpec.EXACTLY),
+@@ -199,6 +214,7 @@
+ 
+     fun clearResult(message: String) {
+         lastResult = null
++        compactArt.setImageDrawable(null)
+         updateHeading()
+         showStatus(message)
+         diagnostic.text = ""
+@@ -230,11 +246,10 @@
+         }
+         lastResult=result
+         status.text=result.status
+-        compact.text = listOf("Leitura ${result.frameCount}", when {
+-            !result.currentBoard && result.players.isNotEmpty() -> result.status + " • dados anteriores"
+-            result.item != null && !result.inventoryComplete -> "Provisório • " + result.item
+-            else -> result.item ?: result.status
+-        }).joinToString(" • ")
++        val art = result.players.asSequence().mapNotNull { it.itemImages[result.item] }.firstOrNull()
++        compactArt.setImageBitmap(art)
++        compactArt.contentDescription = result.item
++        renderCompact(result)
+         if (!expanded) {
+             updateHeading()
+             return
+@@ -321,13 +336,24 @@
+         diagnostic.text=result.visionStatus
+         refreshAge(result)
+     }
++    private fun renderCompact(result: AnalysisResult) {
++        val seconds = Evidence14.age(SystemClock.elapsedRealtime(), result.observedAt)?.div(1000)
++        val age = seconds?.let { " • ${it}s" }.orEmpty()
++        val state = when {
++            !result.currentBoard && result.players.isNotEmpty() -> "Anterior"
++            result.item != null && !result.inventoryComplete -> "Provisório"
++            else -> "Base"
++        }
++        compact.text = if (result.item == null) result.status + age
++            else "$state$age\n${result.item}\n${result.reason.substringBefore('.').take(40)}"
++    }
+     private fun refreshAge(result:AnalysisResult) {
+         val now = SystemClock.elapsedRealtime()
+         if (result.observedAt > 0 && !Evidence14.fresh(now, result.observedAt)) {
+             clearResult("Dados antigos • abra o placar")
+             return
+         }
+-        if (!expanded) return
++        if (!expanded) { renderCompact(result); return }
+         val age = Evidence14.age(now, result.observedAt)?.let { context.getString(R.string.panel_age_seconds, it / 1000) }
+             ?: context.getString(R.string.panel_no_observation)
+         val frames = context.getString(R.string.panel_frame_age, result.frameCount, age)
+@@ -359,7 +385,14 @@
+                     if(moved){p.x=if(v.layoutDirection==View.LAYOUT_DIRECTION_RTL) ix+x else ix-x;p.y=iy+y;clamp(size);if(attached)wm.updateViewLayout(surface,p)}
+                     return true
+                 }
+-                MotionEvent.ACTION_UP->{if(!moved)v.performClick();return true}
++                MotionEvent.ACTION_UP -> {
++                    if (!moved) {
++                        if (e.eventTime - e.downTime >= android.view.ViewConfiguration.getLongPressTimeout())
++                            v.performLongClick()
++                        else v.performClick()
++                    }
++                    return true
++                }
+                 MotionEvent.ACTION_CANCEL->return true
+             };return false
+         }

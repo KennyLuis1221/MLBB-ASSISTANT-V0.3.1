@@ -82,6 +82,18 @@ class OverlayPanelTest {
         assertEquals(View.GONE, scroll().visibility)
     }
 
+    @Test fun minimizeRestoreAndExpand() = main {
+        val width = (root().layoutParams as WindowManager.LayoutParams).width
+        assertTrue(header().performLongClick())
+        assertTrue((root().layoutParams as WindowManager.LayoutParams).width < width)
+        assertEquals("Restaurar painel compacto", header().contentDescription)
+        tap()
+        assertEquals(width, (root().layoutParams as WindowManager.LayoutParams).width)
+        assertEquals(View.GONE, scroll().visibility)
+        tap()
+        assertEquals(View.VISIBLE, scroll().visibility)
+    }
+
     @Test fun compactDraftIndicatorAndTitleFollowTheCurrentReading() = main {
         panel.showResult(reading().copy(hero = null, item = null, draftPicks = listOf("Layla"), observedAt = 0))
         label("M •")
