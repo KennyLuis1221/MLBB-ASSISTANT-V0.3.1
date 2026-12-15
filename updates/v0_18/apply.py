@@ -22,6 +22,7 @@ if not args.server_only:
     patch("panel.patch")
     patch("live-panel.patch")
     patch("panel-tests.patch")
+    patch("operational.patch")
     package = "java/com/mlbb/assistant"
     for source, kind in (("main", "main"), ("test", "test"), ("androidTest", "androidTest")):
         destination = Path("android-app/app/src") / kind / package

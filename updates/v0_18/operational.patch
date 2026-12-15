@@ -1,0 +1,96 @@
+--- a/android-app/app/src/main/java/com/mlbb/assistant/OfflineTextAnalyzer.kt
++++ b/android-app/app/src/main/java/com/mlbb/assistant/OfflineTextAnalyzer.kt
+@@ -61,8 +61,7 @@
+         val boundary = screen in setOf(ScreenEvidence.POST_MATCH, ScreenEvidence.DRAFT, ScreenEvidence.LOADING)
+         if (boundary && screen != phase) reset()
+         if (screen != ScreenEvidence.UNKNOWN) phase = screen
+-        if (phase in setOf(ScreenEvidence.POST_MATCH, ScreenEvidence.DRAFT, ScreenEvidence.LOADING) &&
+-            (boundary || screen == ScreenEvidence.UNKNOWN)) {
++        if (boundary) {
+             val picks = if (phase == ScreenEvidence.DRAFT) {
+                 val names = lines.mapNotNull { line ->
+                     val x = frameBox(line.boundingBox)?.centerX() ?: return@mapNotNull null
+@@ -146,7 +145,7 @@
+         val budget = if (screen == ScreenEvidence.SHOP && own != null && cashProfile?.compatible(b.width, b.height) == true)
+             cashProfile.boxes.singleOrNull()?.let { Fields15.budget(inBox(it)) } else null
+         cash.observe(budget, now)
+-        val confirmedCash = cash.current(now)?.value.takeIf { screen == ScreenEvidence.SHOP }
++        val confirmedCash = cash.current(now)?.takeIf { it.lastSeenAt == now && screen == ScreenEvidence.SHOP }?.value
+         val ownPlayer = players.singleOrNull { it.playerId == own?.id }
+         val rivals = players.filter { it.team == "Inimigo" && it.hero.isNotBlank() }
+         fun strategic(p: ObservedPlayer): StrategicEngine.Player {
+@@ -163,7 +162,7 @@
+             lane = prefs.getString("build_lane", null)?.takeUnless { it == "Automática" },
+             rank = prefs.getString("strategy_rank", "all") ?: "all")
+         val advice = cached?.takeIf { it.first == strategy }?.second ?: Strategy13.recommend(strategy).also { cached = strategy to it }
+-        val currentBoard = state.boardAt == now && board.rows.isNotEmpty()
++        val currentBoard = state.boardAt == now && state.players.any { it.observedAt == now }
+         val status = when {
+             currentBoard && own != null -> "Placar • estado atualizado"
+             currentBoard -> "Placar • confirme seu herói se ele não estiver destacado"
+--- a/android-app/app/src/main/java/com/mlbb/assistant/LiveDiagnostics.kt
++++ b/android-app/app/src/main/java/com/mlbb/assistant/LiveDiagnostics.kt
+@@ -9,13 +9,23 @@
+ /** Stores only selected diagnostic fields. No raw OCR, frame pixels, player IDs or credentials. */
+ internal class LiveDiagnostics(context: Context) {
+     private val saved = context.getSharedPreferences("capture_diagnostics", Context.MODE_PRIVATE)
+-    private val fields = JSONObject()
++    private var fields = JSONObject()
++    private val windows = mutableMapOf<String, LatencyWindow>()
++
++    private fun measure(key: String, ms: Long) {
++        val window = windows.getOrPut(key) { LatencyWindow() }
++        val (n, median, p95, p99) = window.record(ms)
++        fields.put(key, JSONObject().put("n", n).put("p50_ms", median)
++            .put("p95_ms", p95).put("p99_ms", p99).put("max_sessao_ms", window.maximum))
++    }
+     private var lastWrite = 0L
+     var mode = "Base"
+         private set
+ 
+     @Synchronized
+     fun start(value: String) {
++        fields = JSONObject()
++        windows.clear()
+         mode = value
+         fields.put("apk", BuildConfig.VERSION_NAME)
+             .put("modo", mode).put("commit", BuildConfig.SOURCE_REVISION)
+@@ -55,10 +65,13 @@
+ 
+     @Synchronized
+     fun analyzed(result: AnalysisResult, duration: Long, processing: Long) {
++        measure("publicacao", duration)
++        measure("processamento", processing)
+         if (result.currentBoard) {
+             val complete = result.hero != null && result.players.count { it.hero.isNotBlank() } == 10 &&
+                 result.players.all { row -> row.slots.size == 6 && row.slots.all {
+-                    it.state == SlotState.ITEM_CONFIRMED || it.state == SlotState.EMPTY_CONFIRMED
++                    it.observedAt == result.observedAt && (
++                    it.state == SlotState.ITEM_CONFIRMED || it.state == SlotState.EMPTY_CONFIRMED)
+                 } }
+             count(if (complete) "reconhecimentos_completos" else "reconhecimentos_parciais")
+         }
+@@ -89,6 +102,7 @@
+     fun started(gap: Long?) {
+         fields.put("quadros_analisados_tentativas", fields.optLong("quadros_analisados_tentativas") + 1)
+         if (gap != null) {
++            measure("intervalos", gap)
+             fields.put("ultimo_intervalo_local_ms", gap)
+                 .put("maior_intervalo_local_ms", maxOf(fields.optLong("maior_intervalo_local_ms"), gap))
+         }
+@@ -97,6 +111,7 @@
+ 
+     @Synchronized
+     fun delivery(elapsed: Long) {
++        measure("entrega", elapsed)
+         fields.put("latencia_entrega_ms", elapsed)
+         if (elapsed > FrameBudget.DEADLINE_MS) count("entregas_acima_da_meta")
+         persist()
+@@ -104,6 +119,7 @@
+ 
+     @Synchronized
+     fun deadlineExceeded(duration: Long) {
++        measure("expirados", duration)
+         count("quadros_descartados")
+         fields.put("quadros_fora_do_prazo", fields.optInt("quadros_fora_do_prazo") + 1)
+             .put("ultima_latencia_fora_do_prazo_ms", duration)

@@ -118,4 +118,11 @@ class RecoveryMatchTest {
         repeat(2) { t.observe(listOf(bad), null, null, it * 1000L) }
         assertEquals(SlotState.NOT_OBSERVED, t.snapshot(1000).players.single().slots.first().state)
     }
+    @Test fun latency_percentiles_rotate_but_session_maximum_remains() {
+        val window = LatencyWindow(100)
+        window.record(2000)
+        for (i in 1..99) window.record(i.toLong())
+        assertArrayEquals(longArrayOf(100, 50, 95, 99), window.record(100))
+        assertEquals(2000L, window.maximum)
+    }
 }
