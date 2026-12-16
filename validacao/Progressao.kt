@@ -3,7 +3,7 @@ import java.io.File
 
 /** Deterministic inventory transitions, not a forecast of game events or gold income. */
 fun main(args:Array<String>) {
-    val db=File(args[0]).inputStream().use(GameData13::install)
+    val db=load21(args[0])
     val roster=db.heroes.keys.sorted()
     val eligible=db.items.values.filter { Strategy13.eligible(db,it) }.map{it.name}.sorted()
     val seen=mutableSetOf<String>()

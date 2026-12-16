@@ -4,7 +4,7 @@ import java.nio.file.Files
 
 /** Offline repetition and input permutation test, with no simulated clock or claims of device uptime. */
 fun main(args:Array<String>) {
-    val db=File(args[0]).inputStream().use(GameData13::install)
+    val db=load21(args[0])
     val dir=Files.createTempDirectory("sme-cycle").toFile()
     try {
         var reused=0

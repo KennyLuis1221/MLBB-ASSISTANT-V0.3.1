@@ -107,6 +107,8 @@ object Strategy13 {
   val db=GameData13.current?:return waiting("Catálogo indisponível")
   val h=db.hero(s.hero)?:return waiting("Confirme seu herói no placar")
 
+  if(s.budget!=null && s.budget<0 || s.ownLevel!=null && s.ownLevel !in 1..15 ||
+     s.enemies.size>5 || s.allies.size>4)return waiting("Confira o nível, saldo e equipes")
   val owned=s.owned.mapNotNull(db::canonicalItem)
   val full=owned.filter{db.items[it]?.let{v->eligible(db,v)}==true}
   val unknown=s.owned.size!=owned.size||s.owned.size>6
@@ -182,7 +184,17 @@ object Strategy13 {
    val next=beam.flatMap { path ->
     val stock=path.stock
     val choices=candidates.asSequence().filter{valid(it.name,stock)}
-    val shortlist=if(depth==0)choices.toList() else choices.take(search.fanout).toList()
+    // Keep reference leaders, but reopen other routes after every projected purchase.
+    val shortlist=if(depth==0)choices.toList() else {
+     val pool=choices.toList()
+     val bridges=pool.filter { c ->
+      "Marksman" in h.roles && c.name in StrategicMemory.onHit && stock.any{it in StrategicMemory.onHit} ||
+      db.items.getValue(c.name).recipe.any { it in stock } ||
+      c.name=="Holy Crystal" && stock.count { db.items[it]?.category=="Magic" }>=2 ||
+      c.name=="Berserker's Fury" && stock.any{it in crit}
+     }
+     (pool.take(search.fanout)+bridges.take(3)).distinctBy{it.name}
+    }
     shortlist.mapNotNull { c ->
      val q=Recipe131.quote(db,c.name,stock,null)?:return@mapNotNull null
      if(stock.size==6 && q.consumed==0)return@mapNotNull null
@@ -199,8 +211,10 @@ object Strategy13 {
     }
    }
    if(next.isEmpty())break
-   beam=next.sortedWith(compareByDescending<Path>{it.score}.thenBy{it.items.joinToString("|")})
-     .distinctBy{it.stock to it.items.first()}.take(search.width)
+   val sorted=next.sortedWith(compareByDescending<Path>{it.score}.thenBy{it.items.joinToString("|")})
+     .distinctBy{it.stock to it.items.first()}
+   val width=if(candidates.size<=6 && search.width==5)12 else search.width
+   beam=sorted.take(width)
   }
   val comparisonTargets=s.enemies.filter{it.level!=null}.take(5)
   val evaluatedBuilds=if(comparisonTargets.isNotEmpty()&&s.ownLevel!=null&&beam.first().items.isNotEmpty())

@@ -7,7 +7,8 @@ import kotlin.math.sqrt
 object Collective20 {
     enum class Effect { LIFEBANE, ARMOR, MAGIC_PEN, CURRENT_HP, BURST, REPEATED, RETALIATE, DETER, TENACITY, ON_HIT, CONVERT, BURN,
         SLOW_ATTACK, STACK_PHYSICAL, GUARD, PROTECT, REDUCE_MAGIC, RECOVERY, SLOW, MANA, COMBO,
-        PROLONGED, CRITICAL, RESCUE, EXECUTE, HEAVY_HIT, REVIVE, MAGIC_HP, NEARBY, FORTRESS }
+        PROLONGED, CRITICAL, RESCUE, EXECUTE, HEAVY_HIT, REVIVE, MAGIC_HP, NEARBY, FORTRESS,
+        STATS, DESPAIR, AMBUSH, RESET, MYSTERY, CHASE, ECHO, THUNDER, TYPHOON, SPRINT, REGEN, IMMUNE, FREEZE }
     private val triggers = mapOf(
         "Chastise:" to Effect.SLOW_ATTACK, "Valor:" to Effect.STACK_PHYSICAL,
         "Guard:" to Effect.GUARD, "Blessing:" to Effect.PROTECT, "Magic: Dealing" to Effect.REDUCE_MAGIC,
@@ -31,9 +32,11 @@ object Collective20 {
     fun skill(s:GameData13.Skill)=Skill(s,periodic.find(s.description)?.value,
         multiple.find(s.description)?.groupValues?.get(1)?.toIntOrNull(),
         shield.find(s.description)?.groupValues?.get(1)?.toIntOrNull())
-    fun effects(i:GameData13.Item)=triggers.filterKeys { i.passiveText.contains(it,true) }.values.toSet()
+    fun effects(i:GameData13.Item)=i.rule?.effects ?: triggers.filterKeys { i.passiveText.contains(it,true) }.values.toSet()
 
-    private val edges=listOf("controle" to "explosão","sustentação" to "frente",
+    private val edges=listOf("iniciação" to "controle","perseguição" to "explosão",
+        "alcance" to "controle","sustentação" to "escudos","frente" to "desgaste",
+        "controle" to "área","penetração" to "físico","controle" to "explosão","sustentação" to "frente",
         "escudos" to "contínuo","iniciação" to "área","frente" to "ataques básicos",
         "mobilidade" to "perseguição","proteção" to "ataques básicos")
     class Profile(val members:List<Risk>){
@@ -45,6 +48,16 @@ object Collective20 {
                 if(x.hero!=y.hero && b in y.tags) sqrt(x.power*y.power)*(if(a=="controle" && "controle central" !in x.tags).4 else 1.0) else 0.0
             }} / mass
         }.mapValues{it.value.coerceAtMost(1.0)}
+        // Distinct actors only. Use strongest chain to avoid counting every permutation.
+        private fun chain(a:String,b:String,c:String):Double {
+            var best=0.0
+            for(x in members)if(a in x.tags) for(y in members)if(x!=y && b in y.tags)
+                for(z in members)if(z!=x && z!=y && c in z.tags)
+                    best=maxOf(best,minOf(x.power,y.power,z.power)/mass)
+            return best
+        }
+        val siege=chain("frente","sustentação","contínuo")
+        val engage=chain("iniciação","controle","explosão")
         fun link(a:String,b:String)=links[a to b]?:0.0
     }
 
@@ -53,7 +66,7 @@ object Collective20 {
         val tags=r.tags
         val allies=t.support
         val team=t.profile
-        val trap=team.link("controle","explosão")
+        val trap=(team.link("controle","explosão")+team.engage).coerceAtMost(1.0)
         val frontline=team.link("frente","ataques básicos")+team.link("proteção","ataques básicos")
         val defense=when {
             "Tank" in h.roles || "Support" in h.roles -> .90
@@ -66,9 +79,22 @@ object Collective20 {
         val shieldNeed=if("escudos" !in tags)0.0 else
             (if("proteção" in tags).70 else .19)+.20*team.link("escudos","contínuo")+
             (if("escudo dimensionado" in tags).06 else 0.0)
-        val sustain=if("sustentação" in tags)1.0+.18*team.link("sustentação","frente") else 0.0
+        val sustain=if("sustentação" in tags)1.0+.18*team.link("sustentação","frente")+.28*team.siege else 0.0
         return effects.maxOfOrNull { effect ->
             when(effect){
+                Effect.STATS -> 0.0
+                Effect.DESPAIR -> if(h.damage!="Magic" && "frente" !in tags && "sustentação" !in tags).11 else 0.0
+                Effect.AMBUSH -> if("Assassin" in h.roles && h.damage!="Magic" && "alcance" in tags).22 else 0.0
+                Effect.RESET -> if(allies.has("controle")>0 && repeat).16 else 0.0
+                Effect.MYSTERY -> if(h.damage=="Magic" && "resistência mágica" !in tags).12 else 0.0
+                Effect.CHASE -> if(h.damage!="Magic" && "mobilidade" in tags && fit.basic).15 else 0.0
+                Effect.ECHO -> if(h.damage=="Magic" && team.members.size>1).16*(1+allies.link("controle","área")) else 0.0
+                Effect.THUNDER -> if("Tank" in h.roles && repeat).23 else 0.0
+                Effect.TYPHOON -> if(fit.basic && team.members.size>1 && "frente" in tags).14 else 0.0
+                Effect.SPRINT -> if(h.damage!="Magic" && "perseguição" in tags).17 else 0.0
+                Effect.REGEN -> if("Tank" in h.roles && "desgaste" in tags).32 else 0.0
+                Effect.IMMUNE -> if("Marksman" in h.roles && "físico" in tags && burst).29 else 0.0
+                Effect.FREEZE -> if(burst && trap>0 && "Mage" in h.roles).23 else 0.0
                 Effect.LIFEBANE -> antiFit*(1-t.allyCoverage)*(maxOf(shieldNeed,sustain)+.15*minOf(shieldNeed,sustain))
                 Effect.ARMOR -> if("armadura" in tags && h.damage!="Magic") (if("Breaker:" in i.passiveText)1.0 else .76) else 0.0
                 Effect.MAGIC_PEN -> if("resistência mágica" in tags && h.damage!="Physical")1.0 else 0.0

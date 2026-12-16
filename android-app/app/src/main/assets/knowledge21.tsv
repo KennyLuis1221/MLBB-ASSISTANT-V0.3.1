@@ -1,0 +1,134 @@
+R	Antique Cuirass	DETER	Deter	+920 HP, +40 Physical Defense, +4 HP Regen	?	?	strategy13.tsv#Antique Cuirass	snapshot-2026-12-14
+R	Arcane Boots	STATS	atributos	+40 Movement Speed, +15 Magic Power, +10 Magic Penetration	?	?	strategy13.tsv#Arcane Boots	snapshot-2026-12-14
+R	Ares Belt	STATS	atributos	+600 HP	?	?	strategy13.tsv#Ares Belt	snapshot-2026-12-14
+R	Azure Blade	COMBO	ataque básico após habilidade	50 de dano verdadeiro	3	?	strategy13.tsv#Azure Blade	snapshot-2026-12-14
+R	Berserker's Fury	CRITICAL	Doom	+60 Physical Attack, +25% Crit Chance	?	?	strategy13.tsv#Berserker's Fury	snapshot-2026-12-14
+R	Black Ice Shield	FORTRESS	Fortress Shield	+20 Physical Defense, +20 Magic Defense	?	?	strategy13.tsv#Black Ice Shield	snapshot-2026-12-14
+R	Blade Armor	RETALIATE	Bladed Armor	+80 Physical Defense	?	?	strategy13.tsv#Blade Armor	snapshot-2026-12-14
+R	Blade of Despair	DESPAIR	HP do alvo abaixo de 50%	ataque físico × 1,25	2	?	https://mlbbhub.com/items/blade-of-despair	2.2.38
+R	Blade of the Heptaseas	AMBUSH	ataque básico após 5 s sem troca com heróis	160 + 0,4 × ataque físico	1,5	?	https://mlbbhub.com/items/blade-of-the-heptaseas	2.2.38
+R	Blood Wings	GUARD	Guard	+90 Magic Power	?	?	strategy13.tsv#Blood Wings	snapshot-2026-12-14
+R	Bloodlust Axe	STATS	atributos	+70 Physical Attack, +10% Cooldown Reduction	?	?	strategy13.tsv#Bloodlust Axe	snapshot-2026-12-14
+R	Book of Sages	STATS	atributos	+8 Magic Power, +5% Cooldown Reduction	?	?	strategy13.tsv#Book of Sages	snapshot-2026-12-14
+R	Boots	STATS	atributos	+20 Movement Speed	?	?	strategy13.tsv#Boots	snapshot-2026-12-14
+R	Brute Force Breastplate	PROLONGED	Brute Force	+800 HP, +20 Physical Defense, +10% Cooldown Reduction	?	?	strategy13.tsv#Brute Force Breastplate	snapshot-2026-12-14
+R	Bud of Hope	STATS	Bud of Hope	+250 HP	?	?	strategy13.tsv#Bud of Hope	snapshot-2026-12-14
+R	Calamity Reaper	STATS	Calamity	+70 Magic Power, +100 Mana, +6 Mana Regen, +10% Cooldown Reduction	?	?	strategy13.tsv#Calamity Reaper	snapshot-2026-12-14
+R	Chastise Pauldron	SLOW_ATTACK	Chastise	+900 HP, +40 Physical Defense	?	?	strategy13.tsv#Chastise Pauldron	snapshot-2026-12-14
+R	Clock of Destiny	PROLONGED	Destiny	+45 Magic Power, +400 HP, +400 Mana, +10% Cooldown Reduction	?	?	strategy13.tsv#Clock of Destiny	snapshot-2026-12-14
+R	Concentrated Energy	PROLONGED	Recharge	+75 Magic Power, +400 HP	?	?	strategy13.tsv#Concentrated Energy	snapshot-2026-12-14
+R	Corrosion Scythe	ON_HIT	Corrosive	+30 Physical Attack, +30% Attack Speed, +5% Movement Speed	?	?	strategy13.tsv#Corrosion Scythe	snapshot-2026-12-14
+R	Cursed Helmet	NEARBY	Burning Soul	+1200 HP, +20 Magic Defense	?	?	strategy13.tsv#Cursed Helmet	snapshot-2026-12-14
+R	Dagger	STATS	atributos	+15 Physical Attack	?	?	strategy13.tsv#Dagger	snapshot-2026-12-14
+R	Demon Hunter Sword	CURRENT_HP	Engulf	+35 Physical Attack, +20% Attack Speed	?	?	strategy13.tsv#Demon Hunter Sword	snapshot-2026-12-14
+R	Demon Shoes	MANA	participação em eliminação de tropa	restaura mana	?	?	strategy13.tsv#Demon Shoes	snapshot-2026-12-14
+R	Divine Glaive	MAGIC_PEN	Spellbreaker	+65 Magic Power	?	?	strategy13.tsv#Divine Glaive	snapshot-2026-12-14
+R	Dominance Ice	FORTRESS|LIFEBANE	Fortress Shield	+40 Physical Defense, +40 Magic Defense, +5% Movement Speed	?	?	strategy13.tsv#Dominance Ice	snapshot-2026-12-14
+R	Dreadnaught Armor	DETER	Deter	+30 Physical Defense	?	?	strategy13.tsv#Dreadnaught Armor	snapshot-2026-12-14
+R	Elegant Gem	RECOVERY	vida abaixo de 50%	recuperação condicional	3	?	strategy13.tsv#Elegant Gem	snapshot-2026-12-14
+R	Enchanted Talisman	MANA	Mana Spring	+70 Magic Power, +300 HP, +15% Cooldown Reduction	?	?	strategy13.tsv#Enchanted Talisman	snapshot-2026-12-14
+R	Endless Battle	COMBO	Divine Justice	+60 Physical Attack, +250 HP, +10% Cooldown Reduction, +5% Movement Speed, +5 Mana Regen	?	?	strategy13.tsv#Endless Battle	snapshot-2026-12-14
+R	Exotic Veil	STATS	atributos	+30 Magic Power, +5% Movement Speed	?	?	strategy13.tsv#Exotic Veil	snapshot-2026-12-14
+R	Expert Gloves	STATS	atributos	+30 Adaptive Attack,	?	?	strategy13.tsv#Expert Gloves	snapshot-2026-12-14
+R	Feather of Heaven	ON_HIT	Affliction	+60 Magic Power, +20% Attack Speed, +10% Lifesteal, +5% Cooldown Reduction	?	?	strategy13.tsv#Feather of Heaven	snapshot-2026-12-14
+R	Flask of the Oasis	PROTECT	Blessing	+60 Magic Power, +300 HP, +10% Cooldown Reduction	?	?	strategy13.tsv#Flask of the Oasis	snapshot-2026-12-14
+R	Fleeting Time	RESET	abate ou assistência	recarga restante da ultimate × 0,70	?	?	https://mlbbhub.com/items/fleeting-time	2.2.38
+R	Flower of Hope	STATS	Flower of Hope	+5% Adaptive Attack	?	?	strategy13.tsv#Flower of Hope	snapshot-2026-12-14
+R	Fury Hammer	STATS	atributos	+35 Physical Attack	?	?	strategy13.tsv#Fury Hammer	snapshot-2026-12-14
+R	Genius Wand	REDUCE_MAGIC	Magic	+75 Magic Power, +5% Movement Speed	?	?	strategy13.tsv#Genius Wand	snapshot-2026-12-14
+R	Glowing Wand	LIFEBANE|BURN	Scorch	+60 Magic Power, +300 HP, +5% Movement Speed	?	?	strategy13.tsv#Glowing Wand	snapshot-2026-12-14
+R	Golden Staff	CONVERT	Swift	+55 Physical Attack, +15% Attack Speed	?	?	strategy13.tsv#Golden Staff	snapshot-2026-12-14
+R	Great Dragon Spear	SPRINT	após ultimate	velocidade +30%	7,5	15	https://mlbbhub.com/items/great-dragon-spear	2.2.38
+R	Guardian Helmet	REGEN	5 s fora de combate	2,5% da vida máxima por segundo	?	?	https://mlbbhub.com/items/guardian-helmet	2.2.38
+R	Haas' Claws	CRITICAL	Frenzy	+40 Physical Attack, +15% Attack Speed, +20% Crit Chance	?	?	strategy13.tsv#Haas' Claws	snapshot-2026-12-14
+R	Healing Necklace	STATS	atributos	+4 HP Regen	?	?	strategy13.tsv#Healing Necklace	snapshot-2026-12-14
+R	Hero's Ring	STATS	atributos	+150 HP, +5% Cooldown Reduction	?	?	strategy13.tsv#Hero's Ring	snapshot-2026-12-14
+R	Holy Crystal	MYSTERY	depende do nível	poder mágico +21 a 35%	?	?	https://mlbbhub.com/items/holy-crystal	2.2.38
+R	Hunter Strike	CHASE	5 acertos no mesmo alvo	velocidade +50% decrescente	3	8	https://mlbbhub.com/items/hunter-strike	2.2.38
+R	Ice Queen Wand	SLOW	Ice Bound	+60 Magic Power, +10% Spell Vamp, +300 HP, +7% Movement Speed	?	?	strategy13.tsv#Ice Queen Wand	snapshot-2026-12-14
+R	Immortality	REVIVE	Immortal	+850 HP, +15 Physical Defense	?	?	strategy13.tsv#Immortality	snapshot-2026-12-14
+R	Iron Hunting Bow	STATS	atributos	+10 Physical Attack, +5% Cooldown Reduction	?	?	strategy13.tsv#Iron Hunting Bow	snapshot-2026-12-14
+R	Javelin	STATS	atributos	+8% Crit Chance	?	?	strategy13.tsv#Javelin	snapshot-2026-12-14
+R	Knife	STATS	atributos	+10% Attack Speed	?	?	strategy13.tsv#Knife	snapshot-2026-12-14
+R	Lantern of Hope	STATS	Lantern of Hope	+20 Magic Power, +4% Movement Speed, +2% Cooldown Reduction	?	?	strategy13.tsv#Lantern of Hope	snapshot-2026-12-14
+R	Leather Jerkin	STATS	atributos	+14 Physical Defense	?	?	strategy13.tsv#Leather Jerkin	snapshot-2026-12-14
+R	Legion Sword	STATS	atributos	+60 Physical Attack	?	?	strategy13.tsv#Legion Sword	snapshot-2026-12-14
+R	Lightning Truncheon	ECHO	próxima habilidade disponível	255 + 0,85 × poder mágico	?	6	https://mlbbhub.com/items/lightning-truncheon	2.2.38
+R	Magic Blade	RESCUE	Lifeline	+35 Physical Attack, +10% Lifesteal	?	?	strategy13.tsv#Magic Blade	snapshot-2026-12-14
+R	Magic Necklace	STATS	atributos	+2 Mana Regen	?	?	strategy13.tsv#Magic Necklace	snapshot-2026-12-14
+R	Magic Potion	STATS	Increase Power	?	?	?	strategy13.tsv#Magic Potion	snapshot-2026-12-14
+R	Magic Resist Cloak	STATS	atributos	+14 Magic Defense	?	?	strategy13.tsv#Magic Resist Cloak	snapshot-2026-12-14
+R	Magic Shoes	STATS	atributos	+40 Movement Speed, +10% Cooldown Reduction, +150 HP	?	?	strategy13.tsv#Magic Shoes	snapshot-2026-12-14
+R	Magic Wand	STATS	atributos	+45 Magic Power	?	?	strategy13.tsv#Magic Wand	snapshot-2026-12-14
+R	Malefic Gun	ARMOR	Armor Buster	+40 Physical Attack, +20% Attack Speed	?	?	strategy13.tsv#Malefic Gun	snapshot-2026-12-14
+R	Malefic Roar	ARMOR	Armor Buster	+60 Physical Attack	?	?	strategy13.tsv#Malefic Roar	snapshot-2026-12-14
+R	Molten Essence	NEARBY	Burning Soul	+540 HP	?	?	strategy13.tsv#Molten Essence	snapshot-2026-12-14
+R	Mystery Codex	STATS	atributos	+15 Magic Power	?	?	strategy13.tsv#Mystery Codex	snapshot-2026-12-14
+R	Mystic Container	STATS	atributos	+15 Magic Power, +8% Spell Vamp	?	?	strategy13.tsv#Mystic Container	snapshot-2026-12-14
+R	Necklace of Durance	LIFEBANE	Gift	+60 Magic Power, +300 HP, +380 Mana, +5% Cooldown Reduction	?	?	strategy13.tsv#Necklace of Durance	snapshot-2026-12-14
+R	Ogre Tomahawk	STATS	atributos	+25 Physical Attack, +230 HP	?	?	strategy13.tsv#Ogre Tomahawk	snapshot-2026-12-14
+R	Oracle	RECOVERY	Bless	+850 HP, +20 Physical Defense, +20 Magic Defense, +10% Cooldown Reduction	?	?	strategy13.tsv#Oracle	snapshot-2026-12-14
+R	Power Crystal	STATS	atributos	+280 Mana	?	?	strategy13.tsv#Power Crystal	snapshot-2026-12-14
+R	Power Potion	STATS	Increase Power	?	?	?	strategy13.tsv#Power Potion	snapshot-2026-12-14
+R	Queen's Wings	RESCUE	Demonize	+750 HP, +30 Adaptive Attack, +10% Cooldown Reduction, +10% Spell Vamp	?	?	strategy13.tsv#Queen's Wings	snapshot-2026-12-14
+R	Radiant Armor	PROTECT|REPEATED	Holy Blessing	+950 HP, +40 Magic Defense, +12 HP Regen	?	?	strategy13.tsv#Radiant Armor	snapshot-2026-12-14
+R	Rapid Boots	STATS	atributos	+55 Movement Speed, +35% Slow Reduction, +12 HP Regen	?	?	strategy13.tsv#Rapid Boots	snapshot-2026-12-14
+R	Regular Spear	STATS	atributos	+20 Physical Attack, +10% Attack Speed	?	?	strategy13.tsv#Regular Spear	snapshot-2026-12-14
+R	Rock Potion	STATS	Increase Power	?	?	?	strategy13.tsv#Rock Potion	snapshot-2026-12-14
+R	Rogue Meteor	STATS	atributos	+15% Attack Speed, +10% Crit Chance	?	?	strategy13.tsv#Rogue Meteor	snapshot-2026-12-14
+R	Rose Gold Meteor	RESCUE	Dragon Scale	+30 Physical Attack, +20% Attack Speed, +10% Lifesteal	?	?	strategy13.tsv#Rose Gold Meteor	snapshot-2026-12-14
+R	Scarlet Phantom	CRITICAL	Frenzy	+30 Physical Attack, +20% Attack Speed, +25% Crit Chance	?	?	strategy13.tsv#Scarlet Phantom	snapshot-2026-12-14
+R	Sea Halberd	LIFEBANE	Lifebane	+80 Physical Attack, +20% Attack Speed	?	?	strategy13.tsv#Sea Halberd	snapshot-2026-12-14
+R	Shadow Twinblades	STATS	Assassination	+75 Magic Power, +15% Magic Lifesteal, +5% Movement Speed	?	?	strategy13.tsv#Shadow Twinblades	snapshot-2026-12-14
+R	Shimmering Lantern	STATS	atributos	+20 Magic Power, +5% Movement Speed	?	?	strategy13.tsv#Shimmering Lantern	snapshot-2026-12-14
+R	Silence Robe	STATS	atributos	+540 HP, +23 Magic Defense	?	?	strategy13.tsv#Silence Robe	snapshot-2026-12-14
+R	Sky Piercer	EXECUTE	Lethality	+60 Adaptive Attack, +15 Movement Speed	?	?	strategy13.tsv#Sky Piercer	snapshot-2026-12-14
+R	Starlium Scythe	COMBO	Crisis	+75 Magic Power, +10% Cooldown Reduction, +8% Hybrid Lifesteal, +6 Mana Regen	?	?	strategy13.tsv#Starlium Scythe	snapshot-2026-12-14
+R	Steel Legplates	STATS	atributos	+35 Physical Defense	?	?	strategy13.tsv#Steel Legplates	snapshot-2026-12-14
+R	Swift Boots	STATS	atributos	+40 Movement Speed, +15% Attack Speed	?	?	strategy13.tsv#Swift Boots	snapshot-2026-12-14
+R	Swift Crossbow	ON_HIT	ataque básico	40 de dano adaptativo	?	?	strategy13.tsv#Swift Crossbow	snapshot-2026-12-14
+R	Thunder Belt	THUNDER	ataque básico pronto	50 + defesas extras, redutor por função	?	4	https://mlbbhub.com/items/thunder-belt	2.2.38
+R	Tome of Evil	STATS	atributos	+30 Magic Power, +2 Mana Regen, +10% Cooldown Reduction	?	?	strategy13.tsv#Tome of Evil	snapshot-2026-12-14
+R	Tough Boots	TENACITY	Fortitude	+40 Movement Speed, +18 Magic Defense	?	?	strategy13.tsv#Tough Boots	snapshot-2026-12-14
+R	Twilight Armor	HEAVY_HIT	Twilight	+1200 HP, +15 Physical Defense	?	?	strategy13.tsv#Twilight Armor	snapshot-2026-12-14
+R	Valkyrie's Shield	BURST	Shield	+900 HP, +48 Magic Defense, +2 HP Regen	?	?	strategy13.tsv#Valkyrie's Shield	snapshot-2026-12-14
+R	Vampire Mallet	STATS	atributos	+8 Physical Attack, +8% Lifesteal	?	?	strategy13.tsv#Vampire Mallet	snapshot-2026-12-14
+R	Vitality Crystal	STATS	atributos	+230 HP	?	?	strategy13.tsv#Vitality Crystal	snapshot-2026-12-14
+R	War Axe	PROLONGED	Fighting Spirit	+35 Physical Attack, +400 HP, +10% Cooldown Reduction, +8% Hybrid Lifesteal	?	?	strategy13.tsv#War Axe	snapshot-2026-12-14
+R	Warrior Boots	STACK_PHYSICAL	Valor	+40 Movement Speed, +18 Physical Defense	?	?	strategy13.tsv#Warrior Boots	snapshot-2026-12-14
+R	Wind of Nature	IMMUNE	ativação manual	imunidade física, duração reduzida fora da função	1–2	90	strategy13.tsv#Wind of Nature	snapshot-2026-12-14
+R	Windtalker	TYPHOON	ataque básico pronto	150 a 362 mágico, até 3 alvos	?	2–5	https://mlbbhub.com/items/windtalker	2.2.38
+R	Winter Crown	FREEZE	ativação manual	imunidade sem movimento ou conjuração	2	100	strategy13.tsv#Winter Crown	snapshot-2026-12-14
+R	Wishing Lantern	MAGIC_HP	Butterfly Goddess	+75 Magic Power, +400 Mana, +10% Cooldown Reduction	?	?	strategy13.tsv#Wishing Lantern	snapshot-2026-12-14
+Q	Beatrix	Bennett's Rage	ultimate por arma	https://mlbbhub.com/heroes/beatrix
+Q	Beatrix	Nibiru's Passion	ultimate por arma	https://mlbbhub.com/heroes/beatrix
+Q	Edith	Lightning Bolt	nome atestado	https://mlbbhub.com/heroes/edith
+Q	Edith	Divine Retribution	nome atestado	https://mlbbhub.com/heroes/edith
+Q	Fredrinn	Appraiser's Wrath	nome atestado	https://mlbbhub.com/heroes/fredrinn
+Q	Hanzo	Forbidden Ninjutsu: Black Mist	nome abreviado	https://mlbbhub.com/heroes/hanzo
+Q	Hanzo	Forbidden Ninjutsu: Soul Snatch	nome abreviado	https://mlbbhub.com/heroes/hanzo
+Q	Hirara	Infernal Torrent	nome atestado	https://mlbbhub.com/heroes/hirara
+Q	Hirara	Falling Maple	nome atestado	https://mlbbhub.com/heroes/hirara
+Q	Julian	Enhanced Scythe	nome atestado	https://mlbbhub.com/heroes/julian
+Q	Julian	Enhanced Chain	nome atestado	https://mlbbhub.com/heroes/julian
+Q	Lapu-Lapu	Raging Slash	nome atestado	https://mlbbhub.com/heroes/lapu-lapu
+Q	Lapu-Lapu	Storm Sword	nome atestado	https://mlbbhub.com/heroes/lapu-lapu
+Q	Lapu-Lapu	Land Shaker	nome atestado	https://mlbbhub.com/heroes/lapu-lapu
+Q	Lukas	Shockwave Blast	nome atestado	https://mlbbhub.com/heroes/lukas
+Q	Lunox	Cosmic Fission	nome atestado	https://mlbbhub.com/heroes/lunox
+Q	Lunox	Power of Chaos: Darkening	nome abreviado	https://mlbbhub.com/heroes/lunox
+Q	Lunox	Power of Order: Brilliance	nome abreviado	https://mlbbhub.com/heroes/lunox
+Q	Pharsa	Wings by Wings	nome atestado	https://mlbbhub.com/heroes/pharsa
+Q	Popol and Kupa	Popol's Surprise	nome atestado	https://mlbbhub.com/heroes/popol-and-kupa
+Q	Roger	Bloodthirsty Howl	nome atestado	https://mlbbhub.com/heroes/roger
+Q	Roger	Lycan Pounce	nome atestado	https://mlbbhub.com/heroes/roger
+Q	Selena	Garotte	nome atestado	https://mlbbhub.com/heroes/selena
+Q	Selena	Soul Eater	nome atestado	https://mlbbhub.com/heroes/selena
+Q	Sun	Instantaneous Move	nome atestado	https://mlbbhub.com/heroes/sun
+Q	Yin	Frenzy Strike	nome atestado	https://mlbbhub.com/heroes/yin
+Q	Yu Zhong	Furious Dive	nome atestado	https://mlbbhub.com/heroes/yu-zhong
+Q	Zhask	Hive Clones	nome atestado	https://mlbbhub.com/heroes/zhask
+D	Dori	Merry Mark	mobilidade	Marca alvos. Outra habilidade contra o alvo marcado causa dano extra. Conjurações aceleram Dori.	https://mlbbhub.com/patch-notes/original/2.2.38
+D	Dori	Timid Courage	shield|control	Causa dano próximo, repele e concede escudo.	https://mlbbhub.com/patch-notes/original/2.2.38
+D	Dori	Banner Twirl	slow|area	Causa dano em anel e reduz a velocidade.	https://mlbbhub.com/patch-notes/original/2.2.38
+D	Dori	Starlit Parade	stun|area	Causa dano e atordoa em uma área maior.	https://mlbbhub.com/patch-notes/original/2.2.38

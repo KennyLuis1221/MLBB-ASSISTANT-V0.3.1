@@ -6,7 +6,7 @@ import kotlin.math.roundToInt
 
 /** Scores are bounded policy utilities, never probabilities or measured damage. */
 object StrategicMemory {
-    const val VERSION = "SME-20.1"
+    const val VERSION = "SME-21.0"
     val anti = setOf("Sea Halberd", "Glowing Wand", "Dominance Ice")
     val onHit = setOf("Demon Hunter Sword", "Golden Staff", "Corrosion Scythe")
     val controls = setOf("Crowd Control", "Control", "Initiator")
@@ -90,8 +90,8 @@ object StrategicMemory {
             if ("shield" in mechanics) tags += "escudos"
             if ("dash" in mechanics || "blink" in mechanics) tags += "mobilidade"
             if ("Poke" in h.traits) tags += "desgaste"
-            if (h.damage != "Physical") tags += "magia"
-            if (h.damage != "Magic") tags += "físico"
+            if (h.damage in setOf("Magic","Mixed")) tags += "magia"
+            if (h.damage in setOf("Physical","Mixed")) tags += "físico"
             val skills=db.knowledge.skills[h.name].orEmpty()
             if ("Tank" in h.roles) tags+="frente"
             if ("Support" in h.roles && ("escudos" in tags || "sustentação" in tags)) tags+="proteção"
@@ -111,7 +111,10 @@ object StrategicMemory {
             val lead = if (p.kills != null && p.deaths != null) (p.kills-p.deaths).coerceIn(-4,8) else 0
             val pressure = items.count { it.category == "Attack" || it.category == "Magic" }
             val matchup = s.hero?.let { db.counter(h.name,it,s.rank) }?.coerceIn(-5.0,5.0) ?: 0.0
-            val power = (1 + gold*1.5 + levels*.18 + lead*.09 + pressure*.12 + matchup*.025 +
+            val reach=if("perseguição" in tags && db.hero(s.hero)?.attack=="Ranged").11 else 0.0
+            val indirect=if("proteção" in tags || "controle central" in tags)
+                .22*((p.assists?:0).coerceIn(0,12)/12.0) else 0.0
+            val power = (1 + reach + indirect + gold*1.5 + levels*.18 + lead*.09 + pressure*.12 + matchup*.025 +
                 (if ("Charge" in h.traits || "Chase" in h.traits) .15 else 0.0)).coerceIn(.25,5.0)
             val reason = when {
                 gold > .2 -> "vantagem de ouro"
@@ -181,11 +184,13 @@ object StrategicMemory {
             tank && i.category=="Defense" -> team.support.has("ataques básicos")*(1-team.support.has("frente"))
             i.category=="Attack" && h.damage=="Physical" -> team.support.has("controle")*(1-team.support.has("físico"))
             i.category=="Magic" && h.damage=="Magic" -> team.support.has("controle")*(1-team.support.has("magia"))
+            i.category=="Defense" && team.profile.engage>0 -> team.profile.engage*(1-team.support.has("proteção"))
+            i.category=="Attack" && affinity.basic -> team.support.siege*.45
             else -> 0.0
         }
         // Opportunity cost when the anti-heal passive has no target in the observed roster.
         val redundant = if(n in anti && !s.healingHint && team.risks.isNotEmpty() && responses.none{it.second>0}) -4.0 else 0.0
-        val urgent = priority*.24
+        val urgent = priority*.24*(1-team.profile.engage*.15)
         // Lower-bound scenario for Breaker on a hit. Only use observed flat armor, no assumed base stats.
         val breaker = if(n=="Malefic Roar" && "0.1%" in i.passiveText && "capped at 30%" in i.passiveText)
             team.risks.maxOfOrNull { minOf(30.0, it.addedArmor*.1) * minOf(1.0,it.power) } ?: 0.0 else 0.0
@@ -198,7 +203,7 @@ object StrategicMemory {
                         "escudos" in target.tags -> "Reduza escudos"
                         "sustentação" in target.tags -> "Reduza a sustentação"
                         "vida" in target.tags -> "Pressione a vida acumulada"
-                        else -> "Reforce a defesa contra a aproximação"
+                    else -> "Reforce a defesa contra a aproximação"
                     }
                     "Radiant Armor" -> "Resista a impactos mágicos sucessivos"
                     "Golden Staff","Corrosion Scythe" -> "Reforce ataques básicos contra a pressão"
@@ -213,6 +218,10 @@ object StrategicMemory {
                     "Genius Wand" -> "Reduza a defesa mágica"
                     "Oracle" -> "Amplie a recuperação contra o desgaste"
                     "Twilight Armor","Blood Wings","Queen's Wings","Rose Gold Meteor" -> "Busque proteção contra a explosão"
+                    "Wind of Nature" -> "Considere imunidade física temporária contra a explosão"
+                    "Winter Crown" -> "Considere congelamento contra a explosão"
+                    "Guardian Helmet" -> "Recupere vida entre trocas contra o desgaste"
+                    "Lightning Truncheon","Windtalker" -> "Explore dano em área contra a formação"
                     else -> "Reforce ${affinity.source} contra o perfil"
                 }
                 when {

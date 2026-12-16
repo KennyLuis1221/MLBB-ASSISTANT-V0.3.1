@@ -425,7 +425,7 @@ class ProjectionService : Service() {
         val open = PendingIntent.getActivity(this, 101, Intent(this, MainActivity::class.java), flags)
         return Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_assistant)
-            .setContentTitle("MLBB Assistant ativo")
+            .setContentTitle("Buildmaster Mobile ativo")
             .setContentText("Toque para abrir o aplicativo")
             .setContentIntent(open)
             .setOngoing(true)

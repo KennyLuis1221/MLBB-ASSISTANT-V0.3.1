@@ -129,6 +129,9 @@ internal class MatchTracker(private val prefix: String = UUID.randomUUID().toStr
 
     fun observe(rows: List<RowReading>, highlight: Pair<Int, Int>?, manualHero: String?, at: Long): Snapshot {
         if (rows.isEmpty() || at <= boardAt) return snapshot(at)
+        // Reject ambiguous geometry before it can overwrite confirmed tracks.
+        if(rows.any{it.side !in 0..1 || it.row !in 0..4} ||
+           rows.distinctBy{it.side to it.row}.size!=rows.size)return snapshot(at)
         val roster = rows.mapNotNull { r -> r.hero?.let { r.side to it } }.toSet()
         if (roster.size >= 6 && priorRoster.size >= 6 && roster.intersect(priorRoster).size <= 2) {
             if (possibleRoster.intersect(roster).size >= 5) reset()

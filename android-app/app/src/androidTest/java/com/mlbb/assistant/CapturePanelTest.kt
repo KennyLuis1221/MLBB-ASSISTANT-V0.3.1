@@ -58,6 +58,7 @@ class CapturePanelTest {
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as MainActivity
         try {
             main {
+                tree(activity.window.decorView).filterIsInstance<TextView>().single { it.text.toString()==context.getString(R.string.start_panel) }.performClick()
                 val controls = tree(activity.window.decorView).filterIsInstance<TextView>().toList()
                 (controls.single { it.text.startsWith("Autorizo analisar") } as CheckBox).performClick()
                 controls.single { it.text.contains("INICIAR ANÁLISE OFFLINE") }.performClick()
@@ -108,6 +109,7 @@ class CapturePanelTest {
             }
             await("Pausa do serviço") { state().optString("captura") == "Captura pausada" }
             main {
+                tree(activity.window.decorView).filterIsInstance<TextView>().single { it.text.toString()==context.getString(R.string.start_panel) }.performClick()
                 val controls = tree(requireNotNull(overlay())).filterIsInstance<TextView>().toList()
                 controls.single { it.text == "Retomar" }.performClick()
                 assertTrue(controls.any { it.text == "Aguardando quadro novo" })
@@ -122,4 +124,28 @@ class CapturePanelTest {
             prefs.edit().putString("game_package", savedPackage).commit()
         }
     }
+    @Test fun navigateModules() {
+        val activity=instrumentation.startActivitySync(Intent(context,MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)) as MainActivity
+        fun click(name:String)=main {
+            assertTrue(tree(activity.window.decorView).filterIsInstance<TextView>().single{it.text.toString()==name}.performClick())
+        }
+        try {
+            shot("inicio")
+            (context.resources.getStringArray(R.array.modules).toList()+context.getString(R.string.start_panel)).forEachIndexed { i,n ->
+                click(n)
+                shot("modulo-$i")
+                click("‹  Voltar")
+            }
+        } finally { main { activity.finish() } }
+    }
+}
+
+internal fun shot(name:String){
+    val inst=InstrumentationRegistry.getInstrumentation()
+    inst.waitForIdleSync()
+    SystemClock.sleep(500)
+    val device=UiDevice.getInstance(inst)
+    device.executeShellCommand("mkdir -p /sdcard/bm-shots")
+    device.executeShellCommand("screencap -p /sdcard/bm-shots/$name.png")
 }

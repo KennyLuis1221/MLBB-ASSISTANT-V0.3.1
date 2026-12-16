@@ -4,7 +4,7 @@ import java.util.zip.GZIPInputStream
 import java.nio.file.Files
 
 fun main(args:Array<String>) {
- val db=File(args[0]).inputStream().use(GameData13::install)
+ val db=load21(args[0])
  val k=db.knowledge
  println("Habilidades por tipo de evidência (sobreposição permitida)")
  val skills=k.skills.values.flatten()

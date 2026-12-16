@@ -3,7 +3,7 @@ import java.io.File
 
 // Width 720 keeps every feasible permutation of six distinct choices at every depth.
 fun main(args:Array<String>){
- val db=File(args[0]).inputStream().use(GameData13::install)
+ val db=load21(args[0])
  val roster=db.heroes.keys.sorted()
  var equal=0
  var same=0

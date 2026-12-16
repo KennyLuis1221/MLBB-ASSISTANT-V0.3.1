@@ -39,8 +39,8 @@ class MainActivity : Activity() {
     private var consentBox: CheckBox? = null
     private var page = "home"
     private var replayExport: String? = null
-    private val navy = 0xFF091525.toInt()
-    private val slate = 0xFF13263B.toInt()
+    private val navy = 0xFF030B17.toInt()
+    private val slate = 0xFF0D2036.toInt()
     private val white = 0xFFF3F7FA.toInt()
     private val muted = 0xFF9DB2C7.toInt()
     private val gold = 0xFFE9BF70.toInt()
@@ -48,6 +48,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        window.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
         CatalogStorage.load(this)
         window.statusBarColor = navy
         window.navigationBarColor = navy
@@ -83,13 +84,32 @@ class MainActivity : Activity() {
         })
         return content
     }
+    override fun onConfigurationChanged(config:android.content.res.Configuration){
+        super.onConfigurationChanged(config)
+        if(page=="home")showHome()
+    }
+
     private fun showHome() {
-        page = "home"
-        val ui = root()
-        ui.addView(label("MLBB", 15, cyan, true))
-        ui.addView(label("ASSISTANT SME", 29, gold, true))
-        ui.addView(label("Sua estratégia, antes e durante a partida", 13, muted))
-        ui.addView(space(19))
+        page="home"
+        consentBox=null
+        statusLabel=null
+        permissionLabel=null
+        BrandHome(this).mount(root(),::showSession){ index ->
+            when(index){
+                0 -> showDraft()
+                1 -> showCombat()
+                2 -> showBuildCompare()
+                3 -> showDatabase()
+                4 -> showDiagnostics()
+                5 -> showSettings()
+            }
+        }
+    }
+
+    private fun showSession(){
+        page="session"
+        val ui=root()
+        back(ui,"Painel flutuante")
         val stateCard = card()
         stateCard.addView(label("STATUS DO ASSISTENTE", 12, gold, true))
         statusLabel = label("", 14, white)
@@ -115,22 +135,19 @@ class MainActivity : Activity() {
         }
         ui.addView(consentBox)
         ui.addView(button("▶  INICIAR ANÁLISE OFFLINE", true) { startCapture() })
-        ui.addView(label("SME 0.20 • leitura e decisão no aparelho",12,muted))
-        ui.addView(space(11))
-        ui.addView(button("♜  SUGESTÃO DE PERSONAGEM") { showDraft() })
-        ui.addView(space(9))
-        ui.addView(button("⚔  DICAS DE BUILD PARA MEU HERÓI") { showBuild() })
-        ui.addView(button("BANCO E CONFRONTOS OFFLINE") { showDatabase() })
-        ui.addView(button("SIMULADOR DE DANO E SOBREVIVÊNCIA") { showCombat() })
-        ui.addView(button("COMPARAR BUILDS E TROCAS") { showBuildCompare() })
-        ui.addView(space(15))
-
-
-        ui.addView(button("DIAGNÓSTICO DA CAPTURA") { showDiagnostics() })
-        ui.addView(space(18))
         ui.addView(button("■  Encerrar assistência") {
             stopService(Intent(this, ProjectionService::class.java))
         })
+        ui.addView(label("Mantenha o cabeçalho pressionado para minimizar. Toque para expandir e arraste para mover.",13,muted))
+    }
+
+    private fun showSettings(){
+        page="settings"
+        val ui=root()
+        back(ui,"Configurações")
+        PanelSettings(this,prefs).mount(ui)
+        ui.addView(button("Permissões e privacidade"){showPermissions()})
+        ui.addView(label("Calibração e replays",16,gold,true))
         ui.addView(space(12))
         ui.addView(button("TESTAR RECONHECIMENTO COM CAPTURAS") {
             val pick=Intent(Intent.ACTION_OPEN_DOCUMENT).apply{
@@ -345,7 +362,7 @@ class MainActivity : Activity() {
             out.addView(label("COMBOS DE REFERÊNCIA • NÃO SÃO SIMULAÇÕES COMPLETAS",12,cyan,true))
             for(c in db.combos[h.name].orEmpty()){
                 val skills=db.skills[h.name].orEmpty().map{it.name}.toSet()
-                out.addView(label(c.type+": "+c.steps.joinToString(" → "){step->when(step){"@BASIC"->"Ataque básico";"@UNKNOWN"->"etapa desconhecida";else->step+if(step !in skills)" (forma/efeito não modelado)" else ""}},12,white))
+                out.addView(label(c.type+": "+c.steps.joinToString(" → "){step->when(step){"@BASIC"->"Ataque básico";"@UNKNOWN"->"etapa desconhecida";else->step+if(step !in skills)" (forma ausente)" else if(db.skills[h.name].orEmpty().any{it.name==step && "forma referenciada" in it.tags})" (sem fórmula)" else ""}},12,white))
             }
             val soul=stacks.text.toString().toIntOrNull()?.takeIf{it in 0..1000}
             val hpInput=targetHp.text.toString().trim().toDoubleOrNull()?.takeIf{it.isFinite()&&it>=0}
@@ -393,12 +410,14 @@ class MainActivity : Activity() {
     private fun showDatabase() {
         page="database"
         val ui=root()
-        back(ui,"BANCO E CONFRONTOS")
+        back(ui,"Biblioteca")
         val db=GameData13.current
         if(db==null){ui.addView(label("Banco indisponível; modo anterior ativo.",14,muted));return}
         ui.addView(label("Snapshot comunitário "+db.date,17,gold,true))
         ui.addView(label(db.heroes.size.toString()+" heróis • "+db.items.size+" equipamentos • "+db.skills.values.sumOf{it.size}+" habilidades registradas",13,white))
         ui.addView(label("Confrontos e sinergias: medidas parciais; ausências são estimativas por características, não taxas de vitória.",12,muted))
+        ui.addView(button("Dicas de build para meu herói"){showBuild()})
+        Library21(this,db).mount(ui)
         val a=input("Seu herói","Hanzo")
         val e=input("Outro herói","Tigreal")
         val rank=Spinner(this).apply{adapter=ArrayAdapter(this@MainActivity,android.R.layout.simple_spinner_dropdown_item,listOf("all","epic","legend","mythic","honor","glory"))}
@@ -433,6 +452,7 @@ class MainActivity : Activity() {
             val v=db.canonicalItem(itemName.text.toString())?.let{db.items[it]}
             itemCard.addView(label(v?.name?:"Não identificado",16,gold,true))
             if(v!=null){
+                v.rule?.let { r -> itemCard.addView(label(r.event+" • "+r.revision+"\n"+r.formula,13,cyan)) }
                 itemCard.addView(label("Preço referência: "+v.price+" • "+v.category+" • "+v.bonus,12,white))
                 itemCard.addView(label("Receita: "+v.recipe.joinToString(" + ")+" • passiva/ativa: "+v.passive+" "+v.active,12,muted))
                 itemCard.addView(label(listOf(v.unique,v.passiveText,v.activeText).filter{it.isNotBlank()}.joinToString("\n"),12,white))
@@ -558,6 +578,7 @@ class MainActivity : Activity() {
             })
         }
         ui.addView(space(15))
+        ui.addView(button("Continuar para o consentimento"){showSession()})
         ui.addView(label("A captura requer autorização. Imagens e análises permanecem no aparelho.",12,muted))
     }
 
@@ -850,6 +871,7 @@ class MainActivity : Activity() {
                 putExtra(Intent.EXTRA_TITLE, "mlbb-diagnostico.json")
             }, 7306)
         })
+        ui.addView(label("Memória local • "+java.io.File(noBackupFilesDir,"sme20").listFiles().orEmpty().count{it.name.length==64}+" situações",13,cyan))
         ui.addView(details)
     }
 
@@ -923,18 +945,23 @@ class MainActivity : Activity() {
     }
 
     private fun back(ui: LinearLayout, name: String) {
-        ui.addView(button("‹  Voltar") { showHome() })
+        ui.addView(button("‹  Voltar") { showHome() }.apply{
+            gravity=android.view.Gravity.START or android.view.Gravity.CENTER_VERTICAL
+            background=null
+            setTextColor(gold)
+        })
         ui.addView(space(12))
-        ui.addView(label(name, 12, cyan, true))
+        ui.addView(label(name, 20, white, true))
         ui.addView(space(5))
     }
     private fun card(): LinearLayout = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(dp(15), dp(16), dp(15), dp(16))
-        background = background(slate, 0xFF192E45.toInt(), 16, 0xFF244C6A.toInt())
+        background = background(slate, 0xFF071424.toInt(), 16, 0xFF244C6A.toInt())
     }
     private fun input(hintText: String, value: String): EditText = EditText(this).apply {
         setText(value)
+        contentDescription=hintText
         hint = hintText
         textSize = 14f
         setTextColor(white)
@@ -954,10 +981,13 @@ class MainActivity : Activity() {
         isAllCaps = false
         setTextColor(if (primary) navy else white)
         background = background(
-            if (primary) gold else 0xFF17415E.toInt(),
-            if (primary) 0xFFF6D797.toInt() else 0xFF164A6B.toInt(),
-            13
+            if (primary) gold else 0xFF132C46.toInt(),
+            if (primary) 0xFFF6D797.toInt() else 0xFF08182B.toInt(),
+            13, if(primary)gold else 0xFF285580.toInt()
         )
+        minimumHeight=dp(48)
+        setPadding(dp(12),dp(10),dp(12),dp(10))
+        layoutParams=LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=dp(7)}
         setOnClickListener { click() }
     }
     private fun label(value: String, size: Int, color: Int, bold: Boolean = false): TextView = TextView(this).apply {

@@ -171,7 +171,15 @@ object Combat132 {
    if(a!=null&&b!=null&&a>0)(b-a)/a else null
   }
   val attack=if(h.damage=="Physical"&&before.physical!=null&&after.physical!=null&&before.physical>0)(expectedCrit(after.physical,after)-expectedCrit(before.physical,before))/before.physical else 0.0
-  val off=if(damageGains.isEmpty())attack else damageGains.sumOf{it.first*it.second}/damageGains.sumOf{it.second}
+  val skillGain=if(damageGains.isEmpty())attack else damageGains.sumOf{it.first*it.second}/damageGains.sumOf{it.second}
+  // One attack versus sustained attacks. The speed term is a proxy without a known cap.
+  val basic=db.knowledge.rows[hero]?.get(candidate)?.basic==true
+  val speed=if(basic && "Marksman" in h.roles && h.damage=="Physical")((after.speedBonus-before.speedBonus)/
+      (100+before.speedBonus)).coerceIn(-.25,.25) else 0.0
+  val sustained=if(basic && "Marksman" in h.roles && h.damage=="Physical")attack+speed else skillGain
+  val horizon=if(team==null || team.risks.size<2)0.0 else (.18+.35*team.profile.has("frente")+
+      .18*team.profile.has("contínuo")+.22*team.profile.siege).coerceIn(0.0,.75)
+  val off=skillGain*(1-horizon)+sustained*horizon
   val def=if(ehp.size!=2 || team==null || team.risks.isEmpty())ehp.average().takeIf{it.isFinite()}?:0.0 else {
    val physical=team.profile.has("físico")
    val magic=team.profile.has("magia")

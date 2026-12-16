@@ -2,7 +2,7 @@ import com.mlbb.assistant.*
 import java.io.File
 
 fun main(args:Array<String>){
- val db=File(args[0]).inputStream().use(GameData13::install)
+ val db=load21(args[0])
  val base=StrategicEngine.State("Layla",ownGold=5000,ownLevel=9,minute=9,inventoryKnown=true)
  fun p(name:String,g:Int=5000)=StrategicEngine.Player(name,totalGold=g,level=9)
  val burst=p("Eudora",12000)

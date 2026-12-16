@@ -1,8 +1,8 @@
-name: SME offline 0.20
+name: Buildmaster offline 0.21
 on:
   workflow_dispatch:
   push:
-    branches: [codex/sme-v020]
+    branches: [codex/buildmaster-v021]
     paths: ['android-app/**', 'tools/**', '.github/workflows/sme.yml']
 permissions:
   contents: read
@@ -12,6 +12,12 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - name: Materializar fontes
+        run: git archive --format=zip -o Buildmaster-0.21.0-fontes.zip HEAD -- . ':!historico' ':!entrega'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fontes-021
+          path: Buildmaster-0.21.0-fontes.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -31,7 +37,7 @@ jobs:
       - name: Conferir APK
         run: |
           mkdir pkg
-          cp android-app/app/build/outputs/apk/debug/app-debug.apk pkg/MLBB-SME-0.20.0.apk
+          cp android-app/app/build/outputs/apk/debug/app-debug.apk pkg/Buildmaster-Mobile-0.21.0.apk
           cd pkg
           t="$ANDROID_HOME/build-tools/35.0.0"
           "$t/apksigner" verify --verbose --print-certs *.apk > assinatura.txt
@@ -43,7 +49,7 @@ jobs:
           cat SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: SME-020-offline
+          name: Buildmaster-021-offline
           path: pkg/
       - uses: actions/upload-artifact@v4
         if: always()
@@ -71,6 +77,12 @@ jobs:
             adb shell svc wifi disable
             adb shell svc data disable
             gradle --no-daemon -PmlbbCommit="$GITHUB_SHA" :app:connectedDebugAndroidTest
+            adb pull /sdcard/bm-shots "$GITHUB_WORKSPACE/screens-35"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens-35
+          path: screens-35/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -91,6 +103,12 @@ jobs:
             adb shell svc wifi disable
             adb shell svc data disable
             gradle --no-daemon -PmlbbCommit="$GITHUB_SHA" :app:connectedDebugAndroidTest
+            adb pull /sdcard/bm-shots "$GITHUB_WORKSPACE/screens-29"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screens-29
+          path: screens-29/
       - uses: actions/upload-artifact@v4
         if: always() && steps.api29.outcome != 'skipped'
         with:

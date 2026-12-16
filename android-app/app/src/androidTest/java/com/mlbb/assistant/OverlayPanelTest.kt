@@ -58,6 +58,18 @@ class OverlayPanelTest {
     private fun reading() = AnalysisResult("Leitura atual", "Dagger", "Compra de teste", 1,
         "Leitura local", "Layla", 1, 0, "Diagnóstico de teste", observedAt = SystemClock.elapsedRealtime())
 
+    @Test fun panelScreens() {
+        val device=androidx.test.uiautomator.UiDevice.getInstance(instrumentation)
+        try {
+            device.setOrientationLeft()
+            shot("minimo")
+            main { panel.showResult(reading()) }
+            shot("compacto")
+            main { tap() }
+            shot("expandido")
+        } finally { device.setOrientationNatural(); device.unfreezeRotation() }
+    }
+
     @Before fun open() {
         val permission = instrumentation.uiAutomation.executeShellCommand(
             "appops set ${context.packageName} SYSTEM_ALERT_WINDOW allow")

@@ -21,6 +21,17 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         dataset?.digest
     }
     private val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+    // A short-lived, exact bitmap comparison. Never reuse text across a changed crop or a reset.
+    private var previousImage:Bitmap?=null
+    private var previousText:Text?=null
+    private var previousAt=0L
+    private var previousClock=false
+    private var textReused=false
+    private fun forgetText(){
+        previousImage?.recycle()
+        previousImage=null
+        previousText=null
+    }
     private var ocrLimit = 960
     private val memory = SituationCache(java.io.File(context.noBackupFilesDir, "sme20"),
         limit=context.getSharedPreferences("settings", Context.MODE_PRIVATE).getInt("memory_entries",96).coerceIn(8,512))
@@ -55,6 +66,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
     private var cached: Pair<StrategicEngine.State, StrategicEngine.Result>? = null
 
     internal fun reset() {
+        forgetText()
         pending=null
         clockNext=false
         match.reset()
@@ -73,6 +85,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
 
     private fun analyzeValid(b: Bitmap, heroHint: String, now: Long): AnalysisResult {
         val startNs = System.nanoTime()
+        textReused=false
         val busy = ocrTask?.isComplete == false
         // Portraits and slots run on the existing analysis worker while ML Kit owns its copy.
         var visual:DetailedMatcher.Board?=null
@@ -93,7 +106,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         val tokens = lines.flatMap { it.elements }
         val ocrError = recognized.exceptionOrNull()?.javaClass?.simpleName
         if (busy) lateLabel = null
-        val summary = if(clockOnly) "Relógio • região superior" else if (busy) "OCR em processamento" else if(lateLabel!=null) "Rótulo reconferido no quadro • OCR anterior ${labelAge}ms"
+        val summary = if(textReused) "OCR • região inalterada" else if(clockOnly) "Relógio • região superior" else if (busy) "OCR em processamento" else if(lateLabel!=null) "Rótulo reconferido no quadro • OCR anterior ${labelAge}ms"
             else if (ocrError == null) "${lines.size} linhas • ${tokens.size} elementos" else "Falha OCR ($ocrError)"
         val screen = lateLabel ?: ScreenEvidence.classify(lines.map { it.text })
         val boundary = screen in setOf(ScreenEvidence.POST_MATCH, ScreenEvidence.DRAFT, ScreenEvidence.LOADING)
@@ -199,7 +212,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
             return StrategicEngine.Player(p.hero, p.items, p.gold?.toIntOrNull(), kda.getOrNull(0), kda.getOrNull(1), kda.getOrNull(2), p.level)
         }
         val complete = ownPlayer?.slots?.let { slots -> slots.size == 6 && slots.all {
-            it.state in setOf(SlotState.ITEM_CONFIRMED, SlotState.EMPTY_CONFIRMED) && now - it.observedAt <= 8_000L
+            it.state in setOf(SlotState.ITEM_CONFIRMED, SlotState.EMPTY_CONFIRMED) && now - it.observedAt in 0..8_000L && it.candidate==null
         } } == true
         val visionNs = System.nanoTime()
         val strategy = StrategicEngine.State(own?.hero?.value, ownPlayer?.items.orEmpty(),
@@ -314,6 +327,14 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         scaleX = if(clockOnly)1f else frame.width.toFloat() / image.width
         scaleY = if(clockOnly)1f else frame.height.toFloat() / image.height
         val started=SystemClock.elapsedRealtime()
+        if(previousClock==clockOnly && started-previousAt in 0..2200 &&
+            previousText!=null && previousImage?.sameAs(image)==true) {
+            image.recycle()
+            textReused=true
+            inspect()
+            return previousText
+        }
+        forgetText()
         val task = try { recognizer.process(InputImage.fromBitmap(image, 0)) }
         catch (error: Exception) { image.recycle(); throw error }
         ocrTask = task
@@ -321,14 +342,21 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         return try {
             inspect()
             val remaining=(FrameBudget.OCR_MS-(SystemClock.elapsedRealtime()-started)).coerceAtLeast(0)
-            Tasks.await(task, remaining, TimeUnit.MILLISECONDS)
+            Tasks.await(task, remaining, TimeUnit.MILLISECONDS).also { text ->
+                if(text.textBlocks.isNotEmpty()){
+                    previousImage=image
+                    previousText=text
+                    previousClock=clockOnly
+                    previousAt=started
+                }
+            }
         } catch (timeout: java.util.concurrent.TimeoutException) {
             if(clockOnly) throw timeout
             pending=Pending(image.width,image.height,frame.width,frame.height,gray(image),started)
             ocrLimit = (minOf(ocrLimit, maxOf(frame.width, frame.height)) * 2 / 3).coerceAtLeast(480)
             throw timeout
         } finally {
-            task.addOnCompleteListener({ action -> action.run() }) { image.recycle() }
+            if(previousImage!==image) task.addOnCompleteListener({ action -> action.run() }) { image.recycle() }
         }
     }
 

@@ -22,7 +22,7 @@ object HeroCatalog {
         val canonical = heroes.firstOrNull { it.equals(hero.trim(), ignoreCase = true) } ?: return emptySet()
         return roles[canonical] ?: emptySet()
     }
-    fun find(hero: String): String? = heroes.firstOrNull { it.equals(hero.trim(), ignoreCase = true) }
+    fun find(hero: String): String? = GameData13.current?.hero(hero)?.name ?: heroes.firstOrNull { it.equals(hero.trim(), ignoreCase = true) }
 
     private val laneRoles = mapOf(
         "Selva" to setOf("Assassino", "Lutador"),

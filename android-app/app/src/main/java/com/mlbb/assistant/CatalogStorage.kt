@@ -16,8 +16,8 @@ internal object CatalogStorage {
     fun load(context: Context): GameData13.Snapshot? {
         GameData13.current?.let { return it }
         val file = AtomicFile(File(context.filesDir, NAME))
-        return runCatching { file.openRead().use { GameData13.install(it) } }.getOrElse {
-            runCatching { context.assets.open(NAME).use { GameData13.install(it) } }.getOrNull()
+        return runCatching { file.openRead().use { base -> context.assets.open("knowledge21.tsv").use { GameData13.install21(base,it) } } }.getOrElse {
+            runCatching { context.assets.open(NAME).use { base -> context.assets.open("knowledge21.tsv").use { GameData13.install21(base,it) } } }.getOrNull()
         }
     }
 

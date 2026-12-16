@@ -4,7 +4,7 @@ import java.nio.file.Files
 
 /** Exports the same precomputed indexes as the app, without a second scoring model. */
 fun main(args:Array<String>) {
-    val db=File(args[0]).inputStream().use(GameData13::install)
+    val db=load21(args[0])
     val dir=File(args[1]).apply{mkdirs()}
     File(dir,"afinidades.tsv").printWriter().use { out ->
         out.println("heroi\titem\tafinidade_inicial\tataques_basicos\torigem\telegivel_loja")

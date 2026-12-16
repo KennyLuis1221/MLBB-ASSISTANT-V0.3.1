@@ -27,8 +27,9 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
         serviceContext.createDisplayContext(display)
             .createWindowContext(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, null)
     } else serviceContext
+    private val options=serviceContext.getSharedPreferences("settings",Context.MODE_PRIVATE)
     private val wm=context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
-    private val navy=0xF50A1526.toInt();private val cyan=0xFF39CFFF.toInt()
+    private val navy=0xFB030D1C.toInt();private val cyan=0xFF39CFFF.toInt()
     private val gold=0xFFECC16B.toInt();private val white=0xFFF0F6FF.toInt()
     private val muted=0xFFB6C9DE.toInt()
     private var attached=false;private var expanded=false;private var paused=false
@@ -154,6 +155,8 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
     fun show() {
         if (attached) return
         updateHeading()
+        p.alpha=options.getInt("panel_opacity",95).coerceIn(55,100)/100f
+        if(options.getBoolean("panel_left",false))p.x=availableSize().x
         layoutPanel()
         wm.addView(surface, p)
         attached = true
@@ -165,7 +168,7 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
         val hasEvidence = data != null &&
             (data.hero != null || data.players.isNotEmpty() || data.draftPicks.isNotEmpty() || data.item != null)
         badge.visibility=if(minimized) View.VISIBLE else View.GONE
-        heading.text = if (minimized) { if(paused) "Ⅱ" else if(hasEvidence) "●" else "…" } else if (expanded) "◈  MLBB ASSISTANT   −" else if (hasEvidence) "M •" else "M"
+        heading.text = if (minimized) { if(paused) "Ⅱ" else if(hasEvidence) "●" else "…" } else if (expanded) "Análise da partida  −" else if (hasEvidence) "M •" else "M"
         heading.setTextColor(if (!minimized) gold else if (paused) muted else if (hasEvidence) cyan else gold)
         compactArt.visibility = if (!expanded && !minimized && compactArt.drawable != null) View.VISIBLE else View.GONE
         compact.visibility = if (expanded || minimized) View.GONE else View.VISIBLE
@@ -192,7 +195,7 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
     private fun layoutPanel() {
         val size = availableSize()
         layoutSize = size
-        val preferred = if (expanded) (size.x * .44).toInt().coerceIn(dp(220), dp(320)) else if (minimized) dp(62) else dp(202)
+        val preferred = if (expanded) (size.x * .44).toInt().coerceIn(dp(220), dp(320)) else if (minimized) dp(62) else dp(options.getInt("panel_dp",202).coerceIn(180,270))
         p.width = minOf(preferred, size.x)
         val headerWidth = (p.width - surface.paddingLeft - surface.paddingRight).coerceAtLeast(0)
         header.measure(View.MeasureSpec.makeMeasureSpec(headerWidth, View.MeasureSpec.EXACTLY),

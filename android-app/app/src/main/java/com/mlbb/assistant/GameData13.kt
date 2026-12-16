@@ -8,7 +8,7 @@ import java.util.Locale
 object GameData13 {
  data class Hero(val name:String,val slug:String,val roles:Set<String>,val lanes:Set<String>,val damage:String,val attack:String,val traits:Set<String>,val stats:Map<String,String>,val offense:Int?,val durability:Int?)
  data class Skill(val name:String,val cooldown:List<String>,val cost:List<String>,val tags:Set<String>,val scaling:List<String>,val description:String="")
- data class Item(val name:String,val category:String,val price:Int?,val recipe:List<String>,val bonus:String,val unique:String,val passive:String,val active:String,val passiveText:String="",val activeText:String="",val summary:String="")
+ data class Item(val name:String,val category:String,val price:Int?,val recipe:List<String>,val bonus:String,val unique:String,val passive:String,val active:String,val passiveText:String="",val activeText:String="",val summary:String="",val rule:Knowledge21.Rule?=null)
  data class Build(val hero:String,val lane:String,val rank:String,val type:String,val frequency:Double,val items:List<String>,val emblem:String="",val talents:List<String> = emptyList(),val spell:String="",val winRate:Double?=null)
  data class ComboRef(val hero:String,val type:String,val steps:List<String>)
  data class Gap(val from:String,val to:String,val rank:String,val value:Double)
@@ -39,6 +39,8 @@ object GameData13 {
   }
  }
  @Synchronized fun install(input:InputStream):Snapshot = parse(input).also { current = it }
+ @Synchronized fun install21(input:InputStream,supplement:InputStream):Snapshot =
+    Knowledge21.enrich(parse(input),supplement).also{current=it}
  internal fun parse(input:InputStream):Snapshot {
   val h = linkedMapOf<String, Hero>()
   val skills = linkedMapOf<String, MutableList<Skill>>()

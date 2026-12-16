@@ -1,0 +1,10 @@
+<resources>
+    <string name="brand">BUILDMASTER</string>
+    <string name="mobile">MOBILE</string>
+    <string name="subtitle">Seu assistente estratégico no Mobile Legends.</string>
+    <string name="start_panel">INICIAR PAINEL FLUTUANTE</string>
+    <string-array name="modules">
+        <item>Sugestão de personagens</item><item>Simulador de dano</item><item>Comparador de builds</item>
+        <item>Biblioteca</item><item>Diagnósticos</item><item>Configurações</item>
+    </string-array>
+</resources>

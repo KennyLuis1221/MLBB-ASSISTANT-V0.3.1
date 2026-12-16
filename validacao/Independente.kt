@@ -3,7 +3,7 @@ import java.io.File
 
 // Same source compiled against both snapshots. Targets are engineering criteria, not field labels.
 fun main(args:Array<String>){
- val db=File(args[0]).inputStream().use(GameData13::install)
+ val db=load21(args[0])
  fun p(h:String,g:Int=5400,vararg items:String)=StrategicEngine.Player(h,items.toList(),g,level=if(g>9000)14 else 9)
  fun trial(hero:String,goal:String,vararg players:StrategicEngine.Player){
   val s=StrategicEngine.State(hero,enemies=players.toList(),ownLevel=9,ownGold=5300,minute=10,inventoryKnown=true)

@@ -3,7 +3,7 @@ import java.io.File
 
 /** Controlled regression cases with two intentionally simple, independent baselines. */
 fun main(args:Array<String>){
-    val db=File(args[0]).inputStream().use(GameData13::install)
+    val db=load21(args[0])
     fun foe(hero:String,g:Int=2000,items:List<String> = emptyList())=
         StrategicEngine.Player(hero,items,g,level=if(g==12000)14 else 7)
     val other=listOf("Miya","Bruno","Moskov","Clint").map{foe(it)}
