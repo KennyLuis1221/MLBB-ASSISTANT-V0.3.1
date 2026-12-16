@@ -51,4 +51,32 @@ class Collective20Test {
         assertEquals(exact.next,approx.next)
         assertEquals(4,exact.plan.distinct().size)
     }
+    @Test fun meaningfulAlternativeAndBudgetChange(){
+        val state=s.copy(hero="Ling",minute=9,ownLevel=10,budget=4000,
+            enemies=listOf("Gord","Clint","Atlas","Estes","Karrie").map{
+                StrategicEngine.Player(it,totalGold=6300,level=11)})
+        val dir=java.nio.file.Files.createTempDirectory("plans").toFile()
+        try {
+            val mem=SituationCache(dir)
+            val result=requireNotNull(Strategy13.recommend(state,mem).recommendation)
+            assertNotNull(result.alternative)
+            assertNull(result.componentNow)
+            assertNotEquals(db.items[result.item]?.category,db.items[result.alternative]?.category)
+            for(budget in listOf(0,320,650,1200,4000)){
+                val updated=state.copy(budget=budget)
+                val replay=Strategy13.recommend(updated,mem)
+                assertEquals(Strategy13.recommend(updated),replay)
+                if(budget==0)assertNull(replay.recommendation?.alternative)
+            }
+        } finally {dir.deleteRecursively()}
+    }
+
+    @Test fun unconfirmedEconomyAndConflicts(){
+        assertNull(Strategy13.recommend(s.copy(owned=listOf("???"))).next)
+        val state=s.copy(owned=listOf("Golden Staff"),enemies=listOf(foe("Harith"),foe("Uranus")))
+        val result=Strategy13.recommend(state)
+        assertFalse("Berserker's Fury" in result.plan)
+        assertNull(result.recommendation?.buyableNow)
+        assertFalse(result.next in state.owned)
+    }
 }

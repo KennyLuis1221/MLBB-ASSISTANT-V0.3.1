@@ -5,8 +5,20 @@ import kotlin.math.sqrt
 
 /** All inferred capabilities are potential. Descriptions come from the installed snapshot. */
 object Collective20 {
-    enum class Effect { LIFEBANE, ARMOR, MAGIC_PEN, CURRENT_HP, BURST, REPEATED, RETALIATE, DETER, TENACITY, ON_HIT, CONVERT, BURN }
+    enum class Effect { LIFEBANE, ARMOR, MAGIC_PEN, CURRENT_HP, BURST, REPEATED, RETALIATE, DETER, TENACITY, ON_HIT, CONVERT, BURN,
+        SLOW_ATTACK, STACK_PHYSICAL, GUARD, PROTECT, REDUCE_MAGIC, RECOVERY, SLOW, MANA, COMBO,
+        PROLONGED, CRITICAL, RESCUE, EXECUTE, HEAVY_HIT, REVIVE, MAGIC_HP, NEARBY, FORTRESS }
     private val triggers = mapOf(
+        "Chastise:" to Effect.SLOW_ATTACK, "Valor:" to Effect.STACK_PHYSICAL,
+        "Guard:" to Effect.GUARD, "Blessing:" to Effect.PROTECT, "Magic: Dealing" to Effect.REDUCE_MAGIC,
+        "Bless:" to Effect.RECOVERY, "Ice Bound:" to Effect.SLOW, "Mana Spring:" to Effect.MANA,
+        "Divine Justice:" to Effect.COMBO, "Crisis:" to Effect.COMBO, "Affliction:" to Effect.ON_HIT,
+        "Fighting Spirit:" to Effect.PROLONGED, "Recharge:" to Effect.PROLONGED,
+        "Brute Force:" to Effect.PROLONGED, "Destiny:" to Effect.PROLONGED,
+        "Doom:" to Effect.CRITICAL, "Frenzy:" to Effect.CRITICAL, "Lifeline:" to Effect.RESCUE,
+        "Demonize:" to Effect.RESCUE, "Lethality:" to Effect.EXECUTE, "Twilight:" to Effect.HEAVY_HIT,
+        "Immortal:" to Effect.REVIVE, "Butterfly Goddess:" to Effect.MAGIC_HP,
+        "Burning Soul:" to Effect.NEARBY, "Fortress Shield:" to Effect.FORTRESS,
         "Lifebane:" to Effect.LIFEBANE, "Armor Buster:" to Effect.ARMOR,
         "Spellbreaker:" to Effect.MAGIC_PEN, "Engulf:" to Effect.CURRENT_HP,
         "Shield: Upon taking Magic Damage" to Effect.BURST, "Holy Blessing:" to Effect.REPEATED,
@@ -68,6 +80,22 @@ object Collective20 {
                 Effect.TENACITY -> if("controle" in tags).42+.24*trap+.09*team.link("iniciação","área") else 0.0
                 Effect.ON_HIT -> if(fit.basic && "perseguição" in tags).16 else 0.0
                 Effect.CONVERT -> if(fit.basic && "frente" in tags).08 else 0.0
+                Effect.SLOW_ATTACK -> if("ataques básicos" in tags)defense*.66 else 0.0
+                Effect.STACK_PHYSICAL -> if("físico" in tags && repeat)defense*.24 else 0.0
+                Effect.GUARD,Effect.RESCUE -> if(burst)defense*.34 else 0.0
+                Effect.PROTECT -> if("Support" in h.roles && burst).28*allies.has("ataques básicos") else 0.0
+                Effect.REDUCE_MAGIC -> if(h.damage!="Physical" && "resistência mágica" in tags).34*(1+allies.has("magia")) else 0.0
+                Effect.RECOVERY -> if(repeat).36*maxOf(allies.has("escudos"),allies.has("sustentação")) else 0.0
+                Effect.SLOW -> if(h.damage!="Physical" && "perseguição" in tags).33 else 0.0
+                Effect.MANA -> if("mana1" in h.stats && "desgaste" in tags).12 else 0.0
+                Effect.COMBO -> if(fit.basic && "frente" in tags).19 else 0.0
+                Effect.PROLONGED -> if(repeat && !burst).16 else 0.0
+                Effect.CRITICAL -> if(fit.basic && "frente" in tags).12 else 0.0
+                Effect.EXECUTE -> if("Assassin" in h.roles && "frente" !in tags).08 else 0.0
+                Effect.HEAVY_HIT -> if(burst && !repeat).28*defense else 0.0
+                Effect.REVIVE -> if(burst && "perseguição" in tags).21*defense else 0.0
+                Effect.MAGIC_HP -> if(h.damage!="Physical" && "vida" in tags).38 else 0.0
+                Effect.NEARBY,Effect.FORTRESS -> if("Tank" in h.roles && "alcance" !in tags).12 else 0.0
                 Effect.BURN -> if("vida" in tags && h.damage!="Physical").34 else 0.0
             }
         } ?: 0.0

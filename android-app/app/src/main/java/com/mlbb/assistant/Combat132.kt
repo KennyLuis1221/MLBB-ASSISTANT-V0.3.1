@@ -160,7 +160,7 @@ object Combat132 {
    val weight=team?.risks?.find{it.hero==foe.hero}?.power?:1.0
    foe.level?.let{stats(db,foe.hero,it,foe.items.take(6))}?.let{it to weight}
   }
-  val events=events(db,hero).filter{!it.conditional}.distinctBy{it.skill}
+  val events=db.knowledge.combat[hero].orEmpty()
   val damageGains=p.flatMap{(d,w)->events.mapNotNull{e->
    val a=raw(e,before)?.let{hit(Hit(it,e.type),before,d)}
    val b=raw(e,after)?.let{hit(Hit(it,e.type),after,d)}

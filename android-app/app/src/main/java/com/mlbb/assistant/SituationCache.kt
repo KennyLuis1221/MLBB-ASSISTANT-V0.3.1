@@ -8,6 +8,15 @@ import com.mlbb.assistant.StrategicMemory.Grade
 /** One private file per SHA-256 key. Never stores images or player identifiers. */
 class SituationCache(private val root: File, private val limit: Int = 96,
                      private val ttl:Long = 7L*24*3600*1000) {
+    // Future nodes have no assumed wallet or live price. Keep one bounded context in RAM.
+    private var projectionContext:Pair<String,StrategicEngine.State>?=null
+    private val nodes=mutableMapOf<Pair<List<String>,String>,Double>()
+    internal fun projections(db:GameData13.Snapshot,s:StrategicEngine.State):MutableMap<Pair<List<String>,String>,Double>{
+        val context=db.digest to s.copy(budget=null,prices=emptyMap())
+        if(context!=projectionContext || nodes.size>512)nodes.clear()
+        projectionContext=context
+        return nodes
+    }
     var hit=false
         private set
     var lookupUs=0L

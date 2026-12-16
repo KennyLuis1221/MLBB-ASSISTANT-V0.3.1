@@ -26,12 +26,15 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         limit=context.getSharedPreferences("settings", Context.MODE_PRIVATE).getInt("memory_entries",96).coerceIn(8,512))
     private var session = ""
     private val history = ArrayDeque<String>()
+    private var clockOnly=false
+    private var clockNext=false
+    private var offsetX=0
     private var scaleX = 1f
     private var scaleY = 1f
 
     private fun frameBox(box: android.graphics.Rect?) = box?.let {
-        android.graphics.Rect((it.left * scaleX).toInt(), (it.top * scaleY).toInt(),
-            (it.right * scaleX).toInt(), (it.bottom * scaleY).toInt())
+        android.graphics.Rect(offsetX+(it.left * scaleX).toInt(), (it.top * scaleY).toInt(),
+            offsetX+(it.right * scaleX).toInt(), (it.bottom * scaleY).toInt())
     }
 
     private data class Pending(val width:Int,val height:Int,val sourceW:Int,val sourceH:Int,
@@ -53,6 +56,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
 
     internal fun reset() {
         pending=null
+        clockNext=false
         match.reset()
         cash = RepeatedField(7_000L)
         cached = null
@@ -72,17 +76,24 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         val busy = ocrTask?.isComplete == false
         // Portraits and slots run on the existing analysis worker while ML Kit owns its copy.
         var visual:DetailedMatcher.Board?=null
+        clockOnly=false
+        if(!busy && clockNext && pending==null && b.width>b.height){
+            visual=matcher.board(b,false,emptyList())
+            clockOnly=visual?.rows?.isNotEmpty()==true
+            clockNext=false
+        }
         val recognized = runCatching {
             if (busy) null else readText(b) {
-                if (b.width>b.height) visual=matcher.board(b,false,emptyList())
+                if (visual==null && b.width>b.height) visual=matcher.board(b,false,emptyList())
             }
         }
         val ocrNs = System.nanoTime()
-        val lines = recognized.getOrNull()?.textBlocks.orEmpty().flatMap { it.lines }
+        val rawLines = recognized.getOrNull()?.textBlocks.orEmpty().flatMap { it.lines }
+        val lines = if(clockOnly)emptyList() else rawLines
         val tokens = lines.flatMap { it.elements }
         val ocrError = recognized.exceptionOrNull()?.javaClass?.simpleName
         if (busy) lateLabel = null
-        val summary = if (busy) "OCR em processamento" else if(lateLabel!=null) "Rótulo reconferido no quadro • OCR anterior ${labelAge}ms"
+        val summary = if(clockOnly) "Relógio • região superior" else if (busy) "OCR em processamento" else if(lateLabel!=null) "Rótulo reconferido no quadro • OCR anterior ${labelAge}ms"
             else if (ocrError == null) "${lines.size} linhas • ${tokens.size} elementos" else "Falha OCR ($ocrError)"
         val screen = lateLabel ?: ScreenEvidence.classify(lines.map { it.text })
         val boundary = screen in setOf(ScreenEvidence.POST_MATCH, ScreenEvidence.DRAFT, ScreenEvidence.LOADING)
@@ -107,7 +118,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
                 alternatives = picks.map { it.reason }, frameCount = frames, ocrSummary = summary)
         }
 
-        val timer = tokens.mapNotNull { token ->
+        val timer = rawLines.flatMap{it.elements}.mapNotNull { token ->
             val bounds = frameBox(token.boundingBox) ?: return@mapNotNull null
             ObservationParser.clockSeconds(token.text)?.takeIf {
                 bounds.centerY() < b.height * .24 && bounds.centerX() in (b.width / 4)..(b.width * 3 / 4)
@@ -123,6 +134,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         val board = if (b.width > b.height && screen !in setOf(ScreenEvidence.SHOP, ScreenEvidence.INVENTORY, ScreenEvidence.DEATH))
             visual?.takeIf { it.rows.isNotEmpty() || anchors.isEmpty() && screen!=ScreenEvidence.SCOREBOARD }
                 ?: matcher.board(b, screen == ScreenEvidence.SCOREBOARD, anchors) else DetailedMatcher.Board(emptyList(), 0)
+        if (!busy && !clockOnly && board.rows.isNotEmpty()) clockNext=true
         fun inBox(box: Fields15.Box) = tokens.filter { el -> frameBox(el.boundingBox)?.let { q ->
             box.contains(q.centerX().toDouble() / b.width, q.centerY().toDouble() / b.height)
         } == true }.sortedBy { frameBox(it.boundingBox)?.left ?: 0 }.map { it.text }
@@ -291,12 +303,16 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
             lateLabel=recheck(frame,last,old)
             if(lateLabel!=null)return null
         }
+        // Every other independently detected scoreboard can sample just the clock.
+        // The crop cannot supply numbers for a player, a purchase or a screen transition.
+        offsetX=if(clockOnly)frame.width/4 else 0
         val ratio = (ocrLimit.toFloat() / maxOf(frame.width, frame.height)).coerceAtMost(1f)
-        val image = if (ratio == 1f) checkNotNull(frame.copy(Bitmap.Config.ARGB_8888, false))
+        val image = if(clockOnly) Bitmap.createBitmap(frame,offsetX,0,frame.width/2,(frame.height*.24).toInt().coerceAtLeast(1))
+            else if (ratio == 1f) checkNotNull(frame.copy(Bitmap.Config.ARGB_8888, false))
             else Bitmap.createScaledBitmap(frame, (frame.width * ratio).toInt().coerceAtLeast(1),
                 (frame.height * ratio).toInt().coerceAtLeast(1), true)
-        scaleX = frame.width.toFloat() / image.width
-        scaleY = frame.height.toFloat() / image.height
+        scaleX = if(clockOnly)1f else frame.width.toFloat() / image.width
+        scaleY = if(clockOnly)1f else frame.height.toFloat() / image.height
         val started=SystemClock.elapsedRealtime()
         val task = try { recognizer.process(InputImage.fromBitmap(image, 0)) }
         catch (error: Exception) { image.recycle(); throw error }
@@ -307,6 +323,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
             val remaining=(FrameBudget.OCR_MS-(SystemClock.elapsedRealtime()-started)).coerceAtLeast(0)
             Tasks.await(task, remaining, TimeUnit.MILLISECONDS)
         } catch (timeout: java.util.concurrent.TimeoutException) {
+            if(clockOnly) throw timeout
             pending=Pending(image.width,image.height,frame.width,frame.height,gray(image),started)
             ocrLimit = (minOf(ocrLimit, maxOf(frame.width, frame.height)) * 2 / 3).coerceAtLeast(480)
             throw timeout

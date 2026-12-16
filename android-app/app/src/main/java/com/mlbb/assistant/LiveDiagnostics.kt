@@ -18,6 +18,7 @@ internal class LiveDiagnostics(context: Context) {
         fields.put(key, JSONObject().put("n", n).put("p50_ms", median)
             .put("p95_ms", p95).put("p99_ms", p99).put("max_sessao_ms", window.maximum))
     }
+    private var sessionStart=0L
     private var lastWrite = 0L
     var mode = "Base"
         private set
@@ -26,6 +27,7 @@ internal class LiveDiagnostics(context: Context) {
     fun start(value: String) {
         fields = JSONObject()
         windows.clear()
+        sessionStart=SystemClock.elapsedRealtime()
         mode = value
         fields.put("apk", BuildConfig.VERSION_NAME)
             .put("modo", mode).put("commit", BuildConfig.SOURCE_REVISION)
@@ -60,6 +62,16 @@ internal class LiveDiagnostics(context: Context) {
     @Synchronized
     fun count(key: String) {
         fields.put(key, fields.optLong(key) + 1)
+        persist()
+    }
+
+    @Synchronized
+    fun confirmedFrame(result:AnalysisResult,elapsed:Long) {
+        if(!result.currentBoard || result.hero==null || result.item==null ||
+            !result.inventoryComplete || result.players.none{it.team=="Inimigo" && it.hero.isNotBlank() && it.rowSeenAt==result.observedAt})return
+        measure("decisao_exibida",elapsed)
+        if(!fields.has("primeira_decisao_ms"))
+            fields.put("primeira_decisao_ms",SystemClock.elapsedRealtime()-sessionStart)
         persist()
     }
 

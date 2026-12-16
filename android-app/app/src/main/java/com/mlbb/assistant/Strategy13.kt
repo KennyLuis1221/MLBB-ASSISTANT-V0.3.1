@@ -177,7 +177,7 @@ object Strategy13 {
   data class Path(val items:List<String>,val stock:List<String>,val score:Double)
   var beam=listOf(Path(emptyList(),owned,0.0))
   var evaluated=0
-  val memo=mutableMapOf<Pair<List<String>,String>,Double>()
+  val memo=memory?.projections(db,s)?:mutableMapOf<Pair<List<String>,String>,Double>()
   for(depth in 0 until (6-full.size).coerceAtLeast(0)){
    val next=beam.flatMap { path ->
     val stock=path.stock
@@ -200,7 +200,7 @@ object Strategy13 {
    }
    if(next.isEmpty())break
    beam=next.sortedWith(compareByDescending<Path>{it.score}.thenBy{it.items.joinToString("|")})
-     .distinctBy{it.stock}.take(search.width)
+     .distinctBy{it.stock to it.items.first()}.take(search.width)
   }
   val comparisonTargets=s.enemies.filter{it.level!=null}.take(5)
   val evaluatedBuilds=if(comparisonTargets.isNotEmpty()&&s.ownLevel!=null&&beam.first().items.isNotEmpty())
@@ -218,9 +218,11 @@ object Strategy13 {
   val reason=(choice?.reason?: "Sem compra válida").trimEnd('.')+
    (if(!s.inventoryKnown||unknown)". Inventário parcial: sugestão provisória" else "")+". Dados comunitários "+db.date+"; não certificados pelo patch."
   val alternatives = candidates.filter { valid(it.name, full) && it.name != next }.partition { canStart(it.name) }
-  val alternative=runner?.items?.firstOrNull()?.takeIf { other ->
+  val alternative=orderedPaths.asSequence().drop(1).filter {
+    pathScore(orderedPaths.first())-pathScore(it)<=1.8
+  }.mapNotNull{it.items.firstOrNull()}.firstOrNull { other ->
     decision?.component==null && choice!=null && s.inventoryKnown && team.risks.size>=2 &&
-    pathMargin!=null && pathMargin in 0..180 && db.items[other]?.category!=db.items[next]?.category &&
+    other!=next && db.items[other]?.category!=db.items[next]?.category &&
     alternatives.first.any{it.name==other && abs(it.score-choice.score)<=3 && it.reason!=choice.reason} &&
     s.budget?.let{cash->Recipe131.quote(db,other,owned,cash)?.cost?.let{it<=cash}==true}==true
   }

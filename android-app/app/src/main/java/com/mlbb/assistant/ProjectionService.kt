@@ -302,7 +302,9 @@ class ProjectionService : Service() {
                 if (overlay?.afterFrameCommit {
                     if (awaitingCommit && active && generation == revision.get()) {
                         awaitingCommit = false
-                        diagnostic.delivery(SystemClock.elapsedRealtime() - now)
+                        val latency=SystemClock.elapsedRealtime() - now
+                        diagnostic.delivery(latency)
+                        diagnostic.confirmedFrame(completed,latency)
                     }
                 } == true) {
                     ui.postDelayed({

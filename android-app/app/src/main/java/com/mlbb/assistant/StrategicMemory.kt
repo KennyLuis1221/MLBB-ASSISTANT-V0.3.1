@@ -6,7 +6,7 @@ import kotlin.math.roundToInt
 
 /** Scores are bounded policy utilities, never probabilities or measured damage. */
 object StrategicMemory {
-    const val VERSION = "SME-20.0"
+    const val VERSION = "SME-20.1"
     val anti = setOf("Sea Halberd", "Glowing Wand", "Dominance Ice")
     val onHit = setOf("Demon Hunter Sword", "Golden Staff", "Corrosion Scythe")
     val controls = setOf("Crowd Control", "Control", "Initiator")
@@ -16,6 +16,7 @@ object StrategicMemory {
 
     data class Affinity(val fit: Double, val basic: Boolean, val source: String)
     class Knowledge(db: GameData13.Snapshot) {
+        val combat=db.heroes.keys.associateWith{Combat132.events(db,it).filterNot{e->e.conditional}.distinctBy{e->e.skill}}
         val skills=db.skills.mapValues { (_,v)->v.map(Collective20::skill) }
         val effects=db.items.mapValues { (_,i)->Collective20.effects(i) }
         val mechanics = db.heroes.mapValues { (hero,_) ->
@@ -100,6 +101,8 @@ object StrategicMemory {
             if (skills.any{it.source.description.contains("area",true)}) tags+="área"
             if (skills.any{it.shieldBase!=null}) tags+=listOf("escudos","escudo dimensionado")
             if (skills.any{it.interval!=null && "magic damage" in it.source.tags}) tags+="periódico"
+            if (skills.any{it.source.description.contains("channels",true) &&
+                "magic damage" in it.source.tags && it.source.description.contains(" for ")}) tags+="contínuo"
             if ("periódico" in tags || skills.any{(it.impacts?:0)>=3 && "magic damage" in it.source.tags}
                 || "ataques básicos" in tags || "Sustained Damage" in h.traits) tags+="contínuo"
             val gold = if (s.ownGold != null && s.ownGold > 0 && p.totalGold != null)
@@ -191,7 +194,12 @@ object StrategicMemory {
         val why=when {
             target!=null && values[1]+values[2]+values[6]+values[8] >= values[0]*.35 -> {
                 val action = when(n) {
-                    in anti -> if("escudos" in target.tags) "Reduza escudos" else "Reduza a sustentação"
+                    in anti -> when {
+                        "escudos" in target.tags -> "Reduza escudos"
+                        "sustentação" in target.tags -> "Reduza a sustentação"
+                        "vida" in target.tags -> "Pressione a vida acumulada"
+                        else -> "Reforce a defesa contra a aproximação"
+                    }
                     "Radiant Armor" -> "Resista a impactos mágicos sucessivos"
                     "Golden Staff","Corrosion Scythe" -> "Reforce ataques básicos contra a pressão"
                     "Malefic Roar","Malefic Gun" -> "Perfure a armadura"
@@ -200,7 +208,12 @@ object StrategicMemory {
                     "Valkyrie's Shield" -> "Atenue a explosão mágica"
                     "Blade Armor" -> "Reduza o impacto dos ataques básicos"
                     "Tough Boots" -> "Mitigue controles redutíveis"
-                    else -> "Mitigue o dano físico de habilidades"
+                    "Antique Cuirass" -> "Mitigue o dano físico de habilidades"
+                    "Chastise Pauldron","Warrior Boots" -> "Resista a ataques repetidos"
+                    "Genius Wand" -> "Reduza a defesa mágica"
+                    "Oracle" -> "Amplie a recuperação contra o desgaste"
+                    "Twilight Armor","Blood Wings","Queen's Wings","Rose Gold Meteor" -> "Busque proteção contra a explosão"
+                    else -> "Reforce ${affinity.source} contra o perfil"
                 }
                 when {
                     team.profile.link("controle","explosão")>0 && n in setOf("Valkyrie's Shield","Antique Cuirass","Tough Boots") ->
