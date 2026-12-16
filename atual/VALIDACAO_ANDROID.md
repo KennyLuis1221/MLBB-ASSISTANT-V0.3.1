@@ -2,7 +2,7 @@
 
 Use dois aparelhos com proporções diferentes, um com Android 10 a 13 e outro com Android 14 ou superior. Registre modelo, API, resolução, build, commit, patch do MLBB e idioma. Colete 60 sequências autorizadas com ao menos três quadros úteis por sessão. Reserve partidas distintas para treino, calibração e avaliação. Execute 30 minutos por dispositivo. Inclua modos, fases, skins e equipamentos diferentes e informe as classes sem amostra. Os limiares completos estão nos [critérios de aceitação](ACCEPTANCE_CRITERIA.md).
 
-1. Instale Buildmaster-Mobile-0.21.0.apk. O identificador é `com.mlbb.assistant.validation`. Confira o certificado e siga a seção de instalação segura antes de atualizar.
+1. Instale Buildmaster-Mobile-0.22.0.apk. O identificador é `com.mlbb.assistant.validation`. Confira o certificado e siga a seção de instalação segura antes de atualizar.
 2. Na tela inicial toque em **Iniciar painel flutuante**. Autorize sobreposição e acesso de uso. Recuse a primeira solicitação de captura e confirme o aviso. Tente novamente e autorize. No Android 14 ou superior, selecione apenas MLBB quando essa opção for oferecida.
 3. Abra o placar em treino ou replay autorizado. Deixe o painel compacto fora dos retratos e itens. Calibre placar, slot vazio e saldo da loja com prints da sessão de calibração quando necessário. Verifique primeiro o herói próprio automático. Registre separadamente a tentativa com indicação manual de herói.
 4. Colete o placar com posições diferentes, retrato ilegível, duplicatas de herói, slots vazios e ilegíveis, compra, venda e troca de equipamentos. Inclua os casos de seis slots ocupados, saldo baixo, evolução e ausência temporária do placar. Abra o HUD e a loja para verificar a atualização de relógio e saldo.
@@ -71,7 +71,7 @@ Priorize um Xiaomi ou Redmi com HyperOS. Exporte o diagnóstico após cada mudan
 
 Execute `python validacao/campo20.py manifesto.json > campo.json` para medir associação dos slots 1 a 6 e mudança observada entre anotações do mesmo jogador. Ausência de amostra produz valor nulo. Saldo é opcional na anotação. O replay atual não exporta esse valor isolado e a medição automatizada registra abstenção quando só há o valor esperado. Confronte manualmente com o saldo exibido na loja. A troca de conteúdo em um slot não comprova a causa da mudança.
 
-## Campanha 0.21
+## Campanha 0.22
 
 Priorize Xiaomi e Redmi com HyperOS. Repita o mesmo replay com o painel desligado, minimizado, compacto e expandido. Alterne a ordem e mantenha iguais brilho, temperatura inicial, modo de economia e resolução. Registre o tamanho, a opacidade e o canto de abertura. Arraste o painel para fora de mapa, controles e loja. Aplique toque longo para minimizar e toque curto para restaurar. Compare permissões e recortes antes e depois de bloquear a tela. Anote cada interferência nos comandos.
 

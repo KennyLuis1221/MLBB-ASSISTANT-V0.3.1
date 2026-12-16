@@ -1,0 +1,103 @@
+item	texto_passiva_ou_ativa	efeitos	elegivel_final	notas_alteradas	primeiro	substituido_sem_efeito
+Antique Cuirass	true	DETER	true	66	8	8
+Arcane Boots	false	STATS	true	0	0	0
+Ares Belt	false	STATS	false	0	0	0
+Azure Blade	true	COMBO	false	69	0	0
+Berserker's Fury	true	CRITICAL	true	69	0	0
+Black Ice Shield	true	FORTRESS	false	25	0	0
+Blade Armor	true	RETALIATE	true	100	0	0
+Blade of Despair	true	DESPAIR	true	79	0	0
+Blade of the Heptaseas	true	AMBUSH	true	20	0	0
+Blood Wings	true	GUARD	true	134	0	0
+Bloodlust Axe	false	STATS	false	0	0	0
+Book of Sages	false	STATS	false	0	0	0
+Boots	false	STATS	false	0	0	0
+Brute Force Breastplate	true	PROLONGED	true	133	0	0
+Bud of Hope	true	STATS	false	0	0	0
+Calamity Reaper	true	STATS	false	0	0	0
+Chastise Pauldron	true	SLOW_ATTACK	true	100	0	0
+Clock of Destiny	true	PROLONGED	true	133	0	0
+Concentrated Energy	true	PROLONGED	true	133	0	0
+Corrosion Scythe	true	ON_HIT	true	38	0	0
+Cursed Helmet	true	NEARBY	true	25	0	0
+Dagger	false	STATS	false	0	0	0
+Demon Hunter Sword	true	CURRENT_HP	true	0	0	0
+Demon Shoes	true	MANA	true	66	0	0
+Divine Glaive	true	MAGIC_PEN	true	63	20	20
+Dominance Ice	true	FORTRESS|LIFEBANE	true	105	13	13
+Dreadnaught Armor	true	DETER	false	66	0	0
+Elegant Gem	true	RECOVERY	false	0	0	0
+Enchanted Talisman	true	MANA	true	66	0	0
+Endless Battle	true	COMBO	true	69	0	0
+Exotic Veil	false	STATS	false	0	0	0
+Expert Gloves	false	STATS	false	0	0	0
+Feather of Heaven	true	ON_HIT	true	38	0	0
+Flask of the Oasis	true	PROTECT	true	0	0	0
+Fleeting Time	true	RESET	true	134	0	0
+Flower of Hope	true	STATS	false	0	0	0
+Fury Hammer	false	STATS	false	0	0	0
+Genius Wand	true	REDUCE_MAGIC	true	63	0	0
+Glowing Wand	true	LIFEBANE|BURN	true	100	22	22
+Golden Staff	true	CONVERT	true	69	0	0
+Great Dragon Spear	true	SPRINT	true	36	0	0
+Guardian Helmet	true	REGEN	true	16	0	0
+Haas' Claws	true	CRITICAL	true	69	0	0
+Healing Necklace	false	STATS	false	0	0	0
+Hero's Ring	false	STATS	false	0	0	0
+Holy Crystal	true	MYSTERY	true	55	0	0
+Hunter Strike	true	CHASE	true	46	0	0
+Ice Queen Wand	true	SLOW	true	34	0	0
+Immortality	true	REVIVE	true	33	0	0
+Iron Hunting Bow	false	STATS	false	0	0	0
+Javelin	false	STATS	false	0	0	0
+Knife	false	STATS	false	0	0	0
+Lantern of Hope	true	STATS	false	0	0	0
+Leather Jerkin	false	STATS	false	0	0	0
+Legion Sword	false	STATS	false	0	0	0
+Lightning Truncheon	true	ECHO	true	55	0	0
+Magic Blade	true	RESCUE	false	134	0	0
+Magic Necklace	false	STATS	false	0	0	0
+Magic Potion	true	STATS	false	0	0	0
+Magic Resist Cloak	false	STATS	false	0	0	0
+Magic Shoes	false	STATS	true	0	0	0
+Magic Wand	false	STATS	false	0	0	0
+Malefic Gun	true	ARMOR	true	79	1	1
+Malefic Roar	true	ARMOR	true	79	27	27
+Molten Essence	true	NEARBY	false	25	0	0
+Mystery Codex	false	STATS	false	0	0	0
+Mystic Container	false	STATS	false	0	0	0
+Necklace of Durance	true	LIFEBANE	false	0	0	0
+Ogre Tomahawk	false	STATS	false	0	0	0
+Oracle	true	RECOVERY	true	0	0	0
+Power Crystal	false	STATS	false	0	0	0
+Power Potion	true	STATS	false	0	0	0
+Queen's Wings	true	RESCUE	true	134	0	0
+Radiant Armor	true	REPEATED	true	67	0	0
+Rapid Boots	false	STATS	true	0	0	0
+Regular Spear	false	STATS	false	0	0	0
+Rock Potion	true	STATS	false	0	0	0
+Rogue Meteor	false	STATS	false	0	0	0
+Rose Gold Meteor	true	RESCUE	true	134	0	0
+Scarlet Phantom	true	CRITICAL	false	69	0	0
+Sea Halberd	true	LIFEBANE	true	100	23	23
+Shadow Twinblades	true	STATS	false	0	0	0
+Shimmering Lantern	true	STATS	false	0	0	0
+Silence Robe	false	STATS	false	0	0	0
+Sky Piercer	true	EXECUTE	true	29	0	0
+Starlium Scythe	true	COMBO	true	69	0	0
+Steel Legplates	false	STATS	false	0	0	0
+Swift Boots	false	STATS	true	0	0	0
+Swift Crossbow	true	ON_HIT	false	38	0	0
+Thunder Belt	true	THUNDER	true	25	0	0
+Tome of Evil	false	STATS	false	0	0	0
+Tough Boots	true	TENACITY	true	68	16	16
+Twilight Armor	true	HEAVY_HIT	true	100	0	0
+Valkyrie's Shield	true	BURST	true	101	4	4
+Vampire Mallet	false	STATS	false	0	0	0
+Vitality Crystal	false	STATS	false	0	0	0
+War Axe	true	PROLONGED	true	133	0	0
+Warrior Boots	true	STACK_PHYSICAL	true	100	0	0
+Wind of Nature	true	IMMUNE	true	11	0	0
+Windtalker	true	TYPHOON	true	69	0	0
+Winter Crown	true	FREEZE	true	12	0	0
+Wishing Lantern	true	MAGIC_HP	true	0	0	0

@@ -17,8 +17,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 29
         targetSdk = 35
-        versionCode = 22
-        versionName = "0.21.0"
+        versionCode = 23
+        versionName = "0.22.0"
         val source = providers.gradleProperty("mlbbCommit").orElse("desconhecido").get()
         require(source == "desconhecido" || source.matches(Regex("[a-f0-9]{7,40}")))
         buildConfigField("String", "SOURCE_REVISION", "\"$source\"")

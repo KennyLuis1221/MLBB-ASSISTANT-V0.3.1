@@ -14,7 +14,29 @@ object GameData13 {
  data class Gap(val from:String,val to:String,val rank:String,val value:Double)
  data class Snapshot(val date:String,val heroes:Map<String,Hero>,val skills:Map<String,List<Skill>>,val items:Map<String,Item>,val builds:Map<String,List<Build>>,val counters:Map<Triple<String,String,String>,Double>,val synergy:Map<Triple<String,String,String>,Double>,val combos:Map<String,List<ComboRef>> = emptyMap()) {
   val knowledge by lazy { StrategicMemory.Knowledge(this) }
-  val digest by lazy { StrategicMemory.hash(toString()) }
+  // Preserve the previous cache keys without materializing the entire catalog as a String.
+  val digest by lazy {
+   val sha = java.security.MessageDigest.getInstance("SHA-256")
+   fun emit(s:String) = sha.update(s.toByteArray(Charsets.UTF_8))
+   fun section(name:String, entries:Map<*,*>) {
+    emit(", $name={")
+    entries.entries.forEachIndexed { index, entry ->
+     if(index>0) emit(", ")
+     emit("${entry.key}=${entry.value}")
+    }
+    emit("}")
+   }
+   emit("Snapshot(date=$date")
+   section("heroes",heroes)
+   section("skills",skills)
+   section("items",items)
+   section("builds",builds)
+   section("counters",counters)
+   section("synergy",synergy)
+   section("combos",combos)
+   emit(")")
+   sha.digest().joinToString("") { "%02x".format(Locale.ROOT,it) }
+  }
   fun hero(s:String?)=heroes.values.firstOrNull{it.name.equals(s?.trim(),true)}
   fun canonicalItem(s:String):String?{
    val v=normalizeItem(s)

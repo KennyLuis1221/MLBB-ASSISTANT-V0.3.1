@@ -68,6 +68,7 @@ class ProjectionService : Service() {
     private var previousTimestamp = Long.MIN_VALUE
     private var packedBuffer: ByteBuffer? = null
     private var gamePackage = "com.mobile.legends"
+    private var decodeUs=0L
     private var heroHint = ""
     private var nextRecoveryAt = 0L
     private var startedAt = 0L
@@ -254,7 +255,9 @@ class ProjectionService : Service() {
             lastAnalysisStart = now
             lastAnalysisRevision = generation
             try {
+                val decodeStart=System.nanoTime()
                 bitmap = decodeFrame(image)
+                decodeUs=(System.nanoTime()-decodeStart)/1000
             } catch (error: Exception) {
                 reportFrameError(generation, "Erro na conversão RGBA", error)
             }
@@ -269,7 +272,7 @@ class ProjectionService : Service() {
             }
             val preparationUs = (SystemClock.elapsedRealtime() - now)*1000
             val raw = local.analyze(frame, heroHint, now)
-            val result = raw.copy(stages = raw.stages + ("preparacao_us" to preparationUs))
+            val result = raw.copy(stages = raw.stages + ("preparacao_us" to preparationUs) + ("conversao_us" to decodeUs))
             val duration = SystemClock.elapsedRealtime() - now
             if (result.frameValid && active && generation == revision.get()) {
                 diagnostic.count("quadros_validos")
@@ -303,7 +306,7 @@ class ProjectionService : Service() {
                     if (awaitingCommit && active && generation == revision.get()) {
                         awaitingCommit = false
                         val latency=SystemClock.elapsedRealtime() - now
-                        diagnostic.delivery(latency)
+                        diagnostic.delivery(latency,completed.frameCount, SystemClock.elapsedRealtime()-finished)
                         diagnostic.confirmedFrame(completed,latency)
                     }
                 } == true) {

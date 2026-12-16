@@ -1,0 +1,2 @@
+6ecf262a2d7abe319a478bbee3409e6cc19578fa2845fc0ca0f23f26add44962  Buildmaster-Mobile-0.22.0.apk
+36a09954823b8cc0022c63540b5ea2d5ad6cbd027967d609e5f8fdb8f48b16a6  Buildmaster-0.22.0-fontes.zip

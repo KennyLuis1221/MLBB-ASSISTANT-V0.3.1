@@ -6,7 +6,7 @@ import kotlin.math.roundToInt
 
 /** Scores are bounded policy utilities, never probabilities or measured damage. */
 object StrategicMemory {
-    const val VERSION = "SME-21.0"
+    const val VERSION = "SME-22.0"
     val anti = setOf("Sea Halberd", "Glowing Wand", "Dominance Ice")
     val onHit = setOf("Demon Hunter Sword", "Golden Staff", "Corrosion Scythe")
     val controls = setOf("Crowd Control", "Control", "Initiator")
@@ -74,6 +74,7 @@ object StrategicMemory {
             risks.flatMap { it.tags }.distinct().take(5).joinToString(", ", prefix = if (risks.isEmpty()) "" else "\n")
     }
 
+    private val magicScale=Regex("""([0-9.]+)% (?:Total )?Magic Power""",RegexOption.IGNORE_CASE)
     fun analyze(db: GameData13.Snapshot, s: StrategicEngine.State): Team {
         fun assess(players:List<StrategicEngine.Player>) = players.distinctBy{it.hero}.take(5).mapNotNull { p ->
             val h = db.hero(p.hero) ?: return@mapNotNull null
@@ -105,6 +106,13 @@ object StrategicMemory {
                 "magic damage" in it.source.tags && it.source.description.contains(" for ")}) tags+="contínuo"
             if ("periódico" in tags || skills.any{(it.impacts?:0)>=3 && "magic damage" in it.source.tags}
                 || "ataques básicos" in tags || "Sustained Damage" in h.traits) tags+="contínuo"
+            // A channeled barrage and a short multi-hit combo have different windows.
+            if(skills.any { "magic damage" in it.source.tags && ((it.impacts?:0)>=8 ||
+                it.source.description.contains("channels",true) || it.source.description.contains("meteors",true)) })
+                tags+=listOf("barragem","contínuo")
+            if("controle" in tags && skills.any { "magic damage" in it.source.tags &&
+                it.source.scaling.any { term -> magicScale.find(term)?.groupValues?.get(1)?.toDoubleOrNull()?.let{it>=120}==true } })
+                tags+="pico potencial"
             val gold = if (s.ownGold != null && s.ownGold > 0 && p.totalGold != null)
                 (p.totalGold.toDouble()/s.ownGold - 1).coerceIn(-.5,1.5) else 0.0
             val levels = if (p.level != null && s.ownLevel != null) (p.level-s.ownLevel).coerceIn(-4,5) else 0

@@ -25,3 +25,7 @@ Para auditar os tempos, extraia os três artefatos de uma mesma execução em su
 Use a raiz do clone e uma cópia das evidências para não substituir medições. O primeiro comando desta página executa os testes Python. O segundo verifica os descritores da base antiga. Execute também `python3 validacao/visual21.py` para incluir Dori. O terceiro compila e executa os ensaios offline. Matriz21 registra cada condição em matriz.tsv. Qualquer false exige investigação mesmo que o processo tenha retornado sucesso. Efeitos21 mede a remoção de efeitos em 134 situações. Tempos21 informa microssegundos. A regressão de 399 casos lê deliberadamente o TSV original.
 
 Com as revisões 02fa4b3, 8fbe8f7 e e3a53f1 disponíveis em um clone Git, execute `GRADLE_HOME=/caminho/gradle-8.9 bash validacao/versoes21.sh`. Os três arquivos reserva são gerados com as mesmas entradas. As colunas finais listam fixa, contagem e política, primeiro os itens e depois os acertos. Para obter tempos de abertura da Activity quando houver registro, rode `python3 validacao/telas21.py PASTA` na mesma estrutura de artefatos de resumo_ci.py.
+
+## V0.22
+
+As saídas atuais de rodar_jvm.sh ficam em evidencias/v22. Para comparar as quatro revisões use um clone Git completo da branch codex/buildmaster-v022 e execute `GRADLE_HOME=/caminho/gradle-8.9 bash validacao/versoes22.sh`. Cada revisão usa os próprios dados. O ZIP materializado contém os resultados e não inclui o banco de objetos Git. Consulte [V022](../V022.md). Para uma sessão exportada use `python3 validacao/relatorio22.py teste.zip`.

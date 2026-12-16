@@ -76,6 +76,9 @@ object Collective20 {
         val magic="magia" in tags
         val repeat="contínuo" in tags
         val burst="explosão" in tags
+        val barrage="barragem" in tags
+        val exposed=((r.power-2.0)/2).coerceIn(0.0,1.0)*(1-.35*allies.has("proteção"))
+        val shortCombo=burst && "mobilidade" in tags && !barrage
         val shieldNeed=if("escudos" !in tags)0.0 else
             (if("proteção" in tags).70 else .19)+.20*team.link("escudos","contínuo")+
             (if("escudo dimensionado" in tags).06 else 0.0)
@@ -99,8 +102,8 @@ object Collective20 {
                 Effect.ARMOR -> if("armadura" in tags && h.damage!="Magic") (if("Breaker:" in i.passiveText)1.0 else .76) else 0.0
                 Effect.MAGIC_PEN -> if("resistência mágica" in tags && h.damage!="Physical")1.0 else 0.0
                 Effect.CURRENT_HP -> if("vida" in tags && fit.basic && h.damage!="Magic").95 else 0.0
-                Effect.BURST -> if(magic && burst)defense*(if(repeat).58 else 1.0)*(1+.46*trap) else 0.0
-                Effect.REPEATED -> if(magic && repeat)defense*(if("periódico" in tags)1.14 else .92)*(1+.2*trap) else 0.0
+                Effect.BURST -> if(magic && (burst || "pico potencial" in tags))defense*(if(barrage).48 else if(repeat && !shortCombo && burst).65 else 1.0)*(1+.46*trap+.48*exposed) else 0.0
+                Effect.REPEATED -> if(magic && repeat)defense*(when { barrage -> 1.14+.58*exposed; shortCombo -> .52; "periódico" in tags -> 1.14; else -> .92 })*(1+.2*trap) else 0.0
                 Effect.RETALIATE -> if("físico" in tags && "ataques básicos" in tags)defense*(1+.2*frontline) else 0.0
                 Effect.DETER -> if("físico" in tags && "ataques básicos" !in tags && burst)defense*(1+.36*trap) else 0.0
                 Effect.TENACITY -> if("controle" in tags).42+.24*trap+.09*team.link("iniciação","área") else 0.0

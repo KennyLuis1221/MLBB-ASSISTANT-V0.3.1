@@ -36,9 +36,11 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
     private var ocrLimit = 960
     private val memory = SituationCache(java.io.File(context.noBackupFilesDir, "sme20"),
         limit=context.getSharedPreferences("settings", Context.MODE_PRIVATE).getInt("memory_entries",96).coerceIn(8,512))
+    private var manualSession:String?=null
     private var session = ""
     private val history = ArrayDeque<String>()
     private var clockOnly=false
+    private var lastFull=0L
     private var clockNext=false
     private var offsetX=0
     private var scaleX = 1f
@@ -70,6 +72,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         forgetText()
         pending=null
         clockNext=false
+        lastFull=0L
         match.reset()
         cash = RepeatedField(7_000L)
         cached = null
@@ -86,19 +89,25 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
 
     private fun analyzeValid(b: Bitmap, heroHint: String, now: Long): AnalysisResult {
         val startNs = System.nanoTime()
+        var visualNs=0L
+        fun inspectBoard(score:Boolean,anchors:List<DetailedMatcher.Anchor>):DetailedMatcher.Board{
+            val t=System.nanoTime()
+            return matcher.board(b,score,anchors).also{visualNs+=System.nanoTime()-t}
+        }
         textReused=false
         val busy = ocrTask?.isComplete == false
         // Portraits and slots run on the existing analysis worker while ML Kit owns its copy.
         var visual:DetailedMatcher.Board?=null
         clockOnly=false
         if(!busy && clockNext && pending==null && b.width>b.height){
-            visual=matcher.board(b,false,emptyList())
-            clockOnly=visual?.rows?.isNotEmpty()==true
+            visual=inspectBoard(false,emptyList())
+            clockOnly=visual?.rows?.isNotEmpty()==true && now-lastFull in 0..2400L
             clockNext=false
         }
+        if(!busy && !clockOnly)lastFull=now
         val recognized = runCatching {
             if (busy) null else readText(b) {
-                if (visual==null && b.width>b.height) visual=matcher.board(b,false,emptyList())
+                if (visual==null && b.width>b.height) visual=inspectBoard(false,emptyList())
             }
         }
         val ocrNs = System.nanoTime()
@@ -147,8 +156,11 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         }
         val board = if (b.width > b.height && screen !in setOf(ScreenEvidence.SHOP, ScreenEvidence.INVENTORY, ScreenEvidence.DEATH))
             visual?.takeIf { it.rows.isNotEmpty() || anchors.isEmpty() && screen!=ScreenEvidence.SCOREBOARD }
-                ?: matcher.board(b, screen == ScreenEvidence.SCOREBOARD, anchors) else DetailedMatcher.Board(emptyList(), 0)
-        if (!busy && !clockOnly && board.rows.isNotEmpty()) clockNext=true
+                ?: inspectBoard(screen == ScreenEvidence.SCOREBOARD, anchors) else DetailedMatcher.Board(emptyList(), 0)
+        if (!busy && board.rows.isNotEmpty()) {
+            val stable=match.snapshot(now).players
+            clockNext=!clockOnly || (stable.size==10 && stable.all{it.level!=null&&it.gold!=null&&it.kda!=null})
+        }
         fun inBox(box: Fields15.Box) = tokens.filter { el -> frameBox(el.boundingBox)?.let { q ->
             box.contains(q.centerX().toDouble() / b.width, q.centerY().toDouble() / b.height)
         } == true }.sortedBy { frameBox(it.boundingBox)?.left ?: 0 }.map { it.text }
@@ -179,7 +191,9 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
                 ObservationParser.kda(region), level, row.hero?.distance, row.hero?.margin)
         }
         val highlight = matcher.highlight(b, board.rows)?.let { it.side to it.index }
-        val state = match.observe(readings, highlight, HeroCatalog.find(heroHint), now)
+        val manual=HeroCatalog.find(heroHint)?.takeIf{manualSession==null || manualSession==match.snapshot(now).matchId}
+        if(manual!=null && manualSession==null)manualSession=match.snapshot(now).matchId
+        val state = match.observe(readings, highlight, manual, now)
         if (state.matchId != session) {
             session = state.matchId
             cached = null
@@ -207,7 +221,9 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         cash.observe(budget, now)
         val confirmedCash = cash.current(now)?.takeIf { it.lastSeenAt == now && screen == ScreenEvidence.SHOP }?.value
         val ownPlayer = players.singleOrNull { it.playerId == own?.id }
-        val rivals = players.filter { it.team == "Inimigo" && it.hero.isNotBlank() }
+        val coverage=Coverage22.assess(players,own?.id,now,ownPlayer?.slots?.let{it.size==6&&it.all{s->Coverage22.state(s,now) in setOf("Confirmado","Anteriormente observado")}}==true)
+        val recent=players.filter{p->p.heroSeenAt?.let{now-it in 0..8000L}==true}
+        val rivals = recent.filter { it.team == "Inimigo" && it.hero.isNotBlank() }
         fun strategic(p: ObservedPlayer): StrategicEngine.Player {
             val kda = p.kda?.split("/")?.mapNotNull { it.toIntOrNull() }.orEmpty()
             return StrategicEngine.Player(p.hero, p.items, p.gold?.toIntOrNull(), kda.getOrNull(0), kda.getOrNull(1), kda.getOrNull(2), p.level)
@@ -217,7 +233,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         } } == true
         val visionNs = System.nanoTime()
         val strategy = StrategicEngine.State(own?.hero?.value, ownPlayer?.items.orEmpty(),
-            rivals.map(::strategic), players.filter { it.team == "Aliado" && it.playerId != own?.id && it.hero.isNotBlank() }.map(::strategic),
+            rivals.map(::strategic), recent.filter { it.team == "Aliado" && it.playerId != own?.id && it.hero.isNotBlank() }.map(::strategic),
             ownGold = ownPlayer?.gold?.toIntOrNull(), ownLevel = ownPlayer?.level, budget = confirmedCash,
             minute = state.clock?.substringBefore(":")?.toIntOrNull(), inventoryKnown = complete,
             lane = prefs.getString("build_lane", null)?.takeUnless { it == "Automática" },
@@ -229,9 +245,9 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
             }.sorted().joinToString())
         val old = cached
         val reused = old?.first == strategy
-        val ready = own != null && rivals.isNotEmpty()
+        val ready = coverage.allow
         val advice = when {
-            !ready -> Strategy13.waiting("Aguardando seu herói e pelo menos um adversário")
+            !ready -> Strategy13.waiting("Confirme seu herói, adversários e inventários no placar")
             old != null && reused -> old.second
             else -> {
                 val incumbent = old?.takeIf { it.first.hero==strategy.hero && it.first.owned==strategy.owned &&
@@ -244,7 +260,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         if (advice.next != old?.second?.next) history.addLast("$now • "+(advice.next?:"aguardando")+" • "+advice.threat)
         while (history.size>12) history.removeFirst()
         val calculated = ready && !reused
-        val metrics = mutableMapOf("ocr_us" to (ocrNs-startNs)/1000,
+        val metrics = mutableMapOf("placar_us" to visualNs/1000,"ocr_us" to (ocrNs-startNs)/1000,
             "visao_estado_us" to (visionNs-ocrNs)/1000, "decisao_total_us" to (System.nanoTime()-visionNs)/1000)
         if (calculated) metrics.putAll(mapOf("consulta_us" to memory.lookupUs,
             "equipe_us" to memory.teamUs,"simulacao_ranking_us" to memory.simulationUs))
@@ -276,7 +292,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
             ocrSummary = summary, localError = ocrError ?: if (dataset == null) "Banco indisponível" else matcher.referenceError,
             matchId = state.matchId, stateVersion = state.version, ownPlayerId = own?.id,
             clockEstimated = state.estimatedClock, inventoryComplete = complete,
-            recommendation = advice.recommendation)
+            recommendation = advice.recommendation, coverage=coverage.text,boardComplete=coverage.complete,identified=coverage.enemies)
     }
 
     private fun gray(b:Bitmap):ByteArray {

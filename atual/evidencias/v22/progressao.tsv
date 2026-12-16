@@ -1,0 +1,1149 @@
+heroi	rota	minuto	saldo	inventario	objetivo	componente
+Aamon	Jungle	2	280		Holy Crystal	
+Aamon	Jungle	5	800		Holy Crystal	Mystery Codex
+Aamon	Jungle	8	2400	Mystery Codex	Divine Glaive	
+Aamon	Jungle	11	1800	Divine Glaive	Glowing Wand	Exotic Veil
+Aamon	Jungle	14	3300	Divine Glaive|Exotic Veil	Glowing Wand	
+Aamon	Jungle	17	2750	Divine Glaive|Glowing Wand	Genius Wand	
+Aamon	Jungle	20	3000	Divine Glaive|Glowing Wand|Genius Wand	Holy Crystal	
+Akai	Roam	2	280		Dominance Ice	Magic Resist Cloak
+Akai	Roam	5	800	Magic Resist Cloak	Dominance Ice	Black Ice Shield
+Akai	Roam	8	2400	Black Ice Shield	Dominance Ice	
+Akai	Roam	11	1800	Dominance Ice	Blade Armor	Steel Legplates
+Akai	Roam	14	3300	Dominance Ice|Steel Legplates	Blade Armor	
+Akai	Roam	17	2750	Dominance Ice|Blade Armor	Chastise Pauldron	
+Akai	Roam	20	3000	Dominance Ice|Blade Armor|Chastise Pauldron	Radiant Armor	
+Aldous	Exp	2	280		Tough Boots	Boots
+Aldous	Exp	5	800	Boots	Sea Halberd	Regular Spear
+Aldous	Exp	8	2400	Boots|Regular Spear	Malefic Roar	
+Aldous	Exp	11	1800	Boots|Regular Spear|Malefic Roar	Sea Halberd	
+Aldous	Exp	14	3300	Boots|Malefic Roar|Sea Halberd	Endless Battle	
+Aldous	Exp	17	2750	Boots|Malefic Roar|Sea Halberd|Endless Battle	Blade of the Heptaseas	
+Aldous	Exp	20	3000	Boots|Malefic Roar|Sea Halberd|Endless Battle|Blade of the Heptaseas	Demon Hunter Sword	
+Alice	Exp	2	280		Antique Cuirass	Leather Jerkin
+Alice	Exp	5	800	Leather Jerkin	Blade Armor	Steel Legplates
+Alice	Exp	8	2400	Steel Legplates	Tough Boots	
+Alice	Exp	11	1800	Steel Legplates|Tough Boots	Blade Armor	
+Alice	Exp	14	3300	Tough Boots|Blade Armor	Radiant Armor	
+Alice	Exp	17	2750	Tough Boots|Blade Armor|Radiant Armor	Glowing Wand	
+Alice	Exp	20	3000	Tough Boots|Blade Armor|Radiant Armor|Glowing Wand	Chastise Pauldron	
+Alice	Jungle	2	280		Antique Cuirass	Leather Jerkin
+Alice	Jungle	5	800	Leather Jerkin	Chastise Pauldron	Ares Belt
+Alice	Jungle	8	2400	Leather Jerkin|Ares Belt	Blade Armor	
+Alice	Jungle	11	1800	Ares Belt|Blade Armor	Chastise Pauldron	
+Alice	Jungle	14	3300	Blade Armor|Chastise Pauldron	Radiant Armor	
+Alice	Jungle	17	2750	Blade Armor|Chastise Pauldron|Radiant Armor	Glowing Wand	
+Alice	Jungle	20	3000	Blade Armor|Chastise Pauldron|Radiant Armor|Glowing Wand	Divine Glaive	
+Alpha	Exp	2	280		Tough Boots	Boots
+Alpha	Exp	5	800	Boots	Valkyrie's Shield	Vitality Crystal
+Alpha	Exp	8	2400	Boots|Vitality Crystal	Valkyrie's Shield	
+Alpha	Exp	11	1800	Boots|Valkyrie's Shield	Sea Halberd	Legion Sword
+Alpha	Exp	14	3300	Boots|Valkyrie's Shield|Legion Sword	Sea Halberd	
+Alpha	Exp	17	2750	Boots|Valkyrie's Shield|Sea Halberd	Malefic Roar	
+Alpha	Exp	20	3000	Boots|Valkyrie's Shield|Sea Halberd|Malefic Roar	Blade Armor	
+Alpha	Jungle	2	280		Tough Boots	Boots
+Alpha	Jungle	5	800	Boots	Valkyrie's Shield	Vitality Crystal
+Alpha	Jungle	8	2400	Boots|Vitality Crystal	Valkyrie's Shield	
+Alpha	Jungle	11	1800	Boots|Valkyrie's Shield	Sea Halberd	Legion Sword
+Alpha	Jungle	14	3300	Boots|Valkyrie's Shield|Legion Sword	Sea Halberd	
+Alpha	Jungle	17	2750	Boots|Valkyrie's Shield|Sea Halberd	Malefic Roar	
+Alpha	Jungle	20	3000	Boots|Valkyrie's Shield|Sea Halberd|Malefic Roar	Blade Armor	
+Alucard	Jungle	2	280		Tough Boots	Boots
+Alucard	Jungle	5	800	Boots	Hunter Strike	Iron Hunting Bow
+Alucard	Jungle	8	2400	Boots|Iron Hunting Bow	Malefic Roar	
+Alucard	Jungle	11	1800	Boots|Iron Hunting Bow|Malefic Roar	Sea Halberd	Legion Sword
+Alucard	Jungle	14	3300	Boots|Iron Hunting Bow|Malefic Roar|Legion Sword	Demon Hunter Sword	
+Alucard	Jungle	17	2750	Boots|Iron Hunting Bow|Malefic Roar|Legion Sword|Demon Hunter Sword	Sea Halberd	
+Alucard	Jungle	20	3000	Boots|Iron Hunting Bow|Malefic Roar|Demon Hunter Sword|Sea Halberd	Corrosion Scythe	
+Angela	Roam	2	280		Valkyrie's Shield	Magic Resist Cloak
+Angela	Roam	5	800	Magic Resist Cloak	Valkyrie's Shield	Silence Robe
+Angela	Roam	8	2400	Silence Robe	Glowing Wand	
+Angela	Roam	11	1800	Silence Robe|Glowing Wand	Valkyrie's Shield	
+Angela	Roam	14	3300	Glowing Wand|Valkyrie's Shield	Blade Armor	
+Angela	Roam	17	2750	Glowing Wand|Valkyrie's Shield|Blade Armor	Radiant Armor	
+Angela	Roam	20	3000	Glowing Wand|Valkyrie's Shield|Blade Armor|Radiant Armor	Chastise Pauldron	
+Argus	Exp	2	280		Tough Boots	Boots
+Argus	Exp	5	800	Boots	Sea Halberd	Regular Spear
+Argus	Exp	8	2400	Boots|Regular Spear	Malefic Roar	
+Argus	Exp	11	1800	Boots|Regular Spear|Malefic Roar	Sea Halberd	
+Argus	Exp	14	3300	Boots|Malefic Roar|Sea Halberd	Demon Hunter Sword	
+Argus	Exp	17	2750	Boots|Malefic Roar|Sea Halberd|Demon Hunter Sword	Corrosion Scythe	
+Argus	Exp	20	3000	Boots|Malefic Roar|Sea Halberd|Demon Hunter Sword|Corrosion Scythe	Great Dragon Spear	
+Arlott	Exp	2	280		Sea Halberd	Knife
+Arlott	Exp	5	800	Knife	Sea Halberd	Regular Spear
+Arlott	Exp	8	2400	Regular Spear	Malefic Roar	
+Arlott	Exp	11	1800	Regular Spear|Malefic Roar	Sea Halberd	
+Arlott	Exp	14	3300	Malefic Roar|Sea Halberd	Tough Boots	
+Arlott	Exp	17	2750	Malefic Roar|Sea Halberd|Tough Boots	Sky Piercer	
+Arlott	Exp	20	3000	Malefic Roar|Sea Halberd|Tough Boots|Sky Piercer	Brute Force Breastplate	
+Atlas	Roam	2	280		Antique Cuirass	Leather Jerkin
+Atlas	Roam	5	800	Leather Jerkin	Dominance Ice	Black Ice Shield
+Atlas	Roam	8	2400	Black Ice Shield	Valkyrie's Shield	
+Atlas	Roam	11	1800	Black Ice Shield|Valkyrie's Shield	Dominance Ice	
+Atlas	Roam	14	3300	Valkyrie's Shield|Dominance Ice	Radiant Armor	
+Atlas	Roam	17	2750	Valkyrie's Shield|Dominance Ice|Radiant Armor	Chastise Pauldron	
+Atlas	Roam	20	3000	Valkyrie's Shield|Dominance Ice|Radiant Armor|Chastise Pauldron	Blade Armor	
+Aulus	Exp	2	280		Tough Boots	Boots
+Aulus	Exp	5	800	Boots	Malefic Roar	Dagger
+Aulus	Exp	8	2400	Boots|Dagger	Malefic Roar	
+Aulus	Exp	11	1800	Boots|Malefic Roar	Sea Halberd	Legion Sword
+Aulus	Exp	14	3300	Boots|Malefic Roar|Legion Sword	Demon Hunter Sword	
+Aulus	Exp	17	2750	Boots|Malefic Roar|Legion Sword|Demon Hunter Sword	Sea Halberd	
+Aulus	Exp	20	3000	Boots|Malefic Roar|Demon Hunter Sword|Sea Halberd	Corrosion Scythe	
+Aulus	Jungle	2	280		Tough Boots	Boots
+Aulus	Jungle	5	800	Boots	Hunter Strike	Iron Hunting Bow
+Aulus	Jungle	8	2400	Boots|Iron Hunting Bow	Malefic Roar	
+Aulus	Jungle	11	1800	Boots|Iron Hunting Bow|Malefic Roar	Sea Halberd	Legion Sword
+Aulus	Jungle	14	3300	Boots|Iron Hunting Bow|Malefic Roar|Legion Sword	Demon Hunter Sword	
+Aulus	Jungle	17	2750	Boots|Iron Hunting Bow|Malefic Roar|Legion Sword|Demon Hunter Sword	Sea Halberd	
+Aulus	Jungle	20	3000	Boots|Iron Hunting Bow|Malefic Roar|Demon Hunter Sword|Sea Halberd	Golden Staff	
+Aurora	Mid	2	280		Lightning Truncheon	Power Crystal
+Aurora	Mid	5	800	Power Crystal	Lightning Truncheon	Book of Sages
+Aurora	Mid	8	2400	Power Crystal|Book of Sages	Glowing Wand	
+Aurora	Mid	11	1800	Power Crystal|Book of Sages|Glowing Wand	Lightning Truncheon	
+Aurora	Mid	14	3300	Glowing Wand|Lightning Truncheon	Divine Glaive	
+Aurora	Mid	17	2750	Glowing Wand|Lightning Truncheon|Divine Glaive	Wishing Lantern	
+Aurora	Mid	20	3000	Glowing Wand|Lightning Truncheon|Divine Glaive|Wishing Lantern	Blood Wings	
+Badang	Exp	2	280		Golden Staff	Knife
+Badang	Exp	5	800	Knife	Sea Halberd	Regular Spear
+Badang	Exp	8	2400	Regular Spear	Malefic Roar	
+Badang	Exp	11	1800	Regular Spear|Malefic Roar	Sea Halberd	
+Badang	Exp	14	3300	Malefic Roar|Sea Halberd	Demon Hunter Sword	
+Badang	Exp	17	2750	Malefic Roar|Sea Halberd|Demon Hunter Sword	Golden Staff	
+Badang	Exp	20	3000	Malefic Roar|Sea Halberd|Demon Hunter Sword|Golden Staff	Radiant Armor	
+Badang	Roam	2	280		Radiant Armor	Magic Resist Cloak
+Badang	Roam	5	800	Magic Resist Cloak	Radiant Armor	Silence Robe
+Badang	Roam	8	2400	Silence Robe	Malefic Roar	
+Badang	Roam	11	1800	Silence Robe|Malefic Roar	Sea Halberd	Legion Sword
+Badang	Roam	14	3300	Silence Robe|Malefic Roar|Legion Sword	Sea Halberd	
+Badang	Roam	17	2750	Silence Robe|Malefic Roar|Sea Halberd	Radiant Armor	
+Badang	Roam	20	3000	Malefic Roar|Sea Halberd|Radiant Armor	Demon Hunter Sword	
+Balmond	Exp	2	280		Tough Boots	Boots
+Balmond	Exp	5	800	Boots	Sea Halberd	Regular Spear
+Balmond	Exp	8	2400	Boots|Regular Spear	Malefic Roar	
+Balmond	Exp	11	1800	Boots|Regular Spear|Malefic Roar	Sea Halberd	
+Balmond	Exp	14	3300	Boots|Malefic Roar|Sea Halberd	Chastise Pauldron	
+Balmond	Exp	17	2750	Boots|Malefic Roar|Sea Halberd|Chastise Pauldron	War Axe	
+Balmond	Exp	20	3000	Boots|Malefic Roar|Sea Halberd|Chastise Pauldron|War Axe	Blade Armor	
+Balmond	Jungle	2	280		Tough Boots	Boots
+Balmond	Jungle	5	800	Boots	Sea Halberd	Regular Spear
+Balmond	Jungle	8	2400	Boots|Regular Spear	Malefic Roar	
+Balmond	Jungle	11	1800	Boots|Regular Spear|Malefic Roar	Sea Halberd	
+Balmond	Jungle	14	3300	Boots|Malefic Roar|Sea Halberd	War Axe	
+Balmond	Jungle	17	2750	Boots|Malefic Roar|Sea Halberd|War Axe	Blade Armor	
+Balmond	Jungle	20	3000	Boots|Malefic Roar|Sea Halberd|War Axe|Blade Armor	Radiant Armor	
+Bane	Exp	2	280		Tough Boots	Boots
+Bane	Exp	5	800	Boots	Sea Halberd	Regular Spear
+Bane	Exp	8	2400	Boots|Regular Spear	Sea Halberd	
+Bane	Exp	11	1800	Boots|Sea Halberd	Blade Armor	Steel Legplates
+Bane	Exp	14	3300	Boots|Sea Halberd|Steel Legplates	Holy Crystal	
+Bane	Exp	17	2750	Boots|Sea Halberd|Steel Legplates|Holy Crystal	Radiant Armor	
+Bane	Exp	20	3000	Boots|Sea Halberd|Steel Legplates|Holy Crystal|Radiant Armor	Blade Armor	
+Bane	Jungle	2	280		Tough Boots	Boots
+Bane	Jungle	5	800	Boots	Sea Halberd	Regular Spear
+Bane	Jungle	8	2400	Boots|Regular Spear	Sea Halberd	
+Bane	Jungle	11	1800	Boots|Sea Halberd	Blade Armor	Steel Legplates
+Bane	Jungle	14	3300	Boots|Sea Halberd|Steel Legplates	War Axe	
+Bane	Jungle	17	2750	Boots|Sea Halberd|Steel Legplates|War Axe	Malefic Roar	
+Bane	Jungle	20	3000	Boots|Sea Halberd|Steel Legplates|War Axe|Malefic Roar	Radiant Armor	
+Barats	Exp	2	280		Tough Boots	Boots
+Barats	Exp	5	800	Boots	Valkyrie's Shield	Vitality Crystal
+Barats	Exp	8	2400	Boots|Vitality Crystal	Valkyrie's Shield	
+Barats	Exp	11	1800	Boots|Valkyrie's Shield	Dominance Ice	Black Ice Shield
+Barats	Exp	14	3300	Boots|Valkyrie's Shield|Black Ice Shield	Dominance Ice	
+Barats	Exp	17	2750	Boots|Valkyrie's Shield|Dominance Ice	Demon Hunter Sword	
+Barats	Exp	20	3000	Boots|Valkyrie's Shield|Dominance Ice|Demon Hunter Sword	Malefic Roar	
+Baxia	Jungle	2	280		Tough Boots	Boots
+Baxia	Jungle	5	800	Boots	Blade Armor	Steel Legplates
+Baxia	Jungle	8	2400	Boots|Steel Legplates	Blade Armor	
+Baxia	Jungle	11	1800	Boots|Blade Armor	Chastise Pauldron	Ares Belt
+Baxia	Jungle	14	3300	Boots|Blade Armor|Ares Belt	Dominance Ice	
+Baxia	Jungle	17	2750	Boots|Blade Armor|Ares Belt|Dominance Ice	Radiant Armor	
+Baxia	Jungle	20	3000	Boots|Blade Armor|Ares Belt|Dominance Ice|Radiant Armor	Chastise Pauldron	
+Baxia	Roam	2	280		Tough Boots	Boots
+Baxia	Roam	5	800	Boots	Chastise Pauldron	Ares Belt
+Baxia	Roam	8	2400	Boots|Ares Belt	Blade Armor	
+Baxia	Roam	11	1800	Boots|Ares Belt|Blade Armor	Chastise Pauldron	
+Baxia	Roam	14	3300	Boots|Blade Armor|Chastise Pauldron	Dominance Ice	
+Baxia	Roam	17	2750	Boots|Blade Armor|Chastise Pauldron|Dominance Ice	Radiant Armor	
+Baxia	Roam	20	3000	Boots|Blade Armor|Chastise Pauldron|Dominance Ice|Radiant Armor	Valkyrie's Shield	
+Beatrix	Gold	2	280		Tough Boots	Boots
+Beatrix	Gold	5	800	Boots	Blade of Despair	Dagger
+Beatrix	Gold	8	2400	Boots|Dagger	Sea Halberd	
+Beatrix	Gold	11	1800	Boots|Sea Halberd	Malefic Roar	Legion Sword
+Beatrix	Gold	14	3300	Boots|Sea Halberd|Legion Sword	Malefic Gun	
+Beatrix	Gold	17	2750	Boots|Sea Halberd|Legion Sword|Malefic Gun	Haas' Claws	
+Beatrix	Gold	20	3000	Boots|Sea Halberd|Legion Sword|Malefic Gun|Haas' Claws	Demon Hunter Sword	
+Belerick	Roam	2	280		Valkyrie's Shield	Magic Resist Cloak
+Belerick	Roam	5	800	Magic Resist Cloak	Valkyrie's Shield	Silence Robe
+Belerick	Roam	8	2400	Silence Robe	Valkyrie's Shield	
+Belerick	Roam	11	1800	Valkyrie's Shield	Tough Boots	
+Belerick	Roam	14	3300	Valkyrie's Shield|Tough Boots	Chastise Pauldron	
+Belerick	Roam	17	2750	Valkyrie's Shield|Tough Boots|Chastise Pauldron	Blade Armor	
+Belerick	Roam	20	3000	Valkyrie's Shield|Tough Boots|Chastise Pauldron|Blade Armor	Radiant Armor	
+Benedetta	Exp	2	280		Blade of the Heptaseas	Dagger
+Benedetta	Exp	5	800	Dagger	Blade of the Heptaseas	Ogre Tomahawk
+Benedetta	Exp	8	2400	Ogre Tomahawk	Malefic Roar	
+Benedetta	Exp	11	1800	Ogre Tomahawk|Malefic Roar	Sea Halberd	Legion Sword
+Benedetta	Exp	14	3300	Ogre Tomahawk|Malefic Roar|Legion Sword	Sea Halberd	
+Benedetta	Exp	17	2750	Ogre Tomahawk|Malefic Roar|Sea Halberd	Demon Hunter Sword	
+Benedetta	Exp	20	3000	Ogre Tomahawk|Malefic Roar|Sea Halberd|Demon Hunter Sword	Blade of the Heptaseas	
+Brody	Gold	2	280		Sea Halberd	Knife
+Brody	Gold	5	800	Knife	Sea Halberd	Regular Spear
+Brody	Gold	8	2400	Regular Spear	Malefic Roar	
+Brody	Gold	11	1800	Regular Spear|Malefic Roar	Sea Halberd	
+Brody	Gold	14	3300	Malefic Roar|Sea Halberd	Demon Hunter Sword	
+Brody	Gold	17	2750	Malefic Roar|Sea Halberd|Demon Hunter Sword	Blade of the Heptaseas	
+Brody	Gold	20	3000	Malefic Roar|Sea Halberd|Demon Hunter Sword|Blade of the Heptaseas	Radiant Armor	
+Bruno	Gold	2	280		Sea Halberd	Knife
+Bruno	Gold	5	800	Knife	Sea Halberd	Regular Spear
+Bruno	Gold	8	2400	Regular Spear	Sea Halberd	
+Bruno	Gold	11	1800	Sea Halberd	Tough Boots	
+Bruno	Gold	14	3300	Sea Halberd|Tough Boots	Malefic Gun	
+Bruno	Gold	17	2750	Sea Halberd|Tough Boots|Malefic Gun	Demon Hunter Sword	
+Bruno	Gold	20	3000	Sea Halberd|Tough Boots|Malefic Gun|Demon Hunter Sword	Blade Armor	
+Carmilla	Roam	2	280		Dominance Ice	Magic Resist Cloak
+Carmilla	Roam	5	800	Magic Resist Cloak	Dominance Ice	Black Ice Shield
+Carmilla	Roam	8	2400	Black Ice Shield	Dominance Ice	
+Carmilla	Roam	11	1800	Dominance Ice	Blade Armor	Steel Legplates
+Carmilla	Roam	14	3300	Dominance Ice|Steel Legplates	Chastise Pauldron	
+Carmilla	Roam	17	2750	Dominance Ice|Chastise Pauldron	Radiant Armor	
+Carmilla	Roam	20	3000	Dominance Ice|Chastise Pauldron|Radiant Armor	Blade Armor	
+Cecilion	Mid	2	280		Glowing Wand	
+Cecilion	Mid	5	800		Glowing Wand	Exotic Veil
+Cecilion	Mid	8	2400	Exotic Veil	Glowing Wand	
+Cecilion	Mid	11	1800	Glowing Wand	Wishing Lantern	Magic Wand
+Cecilion	Mid	14	3300	Glowing Wand|Magic Wand	Divine Glaive	
+Cecilion	Mid	17	2750	Glowing Wand|Divine Glaive	Wishing Lantern	
+Cecilion	Mid	20	3000	Glowing Wand|Divine Glaive|Wishing Lantern	Blade Armor	
+Chang'e	Mid	2	280		Glowing Wand	
+Chang'e	Mid	5	800		Glowing Wand	Exotic Veil
+Chang'e	Mid	8	2400	Exotic Veil	Glowing Wand	
+Chang'e	Mid	11	1800	Glowing Wand	Lightning Truncheon	Magic Wand
+Chang'e	Mid	14	3300	Glowing Wand|Magic Wand	Lightning Truncheon	
+Chang'e	Mid	17	2750	Glowing Wand|Lightning Truncheon	Divine Glaive	
+Chang'e	Mid	20	3000	Glowing Wand|Lightning Truncheon|Divine Glaive	Holy Crystal	
+Chip	Roam	2	280		Chastise Pauldron	Leather Jerkin
+Chip	Roam	5	800	Leather Jerkin	Valkyrie's Shield	Vitality Crystal
+Chip	Roam	8	2400	Leather Jerkin|Vitality Crystal	Valkyrie's Shield	
+Chip	Roam	11	1800	Leather Jerkin|Valkyrie's Shield	Glowing Wand	Exotic Veil
+Chip	Roam	14	3300	Leather Jerkin|Valkyrie's Shield|Exotic Veil	Radiant Armor	
+Chip	Roam	17	2750	Leather Jerkin|Valkyrie's Shield|Exotic Veil|Radiant Armor	Glowing Wand	
+Chip	Roam	20	3000	Leather Jerkin|Valkyrie's Shield|Radiant Armor|Glowing Wand	Chastise Pauldron	
+Chou	Exp	2	280		Blade of Despair	Dagger
+Chou	Exp	5	800	Dagger	Blade of Despair	Legion Sword
+Chou	Exp	8	2400	Legion Sword	Sea Halberd	
+Chou	Exp	11	1800	Sea Halberd	Malefic Roar	Legion Sword
+Chou	Exp	14	3300	Sea Halberd|Legion Sword	Malefic Roar	
+Chou	Exp	17	2750	Sea Halberd|Malefic Roar	Demon Hunter Sword	
+Chou	Exp	20	3000	Sea Halberd|Malefic Roar|Demon Hunter Sword	Radiant Armor	
+Chou	Roam	2	280		Blade of Despair	Dagger
+Chou	Roam	5	800	Dagger	Blade of Despair	Legion Sword
+Chou	Roam	8	2400	Legion Sword	Sea Halberd	
+Chou	Roam	11	1800	Sea Halberd	Malefic Roar	Legion Sword
+Chou	Roam	14	3300	Sea Halberd|Legion Sword	Radiant Armor	
+Chou	Roam	17	2750	Sea Halberd|Legion Sword|Radiant Armor	Malefic Roar	
+Chou	Roam	20	3000	Sea Halberd|Radiant Armor|Malefic Roar	Demon Hunter Sword	
+Cici	Exp	2	280		Tough Boots	Boots
+Cici	Exp	5	800	Boots	Sea Halberd	Regular Spear
+Cici	Exp	8	2400	Boots|Regular Spear	Malefic Roar	
+Cici	Exp	11	1800	Boots|Regular Spear|Malefic Roar	Sea Halberd	
+Cici	Exp	14	3300	Boots|Malefic Roar|Sea Halberd	War Axe	
+Cici	Exp	17	2750	Boots|Malefic Roar|Sea Halberd|War Axe	Brute Force Breastplate	
+Cici	Exp	20	3000	Boots|Malefic Roar|Sea Halberd|War Axe|Brute Force Breastplate	Blade Armor	
+Claude	Gold	2	280		Corrosion Scythe	Knife
+Claude	Gold	5	800	Knife	Corrosion Scythe	Swift Crossbow
+Claude	Gold	8	2400	Swift Crossbow	Malefic Roar	
+Claude	Gold	11	1800	Swift Crossbow|Malefic Roar	Demon Hunter Sword	Regular Spear
+Claude	Gold	14	3300	Swift Crossbow|Malefic Roar|Regular Spear	Demon Hunter Sword	
+Claude	Gold	17	2750	Swift Crossbow|Malefic Roar|Demon Hunter Sword	Corrosion Scythe	
+Claude	Gold	20	3000	Malefic Roar|Demon Hunter Sword|Corrosion Scythe	Golden Staff	
+Clint	Gold	2	280		Tough Boots	Boots
+Clint	Gold	5	800	Boots	Sea Halberd	Regular Spear
+Clint	Gold	8	2400	Boots|Regular Spear	Valkyrie's Shield	
+Clint	Gold	11	1800	Boots|Regular Spear|Valkyrie's Shield	Sea Halberd	
+Clint	Gold	14	3300	Boots|Valkyrie's Shield|Sea Halberd	Demon Hunter Sword	
+Clint	Gold	17	2750	Boots|Valkyrie's Shield|Sea Halberd|Demon Hunter Sword	Malefic Gun	
+Clint	Gold	20	3000	Boots|Valkyrie's Shield|Sea Halberd|Demon Hunter Sword|Malefic Gun	Blade Armor	
+Cyclops	Mid	2	280		Glowing Wand	
+Cyclops	Mid	5	800		Glowing Wand	Exotic Veil
+Cyclops	Mid	8	2400	Exotic Veil	Glowing Wand	
+Cyclops	Mid	11	1800	Glowing Wand	Divine Glaive	Magic Wand
+Cyclops	Mid	14	3300	Glowing Wand|Magic Wand	Divine Glaive	
+Cyclops	Mid	17	2750	Glowing Wand|Divine Glaive	Wishing Lantern	
+Cyclops	Mid	20	3000	Glowing Wand|Divine Glaive|Wishing Lantern	Blade Armor	
+Diggie	Roam	2	280		Glowing Wand	
+Diggie	Roam	5	800		Glowing Wand	Exotic Veil
+Diggie	Roam	8	2400	Exotic Veil	Glowing Wand	
+Diggie	Roam	11	1800	Glowing Wand	Blade Armor	Steel Legplates
+Diggie	Roam	14	3300	Glowing Wand|Steel Legplates	Blade Armor	
+Diggie	Roam	17	2750	Glowing Wand|Blade Armor	Radiant Armor	
+Diggie	Roam	20	3000	Glowing Wand|Blade Armor|Radiant Armor	Chastise Pauldron	
+Dori		2	280		Tough Boots	Boots
+Dori		5	800	Boots	Glowing Wand	Exotic Veil
+Dori		8	2400	Boots|Exotic Veil	Malefic Roar	
+Dori		11	1800	Boots|Exotic Veil|Malefic Roar	Glowing Wand	
+Dori		14	3300	Boots|Malefic Roar|Glowing Wand	Blade Armor	
+Dori		17	2750	Boots|Malefic Roar|Glowing Wand|Blade Armor	Radiant Armor	
+Dori		20	3000	Boots|Malefic Roar|Glowing Wand|Blade Armor|Radiant Armor	Valkyrie's Shield	
+Dyrroth	Exp	2	280		Blade of the Heptaseas	Dagger
+Dyrroth	Exp	5	800	Dagger	Rose Gold Meteor	Magic Blade
+Dyrroth	Exp	8	2400	Magic Blade	Malefic Roar	
+Dyrroth	Exp	11	1800	Magic Blade|Malefic Roar	Rose Gold Meteor	
+Dyrroth	Exp	14	3300	Malefic Roar|Rose Gold Meteor	Sea Halberd	
+Dyrroth	Exp	17	2750	Malefic Roar|Rose Gold Meteor|Sea Halberd	Blade of the Heptaseas	
+Dyrroth	Exp	20	3000	Malefic Roar|Rose Gold Meteor|Sea Halberd|Blade of the Heptaseas	Demon Hunter Sword	
+Dyrroth	Jungle	2	280		Sea Halberd	Knife
+Dyrroth	Jungle	5	800	Knife	Sea Halberd	Regular Spear
+Dyrroth	Jungle	8	2400	Regular Spear	Malefic Roar	
+Dyrroth	Jungle	11	1800	Regular Spear|Malefic Roar	Sea Halberd	
+Dyrroth	Jungle	14	3300	Malefic Roar|Sea Halberd	Rose Gold Meteor	
+Dyrroth	Jungle	17	2750	Malefic Roar|Sea Halberd|Rose Gold Meteor	Blade of the Heptaseas	
+Dyrroth	Jungle	20	3000	Malefic Roar|Sea Halberd|Rose Gold Meteor|Blade of the Heptaseas	Demon Hunter Sword	
+Edith	Exp	2	280		Radiant Armor	Magic Resist Cloak
+Edith	Exp	5	800	Magic Resist Cloak	Radiant Armor	Silence Robe
+Edith	Exp	8	2400	Silence Robe	Radiant Armor	
+Edith	Exp	11	1800	Radiant Armor	Blade Armor	Steel Legplates
+Edith	Exp	14	3300	Radiant Armor|Steel Legplates	Blade Armor	
+Edith	Exp	17	2750	Radiant Armor|Blade Armor	Chastise Pauldron	
+Edith	Exp	20	3000	Radiant Armor|Blade Armor|Chastise Pauldron	Thunder Belt	
+Esmeralda	Exp	2	280		Dominance Ice	Magic Resist Cloak
+Esmeralda	Exp	5	800	Magic Resist Cloak	Dominance Ice	Black Ice Shield
+Esmeralda	Exp	8	2400	Black Ice Shield	Dominance Ice	
+Esmeralda	Exp	11	1800	Dominance Ice	Divine Glaive	Magic Wand
+Esmeralda	Exp	14	3300	Dominance Ice|Magic Wand	Malefic Roar	
+Esmeralda	Exp	17	2750	Dominance Ice|Magic Wand|Malefic Roar	Demon Hunter Sword	
+Esmeralda	Exp	20	3000	Dominance Ice|Magic Wand|Malefic Roar|Demon Hunter Sword	Blade Armor	
+Estes	Roam	2	280		Tough Boots	Boots
+Estes	Roam	5	800	Boots	Glowing Wand	Exotic Veil
+Estes	Roam	8	2400	Boots|Exotic Veil	Blade Armor	
+Estes	Roam	11	1800	Boots|Exotic Veil|Blade Armor	Glowing Wand	
+Estes	Roam	14	3300	Boots|Blade Armor|Glowing Wand	Radiant Armor	
+Estes	Roam	17	2750	Boots|Blade Armor|Glowing Wand|Radiant Armor	Chastise Pauldron	
+Estes	Roam	20	3000	Boots|Blade Armor|Glowing Wand|Radiant Armor|Chastise Pauldron	Valkyrie's Shield	
+Eudora	Mid	2	280		Lightning Truncheon	Power Crystal
+Eudora	Mid	5	800	Power Crystal	Lightning Truncheon	Book of Sages
+Eudora	Mid	8	2400	Power Crystal|Book of Sages	Glowing Wand	
+Eudora	Mid	11	1800	Power Crystal|Book of Sages|Glowing Wand	Lightning Truncheon	
+Eudora	Mid	14	3300	Glowing Wand|Lightning Truncheon	Genius Wand	
+Eudora	Mid	17	2750	Glowing Wand|Lightning Truncheon|Genius Wand	Blade Armor	
+Eudora	Mid	20	3000	Glowing Wand|Lightning Truncheon|Genius Wand|Blade Armor	Wishing Lantern	
+Fanny	Jungle	2	280		Sea Halberd	Knife
+Fanny	Jungle	5	800	Knife	Sea Halberd	Regular Spear
+Fanny	Jungle	8	2400	Regular Spear	Malefic Roar	
+Fanny	Jungle	11	1800	Regular Spear|Malefic Roar	Sea Halberd	
+Fanny	Jungle	14	3300	Malefic Roar|Sea Halberd	Blade of the Heptaseas	
+Fanny	Jungle	17	2750	Malefic Roar|Sea Halberd|Blade of the Heptaseas	War Axe	
+Fanny	Jungle	20	3000	Malefic Roar|Sea Halberd|Blade of the Heptaseas|War Axe	Hunter Strike	
+Faramis	Mid	2	280		Lightning Truncheon	Power Crystal
+Faramis	Mid	5	800	Power Crystal	Lightning Truncheon	Book of Sages
+Faramis	Mid	8	2400	Power Crystal|Book of Sages	Blade Armor	
+Faramis	Mid	11	1800	Power Crystal|Book of Sages|Blade Armor	Glowing Wand	Exotic Veil
+Faramis	Mid	14	3300	Power Crystal|Book of Sages|Blade Armor|Exotic Veil	Glowing Wand	
+Faramis	Mid	17	2750	Power Crystal|Book of Sages|Blade Armor|Glowing Wand	Radiant Armor	
+Faramis	Mid	20	3000	Power Crystal|Book of Sages|Blade Armor|Glowing Wand|Radiant Armor	Chastise Pauldron	
+Faramis	Roam	2	280		Lightning Truncheon	Power Crystal
+Faramis	Roam	5	800	Power Crystal	Lightning Truncheon	Book of Sages
+Faramis	Roam	8	2400	Power Crystal|Book of Sages	Blade Armor	
+Faramis	Roam	11	1800	Power Crystal|Book of Sages|Blade Armor	Glowing Wand	Exotic Veil
+Faramis	Roam	14	3300	Power Crystal|Book of Sages|Blade Armor|Exotic Veil	Glowing Wand	
+Faramis	Roam	17	2750	Power Crystal|Book of Sages|Blade Armor|Glowing Wand	Radiant Armor	
+Faramis	Roam	20	3000	Power Crystal|Book of Sages|Blade Armor|Glowing Wand|Radiant Armor	Chastise Pauldron	
+Floryn	Roam	2	280		Radiant Armor	Magic Resist Cloak
+Floryn	Roam	5	800	Magic Resist Cloak	Radiant Armor	Silence Robe
+Floryn	Roam	8	2400	Silence Robe	Glowing Wand	
+Floryn	Roam	11	1800	Silence Robe|Glowing Wand	Valkyrie's Shield	
+Floryn	Roam	14	3300	Glowing Wand|Valkyrie's Shield	Radiant Armor	
+Floryn	Roam	17	2750	Glowing Wand|Valkyrie's Shield|Radiant Armor	Blade Armor	
+Floryn	Roam	20	3000	Glowing Wand|Valkyrie's Shield|Radiant Armor|Blade Armor	Divine Glaive	
+Franco	Roam	2	280		Radiant Armor	Magic Resist Cloak
+Franco	Roam	5	800	Magic Resist Cloak	Radiant Armor	Silence Robe
+Franco	Roam	8	2400	Silence Robe	Radiant Armor	
+Franco	Roam	11	1800	Radiant Armor	Dominance Ice	Black Ice Shield
+Franco	Roam	14	3300	Radiant Armor|Black Ice Shield	Dominance Ice	
+Franco	Roam	17	2750	Radiant Armor|Dominance Ice	Blade Armor	
+Franco	Roam	20	3000	Radiant Armor|Dominance Ice|Blade Armor	Valkyrie's Shield	
+Fredrinn	Jungle	2	280		Tough Boots	Boots
+Fredrinn	Jungle	5	800	Boots	Radiant Armor	Vitality Crystal
+Fredrinn	Jungle	8	2400	Boots|Vitality Crystal	Malefic Roar	
+Fredrinn	Jungle	11	1800	Boots|Vitality Crystal|Malefic Roar	Chastise Pauldron	
+Fredrinn	Jungle	14	3300	Boots|Malefic Roar|Chastise Pauldron	Dominance Ice	
+Fredrinn	Jungle	17	2750	Boots|Malefic Roar|Chastise Pauldron|Dominance Ice	Radiant Armor	
+Fredrinn	Jungle	20	3000	Boots|Malefic Roar|Chastise Pauldron|Dominance Ice|Radiant Armor	Blade Armor	
+Freya	Exp	2	280		Tough Boots	Boots
+Freya	Exp	5	800	Boots	Sea Halberd	Regular Spear
+Freya	Exp	8	2400	Boots|Regular Spear	Malefic Roar	
+Freya	Exp	11	1800	Boots|Regular Spear|Malefic Roar	Golden Staff	
+Freya	Exp	14	3300	Boots|Malefic Roar|Golden Staff	Corrosion Scythe	
+Freya	Exp	17	2750	Boots|Malefic Roar|Golden Staff|Corrosion Scythe	Demon Hunter Sword	
+Freya	Exp	20	3000	Boots|Malefic Roar|Golden Staff|Corrosion Scythe|Demon Hunter Sword	Blade Armor	
+Freya	Jungle	2	280		Tough Boots	Boots
+Freya	Jungle	5	800	Boots	Sea Halberd	Regular Spear
+Freya	Jungle	8	2400	Boots|Regular Spear	Malefic Roar	
+Freya	Jungle	11	1800	Boots|Regular Spear|Malefic Roar	Sea Halberd	
+Freya	Jungle	14	3300	Boots|Malefic Roar|Sea Halberd	Golden Staff	
+Freya	Jungle	17	2750	Boots|Malefic Roar|Sea Halberd|Golden Staff	Demon Hunter Sword	
+Freya	Jungle	20	3000	Boots|Malefic Roar|Sea Halberd|Golden Staff|Demon Hunter Sword	Corrosion Scythe	
+Gatotkaca	Exp	2	280		Valkyrie's Shield	Magic Resist Cloak
+Gatotkaca	Exp	5	800	Magic Resist Cloak	Valkyrie's Shield	Silence Robe
+Gatotkaca	Exp	8	2400	Silence Robe	Blade Armor	
+Gatotkaca	Exp	11	1800	Silence Robe|Blade Armor	Radiant Armor	
+Gatotkaca	Exp	14	3300	Blade Armor|Radiant Armor	Chastise Pauldron	
+Gatotkaca	Exp	17	2750	Blade Armor|Radiant Armor|Chastise Pauldron	Valkyrie's Shield	
+Gatotkaca	Exp	20	3000	Blade Armor|Radiant Armor|Chastise Pauldron|Valkyrie's Shield	Dominance Ice	
+Gatotkaca	Roam	2	280		Valkyrie's Shield	Magic Resist Cloak
+Gatotkaca	Roam	5	800	Magic Resist Cloak	Valkyrie's Shield	Silence Robe
+Gatotkaca	Roam	8	2400	Silence Robe	Valkyrie's Shield	
+Gatotkaca	Roam	11	1800	Valkyrie's Shield	Radiant Armor	Silence Robe
+Gatotkaca	Roam	14	3300	Valkyrie's Shield|Silence Robe	Radiant Armor	
+Gatotkaca	Roam	17	2750	Valkyrie's Shield|Radiant Armor	Blade Armor	
+Gatotkaca	Roam	20	3000	Valkyrie's Shield|Radiant Armor|Blade Armor	Chastise Pauldron	
+Gloo	Exp	2	280		Valkyrie's Shield	Magic Resist Cloak
+Gloo	Exp	5	800	Magic Resist Cloak	Valkyrie's Shield	Silence Robe
+Gloo	Exp	8	2400	Silence Robe	Valkyrie's Shield	
+Gloo	Exp	11	1800	Valkyrie's Shield	Glowing Wand	Exotic Veil
+Gloo	Exp	14	3300	Valkyrie's Shield|Exotic Veil	Glowing Wand	
+Gloo	Exp	17	2750	Valkyrie's Shield|Glowing Wand	Antique Cuirass	
+Gloo	Exp	20	3000	Valkyrie's Shield|Glowing Wand|Antique Cuirass	Blade Armor	
+Gloo	Roam	2	280		Valkyrie's Shield	Magic Resist Cloak
+Gloo	Roam	5	800	Magic Resist Cloak	Valkyrie's Shield	Silence Robe
+Gloo	Roam	8	2400	Silence Robe	Antique Cuirass	
+Gloo	Roam	11	1800	Silence Robe|Antique Cuirass	Valkyrie's Shield	
+Gloo	Roam	14	3300	Antique Cuirass|Valkyrie's Shield	Glowing Wand	
+Gloo	Roam	17	2750	Antique Cuirass|Valkyrie's Shield|Glowing Wand	Radiant Armor	
+Gloo	Roam	20	3000	Antique Cuirass|Valkyrie's Shield|Glowing Wand|Radiant Armor	Blade Armor	
+Gord	Mid	2	280		Glowing Wand	
+Gord	Mid	5	800		Divine Glaive	Mystery Codex
+Gord	Mid	8	2400	Mystery Codex	Glowing Wand	
+Gord	Mid	11	1800	Glowing Wand	Divine Glaive	Magic Wand
+Gord	Mid	14	3300	Glowing Wand|Magic Wand	Blade Armor	
+Gord	Mid	17	2750	Glowing Wand|Magic Wand|Blade Armor	Divine Glaive	
+Gord	Mid	20	3000	Glowing Wand|Blade Armor|Divine Glaive	Wishing Lantern	
+Granger	Gold	2	280		Hunter Strike	Dagger
+Granger	Gold	5	800	Dagger	Malefic Roar	Legion Sword
+Granger	Gold	8	2400	Legion Sword	Malefic Roar	
+Granger	Gold	11	1800	Malefic Roar	Sea Halberd	Legion Sword
+Granger	Gold	14	3300	Malefic Roar|Legion Sword	Sea Halberd	
+Granger	Gold	17	2750	Malefic Roar|Sea Halberd	Hunter Strike	
+Granger	Gold	20	3000	Malefic Roar|Sea Halberd|Hunter Strike	Demon Hunter Sword	
+Grock	Roam	2	280		Radiant Armor	Magic Resist Cloak
+Grock	Roam	5	800	Magic Resist Cloak	Radiant Armor	Silence Robe
+Grock	Roam	8	2400	Silence Robe	Blade Armor	
+Grock	Roam	11	1800	Silence Robe|Blade Armor	Radiant Armor	
+Grock	Roam	14	3300	Blade Armor|Radiant Armor	Malefic Roar	
+Grock	Roam	17	2750	Blade Armor|Radiant Armor|Malefic Roar	Dominance Ice	
+Grock	Roam	20	3000	Blade Armor|Radiant Armor|Malefic Roar|Dominance Ice	Chastise Pauldron	
+Guinevere	Exp	2	280		Holy Crystal	
+Guinevere	Exp	5	800		Holy Crystal	Mystery Codex
+Guinevere	Exp	8	2400	Mystery Codex	Holy Crystal	Magic Wand
+Guinevere	Exp	11	1800	Magic Wand	Glowing Wand	Exotic Veil
+Guinevere	Exp	14	3300	Magic Wand|Exotic Veil	Glowing Wand	
+Guinevere	Exp	17	2750	Magic Wand|Glowing Wand	Holy Crystal	
+Guinevere	Exp	20	3000	Glowing Wand|Holy Crystal	Divine Glaive	
+Gusion	Jungle	2	280		Lightning Truncheon	Power Crystal
+Gusion	Jungle	5	800	Power Crystal	Lightning Truncheon	Book of Sages
+Gusion	Jungle	8	2400	Power Crystal|Book of Sages	Divine Glaive	
+Gusion	Jungle	11	1800	Power Crystal|Book of Sages|Divine Glaive	Glowing Wand	Exotic Veil
+Gusion	Jungle	14	3300	Power Crystal|Book of Sages|Divine Glaive|Exotic Veil	Glowing Wand	
+Gusion	Jungle	17	2750	Power Crystal|Book of Sages|Divine Glaive|Glowing Wand	Genius Wand	
+Gusion	Jungle	20	3000	Power Crystal|Book of Sages|Divine Glaive|Glowing Wand|Genius Wand	Lightning Truncheon	
+Gusion	Mid	2	280		Lightning Truncheon	Power Crystal
+Gusion	Mid	5	800	Power Crystal	Lightning Truncheon	Book of Sages
+Gusion	Mid	8	2400	Power Crystal|Book of Sages	Divine Glaive	
+Gusion	Mid	11	1800	Power Crystal|Book of Sages|Divine Glaive	Glowing Wand	Exotic Veil
+Gusion	Mid	14	3300	Power Crystal|Book of Sages|Divine Glaive|Exotic Veil	Glowing Wand	
+Gusion	Mid	17	2750	Power Crystal|Book of Sages|Divine Glaive|Glowing Wand	Genius Wand	
+Gusion	Mid	20	3000	Power Crystal|Book of Sages|Divine Glaive|Glowing Wand|Genius Wand	Lightning Truncheon	
+Hanabi	Gold	2	280		Corrosion Scythe	Knife
+Hanabi	Gold	5	800	Knife	Corrosion Scythe	Swift Crossbow
+Hanabi	Gold	8	2400	Swift Crossbow	Sea Halberd	
+Hanabi	Gold	11	1800	Swift Crossbow|Sea Halberd	Corrosion Scythe	
+Hanabi	Gold	14	3300	Sea Halberd|Corrosion Scythe	Demon Hunter Sword	
+Hanabi	Gold	17	2750	Sea Halberd|Corrosion Scythe|Demon Hunter Sword	Golden Staff	
+Hanabi	Gold	20	3000	Sea Halberd|Corrosion Scythe|Demon Hunter Sword|Golden Staff	Malefic Roar	
+Hanzo	Jungle	2	280		Sea Halberd	Knife
+Hanzo	Jungle	5	800	Knife	Sea Halberd	Regular Spear
+Hanzo	Jungle	8	2400	Regular Spear	Sea Halberd	
+Hanzo	Jungle	11	1800	Sea Halberd	Malefic Roar	Legion Sword
+Hanzo	Jungle	14	3300	Sea Halberd|Legion Sword	Malefic Roar	
+Hanzo	Jungle	17	2750	Sea Halberd|Malefic Roar	Demon Hunter Sword	
+Hanzo	Jungle	20	3000	Sea Halberd|Malefic Roar|Demon Hunter Sword	Golden Staff	
+Harith	Gold	2	280		Holy Crystal	
+Harith	Gold	5	800		Holy Crystal	Mystery Codex
+Harith	Gold	8	2400	Mystery Codex	Holy Crystal	Magic Wand
+Harith	Gold	11	1800	Magic Wand	Holy Crystal	Magic Wand
+Harith	Gold	14	3300	Magic Wand|Magic Wand	Divine Glaive	
+Harith	Gold	17	2750	Magic Wand|Divine Glaive	Glowing Wand	
+Harith	Gold	20	3000	Magic Wand|Divine Glaive|Glowing Wand	Blade Armor	
+Harley	Jungle	2	280		Lightning Truncheon	Power Crystal
+Harley	Jungle	5	800	Power Crystal	Lightning Truncheon	Book of Sages
+Harley	Jungle	8	2400	Power Crystal|Book of Sages	Glowing Wand	
+Harley	Jungle	11	1800	Power Crystal|Book of Sages|Glowing Wand	Lightning Truncheon	
+Harley	Jungle	14	3300	Glowing Wand|Lightning Truncheon	Concentrated Energy	
+Harley	Jungle	17	2750	Glowing Wand|Lightning Truncheon|Concentrated Energy	Genius Wand	
+Harley	Jungle	20	3000	Glowing Wand|Lightning Truncheon|Concentrated Energy|Genius Wand	Divine Glaive	
+Harley	Mid	2	280		Tough Boots	Boots
+Harley	Mid	5	800	Boots	Lightning Truncheon	Book of Sages
+Harley	Mid	8	2400	Boots|Book of Sages	Glowing Wand	
+Harley	Mid	11	1800	Boots|Book of Sages|Glowing Wand	Lightning Truncheon	
+Harley	Mid	14	3300	Boots|Glowing Wand|Lightning Truncheon	Genius Wand	
+Harley	Mid	17	2750	Boots|Glowing Wand|Lightning Truncheon|Genius Wand	Concentrated Energy	
+Harley	Mid	20	3000	Boots|Glowing Wand|Lightning Truncheon|Genius Wand|Concentrated Energy	Divine Glaive	
+Hayabusa	Jungle	2	280		Tough Boots	Boots
+Hayabusa	Jungle	5	800	Boots	Blade of the Heptaseas	Ogre Tomahawk
+Hayabusa	Jungle	8	2400	Boots|Ogre Tomahawk	Malefic Roar	
+Hayabusa	Jungle	11	1800	Boots|Ogre Tomahawk|Malefic Roar	Sea Halberd	Legion Sword
+Hayabusa	Jungle	14	3300	Boots|Ogre Tomahawk|Malefic Roar|Legion Sword	Sea Halberd	
+Hayabusa	Jungle	17	2750	Boots|Ogre Tomahawk|Malefic Roar|Sea Halberd	Hunter Strike	
+Hayabusa	Jungle	20	3000	Boots|Ogre Tomahawk|Malefic Roar|Sea Halberd|Hunter Strike	Blade of the Heptaseas	
+Helcurt	Jungle	2	280		Blade of the Heptaseas	Dagger
+Helcurt	Jungle	5	800	Dagger	Blade of the Heptaseas	Ogre Tomahawk
+Helcurt	Jungle	8	2400	Ogre Tomahawk	Malefic Roar	
+Helcurt	Jungle	11	1800	Ogre Tomahawk|Malefic Roar	Blade of the Heptaseas	
+Helcurt	Jungle	14	3300	Malefic Roar|Blade of the Heptaseas	Sea Halberd	
+Helcurt	Jungle	17	2750	Malefic Roar|Blade of the Heptaseas|Sea Halberd	Demon Hunter Sword	
+Helcurt	Jungle	20	3000	Malefic Roar|Blade of the Heptaseas|Sea Halberd|Demon Hunter Sword	Corrosion Scythe	
+Helcurt	Roam	2	280		Blade of the Heptaseas	Dagger
+Helcurt	Roam	5	800	Dagger	Blade of the Heptaseas	Ogre Tomahawk
+Helcurt	Roam	8	2400	Ogre Tomahawk	Malefic Roar	
+Helcurt	Roam	11	1800	Ogre Tomahawk|Malefic Roar	Blade of the Heptaseas	
+Helcurt	Roam	14	3300	Malefic Roar|Blade of the Heptaseas	Sea Halberd	
+Helcurt	Roam	17	2750	Malefic Roar|Blade of the Heptaseas|Sea Halberd	Demon Hunter Sword	
+Helcurt	Roam	20	3000	Malefic Roar|Blade of the Heptaseas|Sea Halberd|Demon Hunter Sword	Corrosion Scythe	
+Hilda	Exp	2	280		Antique Cuirass	Leather Jerkin
+Hilda	Exp	5	800	Leather Jerkin	Blade Armor	Steel Legplates
+Hilda	Exp	8	2400	Steel Legplates	Dominance Ice	
+Hilda	Exp	11	1800	Steel Legplates|Dominance Ice	Malefic Roar	Legion Sword
+Hilda	Exp	14	3300	Steel Legplates|Dominance Ice|Legion Sword	Malefic Roar	
+Hilda	Exp	17	2750	Steel Legplates|Dominance Ice|Malefic Roar	Radiant Armor	
+Hilda	Exp	20	3000	Steel Legplates|Dominance Ice|Malefic Roar|Radiant Armor	Demon Hunter Sword	
+Hilda	Roam	2	280		Antique Cuirass	Leather Jerkin
+Hilda	Roam	5	800	Leather Jerkin	Blade Armor	Steel Legplates
+Hilda	Roam	8	2400	Steel Legplates	Dominance Ice	
+Hilda	Roam	11	1800	Steel Legplates|Dominance Ice	Malefic Roar	Legion Sword
+Hilda	Roam	14	3300	Steel Legplates|Dominance Ice|Legion Sword	Malefic Roar	
+Hilda	Roam	17	2750	Steel Legplates|Dominance Ice|Malefic Roar	Radiant Armor	
+Hilda	Roam	20	3000	Steel Legplates|Dominance Ice|Malefic Roar|Radiant Armor	Demon Hunter Sword	
+Hirara	Jungle	2	280		Tough Boots	Boots
+Hirara	Jungle	5	800	Boots	Sea Halberd	Regular Spear
+Hirara	Jungle	8	2400	Boots|Regular Spear	Malefic Roar	
+Hirara	Jungle	11	1800	Boots|Regular Spear|Malefic Roar	Sea Halberd	
+Hirara	Jungle	14	3300	Boots|Malefic Roar|Sea Halberd	Hunter Strike	
+Hirara	Jungle	17	2750	Boots|Malefic Roar|Sea Halberd|Hunter Strike	War Axe	
+Hirara	Jungle	20	3000	Boots|Malefic Roar|Sea Halberd|Hunter Strike|War Axe	Blade of the Heptaseas	
+Hylos	Roam	2	280		Radiant Armor	Magic Resist Cloak
+Hylos	Roam	5	800	Magic Resist Cloak	Radiant Armor	Silence Robe
+Hylos	Roam	8	2400	Silence Robe	Blade Armor	
+Hylos	Roam	11	1800	Silence Robe|Blade Armor	Radiant Armor	
+Hylos	Roam	14	3300	Blade Armor|Radiant Armor	Dominance Ice	
+Hylos	Roam	17	2750	Blade Armor|Radiant Armor|Dominance Ice	Chastise Pauldron	
+Hylos	Roam	20	3000	Blade Armor|Radiant Armor|Dominance Ice|Chastise Pauldron	Thunder Belt	
+Irithel	Gold	2	280		Sea Halberd	Knife
+Irithel	Gold	5	800	Knife	Sea Halberd	Regular Spear
+Irithel	Gold	8	2400	Regular Spear	Malefic Roar	
+Irithel	Gold	11	1800	Regular Spear|Malefic Roar	Sea Halberd	
+Irithel	Gold	14	3300	Malefic Roar|Sea Halberd	Demon Hunter Sword	
+Irithel	Gold	17	2750	Malefic Roar|Sea Halberd|Demon Hunter Sword	Corrosion Scythe	
+Irithel	Gold	20	3000	Malefic Roar|Sea Halberd|Demon Hunter Sword|Corrosion Scythe	Windtalker	
+Ixia	Gold	2	280		Sea Halberd	Knife
+Ixia	Gold	5	800	Knife	Sea Halberd	Regular Spear
+Ixia	Gold	8	2400	Regular Spear	Sea Halberd	
+Ixia	Gold	11	1800	Sea Halberd	Demon Hunter Sword	Regular Spear
+Ixia	Gold	14	3300	Sea Halberd|Regular Spear	Demon Hunter Sword	
+Ixia	Gold	17	2750	Sea Halberd|Demon Hunter Sword	Corrosion Scythe	
+Ixia	Gold	20	3000	Sea Halberd|Demon Hunter Sword|Corrosion Scythe	Malefic Roar	
+Jawhead	Exp	2	280		Valkyrie's Shield	Magic Resist Cloak
+Jawhead	Exp	5	800	Magic Resist Cloak	Sea Halberd	Regular Spear
+Jawhead	Exp	8	2400	Magic Resist Cloak|Regular Spear	Malefic Roar	
+Jawhead	Exp	11	1800	Magic Resist Cloak|Regular Spear|Malefic Roar	Sea Halberd	
+Jawhead	Exp	14	3300	Magic Resist Cloak|Malefic Roar|Sea Halberd	Hunter Strike	
+Jawhead	Exp	17	2750	Magic Resist Cloak|Malefic Roar|Sea Halberd|Hunter Strike	Blade of the Heptaseas	
+Jawhead	Exp	20	3000	Magic Resist Cloak|Malefic Roar|Sea Halberd|Hunter Strike|Blade of the Heptaseas	Blade Armor	
+Jawhead	Roam	2	280		Valkyrie's Shield	Magic Resist Cloak
+Jawhead	Roam	5	800	Magic Resist Cloak	Valkyrie's Shield	Silence Robe
+Jawhead	Roam	8	2400	Silence Robe	Malefic Roar	
+Jawhead	Roam	11	1800	Silence Robe|Malefic Roar	Sea Halberd	Legion Sword
+Jawhead	Roam	14	3300	Silence Robe|Malefic Roar|Legion Sword	Sea Halberd	
+Jawhead	Roam	17	2750	Silence Robe|Malefic Roar|Sea Halberd	Chastise Pauldron	
+Jawhead	Roam	20	3000	Silence Robe|Malefic Roar|Sea Halberd|Chastise Pauldron	Blade of the Heptaseas	
+Johnson	Roam	2	280		Valkyrie's Shield	Magic Resist Cloak
+Johnson	Roam	5	800	Magic Resist Cloak	Valkyrie's Shield	Silence Robe
+Johnson	Roam	8	2400	Silence Robe	Valkyrie's Shield	
+Johnson	Roam	11	1800	Valkyrie's Shield	Blade Armor	Steel Legplates
+Johnson	Roam	14	3300	Valkyrie's Shield|Steel Legplates	Dominance Ice	
+Johnson	Roam	17	2750	Valkyrie's Shield|Steel Legplates|Dominance Ice	Blade Armor	
+Johnson	Roam	20	3000	Valkyrie's Shield|Dominance Ice|Blade Armor	Radiant Armor	
+Joy	Jungle	2	280		Tough Boots	Boots
+Joy	Jungle	5	800	Boots	Glowing Wand	Exotic Veil
+Joy	Jungle	8	2400	Boots|Exotic Veil	Glowing Wand	
+Joy	Jungle	11	1800	Boots|Glowing Wand	Holy Crystal	Magic Wand
+Joy	Jungle	14	3300	Boots|Glowing Wand|Magic Wand	Holy Crystal	
+Joy	Jungle	17	2750	Boots|Glowing Wand|Holy Crystal	Lightning Truncheon	
+Joy	Jungle	20	3000	Boots|Glowing Wand|Holy Crystal|Lightning Truncheon	Wishing Lantern	
+Julian	Exp	2	280		Holy Crystal	
+Julian	Exp	5	800		Holy Crystal	Mystery Codex
+Julian	Exp	8	2400	Mystery Codex	Divine Glaive	
+Julian	Exp	11	1800	Divine Glaive	Glowing Wand	Exotic Veil
+Julian	Exp	14	3300	Divine Glaive|Exotic Veil	Glowing Wand	
+Julian	Exp	17	2750	Divine Glaive|Glowing Wand	Feather of Heaven	
+Julian	Exp	20	3000	Divine Glaive|Glowing Wand|Feather of Heaven	Wishing Lantern	
+Julian	Jungle	2	280		Tough Boots	Boots
+Julian	Jungle	5	800	Boots	Holy Crystal	Mystery Codex
+Julian	Jungle	8	2400	Boots|Mystery Codex	Divine Glaive	
+Julian	Jungle	11	1800	Boots|Divine Glaive	Glowing Wand	Exotic Veil
+Julian	Jungle	14	3300	Boots|Divine Glaive|Exotic Veil	Glowing Wand	
+Julian	Jungle	17	2750	Boots|Divine Glaive|Glowing Wand	Feather of Heaven	
+Julian	Jungle	20	3000	Boots|Divine Glaive|Glowing Wand|Feather of Heaven	Wishing Lantern	
+Kadita	Mid	2	280		Lightning Truncheon	Power Crystal
+Kadita	Mid	5	800	Power Crystal	Lightning Truncheon	Book of Sages
+Kadita	Mid	8	2400	Power Crystal|Book of Sages	Glowing Wand	
+Kadita	Mid	11	1800	Power Crystal|Book of Sages|Glowing Wand	Lightning Truncheon	
+Kadita	Mid	14	3300	Glowing Wand|Lightning Truncheon	Divine Glaive	
+Kadita	Mid	17	2750	Glowing Wand|Lightning Truncheon|Divine Glaive	Genius Wand	
+Kadita	Mid	20	3000	Glowing Wand|Lightning Truncheon|Divine Glaive|Genius Wand	Holy Crystal	
+Kagura	Mid	2	280		Glowing Wand	
+Kagura	Mid	5	800		Glowing Wand	Exotic Veil
+Kagura	Mid	8	2400	Exotic Veil	Glowing Wand	
+Kagura	Mid	11	1800	Glowing Wand	Divine Glaive	Magic Wand
+Kagura	Mid	14	3300	Glowing Wand|Magic Wand	Divine Glaive	
+Kagura	Mid	17	2750	Glowing Wand|Divine Glaive	Genius Wand	
+Kagura	Mid	20	3000	Glowing Wand|Divine Glaive|Genius Wand	Wishing Lantern	
+Kaja	Roam	2	280		Tough Boots	Boots
+Kaja	Roam	5	800	Boots	Radiant Armor	Vitality Crystal
+Kaja	Roam	8	2400	Boots|Vitality Crystal	Blade Armor	
+Kaja	Roam	11	1800	Boots|Vitality Crystal|Blade Armor	Radiant Armor	
+Kaja	Roam	14	3300	Boots|Blade Armor|Radiant Armor	Dominance Ice	
+Kaja	Roam	17	2750	Boots|Blade Armor|Radiant Armor|Dominance Ice	Chastise Pauldron	
+Kaja	Roam	20	3000	Boots|Blade Armor|Radiant Armor|Dominance Ice|Chastise Pauldron	Divine Glaive	
+Kalea	Roam	2	280		Radiant Armor	Magic Resist Cloak
+Kalea	Roam	5	800	Magic Resist Cloak	Radiant Armor	Silence Robe
+Kalea	Roam	8	2400	Silence Robe	Blade Armor	
+Kalea	Roam	11	1800	Silence Robe|Blade Armor	Radiant Armor	
+Kalea	Roam	14	3300	Blade Armor|Radiant Armor	Dominance Ice	
+Kalea	Roam	17	2750	Blade Armor|Radiant Armor|Dominance Ice	Chastise Pauldron	
+Kalea	Roam	20	3000	Blade Armor|Radiant Armor|Dominance Ice|Chastise Pauldron	Demon Hunter Sword	
+Karina	Jungle	2	280		Holy Crystal	
+Karina	Jungle	5	800		Holy Crystal	Mystery Codex
+Karina	Jungle	8	2400	Mystery Codex	Divine Glaive	
+Karina	Jungle	11	1800	Divine Glaive	Glowing Wand	Exotic Veil
+Karina	Jungle	14	3300	Divine Glaive|Exotic Veil	Glowing Wand	
+Karina	Jungle	17	2750	Divine Glaive|Glowing Wand	Clock of Destiny	
+Karina	Jungle	20	3000	Divine Glaive|Glowing Wand|Clock of Destiny	Holy Crystal	
+Karrie	Gold	2	280		Corrosion Scythe	Knife
+Karrie	Gold	5	800	Knife	Corrosion Scythe	Swift Crossbow
+Karrie	Gold	8	2400	Swift Crossbow	Sea Halberd	
+Karrie	Gold	11	1800	Swift Crossbow|Sea Halberd	Demon Hunter Sword	Regular Spear
+Karrie	Gold	14	3300	Swift Crossbow|Sea Halberd|Regular Spear	Demon Hunter Sword	
+Karrie	Gold	17	2750	Swift Crossbow|Sea Halberd|Demon Hunter Sword	Corrosion Scythe	
+Karrie	Gold	20	3000	Sea Halberd|Demon Hunter Sword|Corrosion Scythe	Golden Staff	
+Khaleed	Exp	2	280		Tough Boots	Boots
+Khaleed	Exp	5	800	Boots	Malefic Roar	Dagger
+Khaleed	Exp	8	2400	Boots|Dagger	Malefic Roar	
+Khaleed	Exp	11	1800	Boots|Malefic Roar	Sea Halberd	Legion Sword
+Khaleed	Exp	14	3300	Boots|Malefic Roar|Legion Sword	Sea Halberd	
+Khaleed	Exp	17	2750	Boots|Malefic Roar|Sea Halberd	Radiant Armor	
+Khaleed	Exp	20	3000	Boots|Malefic Roar|Sea Halberd|Radiant Armor	Demon Hunter Sword	
+Khaleed	Roam	2	280		Antique Cuirass	Leather Jerkin
+Khaleed	Roam	5	800	Leather Jerkin	Antique Cuirass	Ares Belt
+Khaleed	Roam	8	2400	Leather Jerkin|Ares Belt	Malefic Roar	
+Khaleed	Roam	11	1800	Leather Jerkin|Ares Belt|Malefic Roar	Sea Halberd	Legion Sword
+Khaleed	Roam	14	3300	Leather Jerkin|Ares Belt|Malefic Roar|Legion Sword	Sea Halberd	
+Khaleed	Roam	17	2750	Leather Jerkin|Ares Belt|Malefic Roar|Sea Halberd	Blade Armor	
+Khaleed	Roam	20	3000	Ares Belt|Malefic Roar|Sea Halberd|Blade Armor	Demon Hunter Sword	
+Khufra	Roam	2	280		Antique Cuirass	Leather Jerkin
+Khufra	Roam	5	800	Leather Jerkin	Chastise Pauldron	Ares Belt
+Khufra	Roam	8	2400	Leather Jerkin|Ares Belt	Blade Armor	
+Khufra	Roam	11	1800	Ares Belt|Blade Armor	Chastise Pauldron	
+Khufra	Roam	14	3300	Blade Armor|Chastise Pauldron	Valkyrie's Shield	
+Khufra	Roam	17	2750	Blade Armor|Chastise Pauldron|Valkyrie's Shield	Malefic Roar	
+Khufra	Roam	20	3000	Blade Armor|Chastise Pauldron|Valkyrie's Shield|Malefic Roar	Radiant Armor	
+Kimmy	Gold	2	280		Feather of Heaven	Knife
+Kimmy	Gold	5	800	Knife	Feather of Heaven	Swift Crossbow
+Kimmy	Gold	8	2400	Swift Crossbow	Blood Wings	
+Kimmy	Gold	11	1800	Swift Crossbow|Blood Wings	Feather of Heaven	
+Kimmy	Gold	14	3300	Blood Wings|Feather of Heaven	Glowing Wand	
+Kimmy	Gold	17	2750	Blood Wings|Feather of Heaven|Glowing Wand	Divine Glaive	
+Kimmy	Gold	20	3000	Blood Wings|Feather of Heaven|Glowing Wand|Divine Glaive	Holy Crystal	
+Kimmy	Mid	2	280		Feather of Heaven	Knife
+Kimmy	Mid	5	800	Knife	Feather of Heaven	Swift Crossbow
+Kimmy	Mid	8	2400	Swift Crossbow	Ice Queen Wand	
+Kimmy	Mid	11	1800	Swift Crossbow|Ice Queen Wand	Feather of Heaven	
+Kimmy	Mid	14	3300	Ice Queen Wand|Feather of Heaven	Glowing Wand	
+Kimmy	Mid	17	2750	Ice Queen Wand|Feather of Heaven|Glowing Wand	Divine Glaive	
+Kimmy	Mid	20	3000	Ice Queen Wand|Feather of Heaven|Glowing Wand|Divine Glaive	Wishing Lantern	
+Lancelot	Jungle	2	280		Hunter Strike	Dagger
+Lancelot	Jungle	5	800	Dagger	Blade of Despair	Legion Sword
+Lancelot	Jungle	8	2400	Legion Sword	Malefic Roar	
+Lancelot	Jungle	11	1800	Malefic Roar	Sea Halberd	Legion Sword
+Lancelot	Jungle	14	3300	Malefic Roar|Legion Sword	Sea Halberd	
+Lancelot	Jungle	17	2750	Malefic Roar|Sea Halberd	Hunter Strike	
+Lancelot	Jungle	20	3000	Malefic Roar|Sea Halberd|Hunter Strike	War Axe	
+Lapu-Lapu	Exp	2	280		Tough Boots	Boots
+Lapu-Lapu	Exp	5	800	Boots	Hunter Strike	Iron Hunting Bow
+Lapu-Lapu	Exp	8	2400	Boots|Iron Hunting Bow	Sea Halberd	
+Lapu-Lapu	Exp	11	1800	Boots|Iron Hunting Bow|Sea Halberd	Hunter Strike	
+Lapu-Lapu	Exp	14	3300	Boots|Sea Halberd|Hunter Strike	Chastise Pauldron	
+Lapu-Lapu	Exp	17	2750	Boots|Sea Halberd|Hunter Strike|Chastise Pauldron	Malefic Roar	
+Lapu-Lapu	Exp	20	3000	Boots|Sea Halberd|Hunter Strike|Chastise Pauldron|Malefic Roar	Demon Hunter Sword	
+Layla	Gold	2	280		Sea Halberd	Knife
+Layla	Gold	5	800	Knife	Sea Halberd	Regular Spear
+Layla	Gold	8	2400	Regular Spear	Sea Halberd	
+Layla	Gold	11	1800	Sea Halberd	Malefic Roar	Legion Sword
+Layla	Gold	14	3300	Sea Halberd|Legion Sword	Malefic Roar	
+Layla	Gold	17	2750	Sea Halberd|Malefic Roar	Windtalker	
+Layla	Gold	20	3000	Sea Halberd|Malefic Roar|Windtalker	Demon Hunter Sword	
+Leomord	Jungle	2	280		Tough Boots	Boots
+Leomord	Jungle	5	800	Boots	Sea Halberd	Regular Spear
+Leomord	Jungle	8	2400	Boots|Regular Spear	Malefic Roar	
+Leomord	Jungle	11	1800	Boots|Regular Spear|Malefic Roar	Sea Halberd	
+Leomord	Jungle	14	3300	Boots|Malefic Roar|Sea Halberd	War Axe	
+Leomord	Jungle	17	2750	Boots|Malefic Roar|Sea Halberd|War Axe	Demon Hunter Sword	
+Leomord	Jungle	20	3000	Boots|Malefic Roar|Sea Halberd|War Axe|Demon Hunter Sword	Blade Armor	
+Lesley	Gold	2	280		Sea Halberd	Knife
+Lesley	Gold	5	800	Knife	Sea Halberd	Regular Spear
+Lesley	Gold	8	2400	Regular Spear	Sea Halberd	
+Lesley	Gold	11	1800	Sea Halberd	Tough Boots	
+Lesley	Gold	14	3300	Sea Halberd|Tough Boots	Malefic Gun	
+Lesley	Gold	17	2750	Sea Halberd|Tough Boots|Malefic Gun	Demon Hunter Sword	
+Lesley	Gold	20	3000	Sea Halberd|Tough Boots|Malefic Gun|Demon Hunter Sword	Berserker's Fury	
+Ling	Jungle	2	280		Tough Boots	Boots
+Ling	Jungle	5	800	Boots	Berserker's Fury	Javelin
+Ling	Jungle	8	2400	Boots|Javelin	Malefic Roar	
+Ling	Jungle	11	1800	Boots|Javelin|Malefic Roar	Sea Halberd	Legion Sword
+Ling	Jungle	14	3300	Boots|Javelin|Malefic Roar|Legion Sword	Demon Hunter Sword	
+Ling	Jungle	17	2750	Boots|Javelin|Malefic Roar|Legion Sword|Demon Hunter Sword	Sea Halberd	
+Ling	Jungle	20	3000	Boots|Javelin|Malefic Roar|Demon Hunter Sword|Sea Halberd	Corrosion Scythe	
+Lolita	Roam	2	280		Radiant Armor	Magic Resist Cloak
+Lolita	Roam	5	800	Magic Resist Cloak	Dominance Ice	Black Ice Shield
+Lolita	Roam	8	2400	Black Ice Shield	Dominance Ice	
+Lolita	Roam	11	1800	Dominance Ice	Radiant Armor	Silence Robe
+Lolita	Roam	14	3300	Dominance Ice|Silence Robe	Blade Armor	
+Lolita	Roam	17	2750	Dominance Ice|Silence Robe|Blade Armor	Radiant Armor	
+Lolita	Roam	20	3000	Dominance Ice|Blade Armor|Radiant Armor	Chastise Pauldron	
+Lukas	Exp	2	280		Hunter Strike	Dagger
+Lukas	Exp	5	800	Dagger	Sea Halberd	Legion Sword
+Lukas	Exp	8	2400	Legion Sword	Malefic Roar	
+Lukas	Exp	11	1800	Malefic Roar	Sea Halberd	Legion Sword
+Lukas	Exp	14	3300	Malefic Roar|Legion Sword	Sea Halberd	
+Lukas	Exp	17	2750	Malefic Roar|Sea Halberd	Hunter Strike	
+Lukas	Exp	20	3000	Malefic Roar|Sea Halberd|Hunter Strike	Demon Hunter Sword	
+Lukas	Jungle	2	280		Tough Boots	Boots
+Lukas	Jungle	5	800	Boots	Sea Halberd	Regular Spear
+Lukas	Jungle	8	2400	Boots|Regular Spear	Malefic Roar	
+Lukas	Jungle	11	1800	Boots|Regular Spear|Malefic Roar	Sea Halberd	
+Lukas	Jungle	14	3300	Boots|Malefic Roar|Sea Halberd	Hunter Strike	
+Lukas	Jungle	17	2750	Boots|Malefic Roar|Sea Halberd|Hunter Strike	War Axe	
+Lukas	Jungle	20	3000	Boots|Malefic Roar|Sea Halberd|Hunter Strike|War Axe	Demon Hunter Sword	
+Lunox	Mid	2	280		Holy Crystal	
+Lunox	Mid	5	800		Glowing Wand	Exotic Veil
+Lunox	Mid	8	2400	Exotic Veil	Divine Glaive	
+Lunox	Mid	11	1800	Exotic Veil|Divine Glaive	Glowing Wand	
+Lunox	Mid	14	3300	Divine Glaive|Glowing Wand	Genius Wand	
+Lunox	Mid	17	2750	Divine Glaive|Glowing Wand|Genius Wand	Wishing Lantern	
+Lunox	Mid	20	3000	Divine Glaive|Glowing Wand|Genius Wand|Wishing Lantern	Blade Armor	
+Luo Yi	Mid	2	280		Glowing Wand	
+Luo Yi	Mid	5	800		Glowing Wand	Exotic Veil
+Luo Yi	Mid	8	2400	Exotic Veil	Glowing Wand	
+Luo Yi	Mid	11	1800	Glowing Wand	Tough Boots	
+Luo Yi	Mid	14	3300	Glowing Wand|Tough Boots	Divine Glaive	
+Luo Yi	Mid	17	2750	Glowing Wand|Tough Boots|Divine Glaive	Blade Armor	
+Luo Yi	Mid	20	3000	Glowing Wand|Tough Boots|Divine Glaive|Blade Armor	Genius Wand	
+Lylia	Mid	2	280		Glowing Wand	
+Lylia	Mid	5	800		Glowing Wand	Exotic Veil
+Lylia	Mid	8	2400	Exotic Veil	Divine Glaive	
+Lylia	Mid	11	1800	Exotic Veil|Divine Glaive	Glowing Wand	
+Lylia	Mid	14	3300	Divine Glaive|Glowing Wand	Wishing Lantern	
+Lylia	Mid	17	2750	Divine Glaive|Glowing Wand|Wishing Lantern	Ice Queen Wand	
+Lylia	Mid	20	3000	Divine Glaive|Glowing Wand|Wishing Lantern|Ice Queen Wand	Enchanted Talisman	
+Marcel	Roam	2	280		Tough Boots	Boots
+Marcel	Roam	5	800	Boots	Dominance Ice	Black Ice Shield
+Marcel	Roam	8	2400	Boots|Black Ice Shield	Dominance Ice	
+Marcel	Roam	11	1800	Boots|Dominance Ice	Blade Armor	Steel Legplates
+Marcel	Roam	14	3300	Boots|Dominance Ice|Steel Legplates	Blade Armor	
+Marcel	Roam	17	2750	Boots|Dominance Ice|Blade Armor	Radiant Armor	
+Marcel	Roam	20	3000	Boots|Dominance Ice|Blade Armor|Radiant Armor	Chastise Pauldron	
+Martis	Exp	2	280		Sea Halberd	Knife
+Martis	Exp	5	800	Knife	Sea Halberd	Regular Spear
+Martis	Exp	8	2400	Regular Spear	Sea Halberd	
+Martis	Exp	11	1800	Sea Halberd	Malefic Roar	Legion Sword
+Martis	Exp	14	3300	Sea Halberd|Legion Sword	Malefic Roar	
+Martis	Exp	17	2750	Sea Halberd|Malefic Roar	Blade Armor	
+Martis	Exp	20	3000	Sea Halberd|Malefic Roar|Blade Armor	War Axe	
+Martis	Jungle	2	280		Sea Halberd	Knife
+Martis	Jungle	5	800	Knife	Sea Halberd	Regular Spear
+Martis	Jungle	8	2400	Regular Spear	Sea Halberd	
+Martis	Jungle	11	1800	Sea Halberd	Malefic Roar	Legion Sword
+Martis	Jungle	14	3300	Sea Halberd|Legion Sword	Malefic Roar	
+Martis	Jungle	17	2750	Sea Halberd|Malefic Roar	Blade Armor	
+Martis	Jungle	20	3000	Sea Halberd|Malefic Roar|Blade Armor	War Axe	
+Masha	Exp	2	280		Blade Armor	Leather Jerkin
+Masha	Exp	5	800	Leather Jerkin	Blade Armor	Steel Legplates
+Masha	Exp	8	2400	Steel Legplates	Malefic Roar	
+Masha	Exp	11	1800	Steel Legplates|Malefic Roar	Blade Armor	
+Masha	Exp	14	3300	Malefic Roar|Blade Armor	Radiant Armor	
+Masha	Exp	17	2750	Malefic Roar|Blade Armor|Radiant Armor	Thunder Belt	
+Masha	Exp	20	3000	Malefic Roar|Blade Armor|Radiant Armor|Thunder Belt	Chastise Pauldron	
+Mathilda	Roam	2	280		Blade Armor	Leather Jerkin
+Mathilda	Roam	5	800	Leather Jerkin	Blade Armor	Steel Legplates
+Mathilda	Roam	8	2400	Steel Legplates	Blade Armor	
+Mathilda	Roam	11	1800	Blade Armor	Tough Boots	
+Mathilda	Roam	14	3300	Blade Armor|Tough Boots	Chastise Pauldron	
+Mathilda	Roam	17	2750	Blade Armor|Tough Boots|Chastise Pauldron	Radiant Armor	
+Mathilda	Roam	20	3000	Blade Armor|Tough Boots|Chastise Pauldron|Radiant Armor	Glowing Wand	
+Melissa	Gold	2	280		Tough Boots	Boots
+Melissa	Gold	5	800	Boots	Corrosion Scythe	Regular Spear
+Melissa	Gold	8	2400	Boots|Regular Spear	Malefic Gun	
+Melissa	Gold	11	1800	Boots|Regular Spear|Malefic Gun	Demon Hunter Sword	
+Melissa	Gold	14	3300	Boots|Malefic Gun|Demon Hunter Sword	Corrosion Scythe	
+Melissa	Gold	17	2750	Boots|Malefic Gun|Demon Hunter Sword|Corrosion Scythe	Golden Staff	
+Melissa	Gold	20	3000	Boots|Malefic Gun|Demon Hunter Sword|Corrosion Scythe|Golden Staff	Glowing Wand	
+Minotaur	Roam	2	280		Antique Cuirass	Leather Jerkin
+Minotaur	Roam	5	800	Leather Jerkin	Antique Cuirass	Ares Belt
+Minotaur	Roam	8	2400	Leather Jerkin|Ares Belt	Dominance Ice	
+Minotaur	Roam	11	1800	Ares Belt|Dominance Ice	Chastise Pauldron	
+Minotaur	Roam	14	3300	Dominance Ice|Chastise Pauldron	Radiant Armor	
+Minotaur	Roam	17	2750	Dominance Ice|Chastise Pauldron|Radiant Armor	Blade Armor	
+Minotaur	Roam	20	3000	Dominance Ice|Chastise Pauldron|Radiant Armor|Blade Armor	Demon Hunter Sword	
+Minsitthar	Exp	2	280		Corrosion Scythe	Knife
+Minsitthar	Exp	5	800	Knife	Corrosion Scythe	Swift Crossbow
+Minsitthar	Exp	8	2400	Swift Crossbow	Malefic Roar	
+Minsitthar	Exp	11	1800	Swift Crossbow|Malefic Roar	Sea Halberd	Legion Sword
+Minsitthar	Exp	14	3300	Swift Crossbow|Malefic Roar|Legion Sword	Sea Halberd	
+Minsitthar	Exp	17	2750	Swift Crossbow|Malefic Roar|Sea Halberd	Demon Hunter Sword	
+Minsitthar	Exp	20	3000	Swift Crossbow|Malefic Roar|Sea Halberd|Demon Hunter Sword	Corrosion Scythe	
+Miya	Gold	2	280		Berserker's Fury	Dagger
+Miya	Gold	5	800	Dagger	Berserker's Fury	Legion Sword
+Miya	Gold	8	2400	Legion Sword	Malefic Gun	
+Miya	Gold	11	1800	Legion Sword|Malefic Gun	Berserker's Fury	
+Miya	Gold	14	3300	Malefic Gun|Berserker's Fury	Demon Hunter Sword	
+Miya	Gold	17	2750	Malefic Gun|Berserker's Fury|Demon Hunter Sword	Corrosion Scythe	
+Miya	Gold	20	3000	Malefic Gun|Berserker's Fury|Demon Hunter Sword|Corrosion Scythe	Wind of Nature	
+Moskov	Gold	2	280		Corrosion Scythe	Knife
+Moskov	Gold	5	800	Knife	Corrosion Scythe	Swift Crossbow
+Moskov	Gold	8	2400	Swift Crossbow	Demon Hunter Sword	
+Moskov	Gold	11	1800	Swift Crossbow|Demon Hunter Sword	Corrosion Scythe	
+Moskov	Gold	14	3300	Demon Hunter Sword|Corrosion Scythe	Golden Staff	
+Moskov	Gold	17	2750	Demon Hunter Sword|Corrosion Scythe|Golden Staff	Sea Halberd	
+Moskov	Gold	20	3000	Demon Hunter Sword|Corrosion Scythe|Golden Staff|Sea Halberd	Malefic Roar	
+Nana	Mid	2	280		Lightning Truncheon	Power Crystal
+Nana	Mid	5	800	Power Crystal	Lightning Truncheon	Book of Sages
+Nana	Mid	8	2400	Power Crystal|Book of Sages	Divine Glaive	
+Nana	Mid	11	1800	Power Crystal|Book of Sages|Divine Glaive	Glowing Wand	Exotic Veil
+Nana	Mid	14	3300	Power Crystal|Book of Sages|Divine Glaive|Exotic Veil	Glowing Wand	
+Nana	Mid	17	2750	Power Crystal|Book of Sages|Divine Glaive|Glowing Wand	Wishing Lantern	
+Nana	Mid	20	3000	Divine Glaive|Glowing Wand|Wishing Lantern	Genius Wand	
+Natalia	Jungle	2	280		Sea Halberd	Knife
+Natalia	Jungle	5	800	Knife	Sea Halberd	Regular Spear
+Natalia	Jungle	8	2400	Regular Spear	Sea Halberd	
+Natalia	Jungle	11	1800	Sea Halberd	Malefic Roar	Legion Sword
+Natalia	Jungle	14	3300	Sea Halberd|Legion Sword	Blade of the Heptaseas	
+Natalia	Jungle	17	2750	Sea Halberd|Legion Sword|Blade of the Heptaseas	Malefic Roar	
+Natalia	Jungle	20	3000	Sea Halberd|Blade of the Heptaseas|Malefic Roar	Demon Hunter Sword	
+Natalia	Roam	2	280		Sea Halberd	Knife
+Natalia	Roam	5	800	Knife	Sea Halberd	Regular Spear
+Natalia	Roam	8	2400	Regular Spear	Sea Halberd	
+Natalia	Roam	11	1800	Sea Halberd	Malefic Roar	Legion Sword
+Natalia	Roam	14	3300	Sea Halberd|Legion Sword	Blade of the Heptaseas	
+Natalia	Roam	17	2750	Sea Halberd|Legion Sword|Blade of the Heptaseas	Malefic Roar	
+Natalia	Roam	20	3000	Sea Halberd|Blade of the Heptaseas|Malefic Roar	Demon Hunter Sword	
+Natan	Gold	2	280		Glowing Wand	
+Natan	Gold	5	800		Glowing Wand	Exotic Veil
+Natan	Gold	8	2400	Exotic Veil	Glowing Wand	
+Natan	Gold	11	1800	Glowing Wand	Divine Glaive	Magic Wand
+Natan	Gold	14	3300	Glowing Wand|Magic Wand	Feather of Heaven	
+Natan	Gold	17	2750	Glowing Wand|Magic Wand|Feather of Heaven	Concentrated Energy	
+Natan	Gold	20	3000	Glowing Wand|Feather of Heaven|Concentrated Energy	Divine Glaive	
+Nolan	Jungle	2	280		Tough Boots	Boots
+Nolan	Jungle	5	800	Boots	Blade of the Heptaseas	Ogre Tomahawk
+Nolan	Jungle	8	2400	Boots|Ogre Tomahawk	Malefic Roar	
+Nolan	Jungle	11	1800	Boots|Ogre Tomahawk|Malefic Roar	Blade of the Heptaseas	
+Nolan	Jungle	14	3300	Boots|Malefic Roar|Blade of the Heptaseas	Hunter Strike	
+Nolan	Jungle	17	2750	Boots|Malefic Roar|Blade of the Heptaseas|Hunter Strike	Sea Halberd	
+Nolan	Jungle	20	3000	Boots|Malefic Roar|Blade of the Heptaseas|Hunter Strike|Sea Halberd	Demon Hunter Sword	
+Novaria	Mid	2	280		Glowing Wand	
+Novaria	Mid	5	800		Glowing Wand	Exotic Veil
+Novaria	Mid	8	2400	Exotic Veil	Glowing Wand	
+Novaria	Mid	11	1800	Glowing Wand	Divine Glaive	Magic Wand
+Novaria	Mid	14	3300	Glowing Wand|Magic Wand	Divine Glaive	
+Novaria	Mid	17	2750	Glowing Wand|Divine Glaive	Lightning Truncheon	
+Novaria	Mid	20	3000	Glowing Wand|Divine Glaive|Lightning Truncheon	Holy Crystal	
+Obsidia	Gold	2	280		Sea Halberd	Knife
+Obsidia	Gold	5	800	Knife	Sea Halberd	Regular Spear
+Obsidia	Gold	8	2400	Regular Spear	Malefic Roar	
+Obsidia	Gold	11	1800	Regular Spear|Malefic Roar	Sea Halberd	
+Obsidia	Gold	14	3300	Malefic Roar|Sea Halberd	Demon Hunter Sword	
+Obsidia	Gold	17	2750	Malefic Roar|Sea Halberd|Demon Hunter Sword	Corrosion Scythe	
+Obsidia	Gold	20	3000	Malefic Roar|Sea Halberd|Demon Hunter Sword|Corrosion Scythe	Windtalker	
+Odette	Mid	2	280		Glowing Wand	
+Odette	Mid	5	800		Glowing Wand	Exotic Veil
+Odette	Mid	8	2400	Exotic Veil	Glowing Wand	
+Odette	Mid	11	1800	Glowing Wand	Divine Glaive	Magic Wand
+Odette	Mid	14	3300	Glowing Wand|Magic Wand	Divine Glaive	
+Odette	Mid	17	2750	Glowing Wand|Divine Glaive	Genius Wand	
+Odette	Mid	20	3000	Glowing Wand|Divine Glaive|Genius Wand	Wishing Lantern	
+Paquito	Exp	2	280		Sea Halberd	Knife
+Paquito	Exp	5	800	Knife	Sea Halberd	Regular Spear
+Paquito	Exp	8	2400	Regular Spear	Malefic Roar	
+Paquito	Exp	11	1800	Regular Spear|Malefic Roar	Sea Halberd	
+Paquito	Exp	14	3300	Malefic Roar|Sea Halberd	Hunter Strike	
+Paquito	Exp	17	2750	Malefic Roar|Sea Halberd|Hunter Strike	Demon Hunter Sword	
+Paquito	Exp	20	3000	Malefic Roar|Sea Halberd|Hunter Strike|Demon Hunter Sword	Corrosion Scythe	
+Paquito	Jungle	2	280		Sea Halberd	Knife
+Paquito	Jungle	5	800	Knife	Sea Halberd	Regular Spear
+Paquito	Jungle	8	2400	Regular Spear	Malefic Roar	
+Paquito	Jungle	11	1800	Regular Spear|Malefic Roar	Sea Halberd	
+Paquito	Jungle	14	3300	Malefic Roar|Sea Halberd	Blade of the Heptaseas	
+Paquito	Jungle	17	2750	Malefic Roar|Sea Halberd|Blade of the Heptaseas	Hunter Strike	
+Paquito	Jungle	20	3000	Malefic Roar|Sea Halberd|Blade of the Heptaseas|Hunter Strike	Demon Hunter Sword	
+Pharsa	Mid	2	280		Glowing Wand	
+Pharsa	Mid	5	800		Glowing Wand	Exotic Veil
+Pharsa	Mid	8	2400	Exotic Veil	Glowing Wand	
+Pharsa	Mid	11	1800	Glowing Wand	Lightning Truncheon	Magic Wand
+Pharsa	Mid	14	3300	Glowing Wand|Magic Wand	Divine Glaive	
+Pharsa	Mid	17	2750	Glowing Wand|Divine Glaive	Lightning Truncheon	
+Pharsa	Mid	20	3000	Glowing Wand|Divine Glaive|Lightning Truncheon	Blade Armor	
+Phoveus	Exp	2	280		Antique Cuirass	Leather Jerkin
+Phoveus	Exp	5	800	Leather Jerkin	Blade Armor	Steel Legplates
+Phoveus	Exp	8	2400	Steel Legplates	Tough Boots	
+Phoveus	Exp	11	1800	Steel Legplates|Tough Boots	Blade Armor	
+Phoveus	Exp	14	3300	Tough Boots|Blade Armor	War Axe	
+Phoveus	Exp	17	2750	Tough Boots|Blade Armor|War Axe	Valkyrie's Shield	
+Phoveus	Exp	20	3000	Tough Boots|Blade Armor|War Axe|Valkyrie's Shield	Demon Hunter Sword	
+Popol and Kupa	Gold	2	280		Tough Boots	Boots
+Popol and Kupa	Gold	5	800	Boots	Valkyrie's Shield	Vitality Crystal
+Popol and Kupa	Gold	8	2400	Boots|Vitality Crystal	Malefic Roar	
+Popol and Kupa	Gold	11	1800	Boots|Vitality Crystal|Malefic Roar	Sea Halberd	Legion Sword
+Popol and Kupa	Gold	14	3300	Boots|Vitality Crystal|Malefic Roar|Legion Sword	Demon Hunter Sword	
+Popol and Kupa	Gold	17	2750	Boots|Vitality Crystal|Malefic Roar|Legion Sword|Demon Hunter Sword	Sea Halberd	
+Popol and Kupa	Gold	20	3000	Boots|Vitality Crystal|Malefic Roar|Demon Hunter Sword|Sea Halberd	Golden Staff	
+Popol and Kupa	Jungle	2	280		Sea Halberd	Knife
+Popol and Kupa	Jungle	5	800	Knife	Sea Halberd	Regular Spear
+Popol and Kupa	Jungle	8	2400	Regular Spear	Malefic Roar	
+Popol and Kupa	Jungle	11	1800	Regular Spear|Malefic Roar	Sea Halberd	
+Popol and Kupa	Jungle	14	3300	Malefic Roar|Sea Halberd	Demon Hunter Sword	
+Popol and Kupa	Jungle	17	2750	Malefic Roar|Sea Halberd|Demon Hunter Sword	Corrosion Scythe	
+Popol and Kupa	Jungle	20	3000	Malefic Roar|Sea Halberd|Demon Hunter Sword|Corrosion Scythe	Golden Staff	
+Rafaela	Roam	2	280		Valkyrie's Shield	Magic Resist Cloak
+Rafaela	Roam	5	800	Magic Resist Cloak	Valkyrie's Shield	Silence Robe
+Rafaela	Roam	8	2400	Silence Robe	Valkyrie's Shield	
+Rafaela	Roam	11	1800	Valkyrie's Shield	Tough Boots	
+Rafaela	Roam	14	3300	Valkyrie's Shield|Tough Boots	Glowing Wand	
+Rafaela	Roam	17	2750	Valkyrie's Shield|Tough Boots|Glowing Wand	Blade Armor	
+Rafaela	Roam	20	3000	Valkyrie's Shield|Tough Boots|Glowing Wand|Blade Armor	Radiant Armor	
+Roger	Jungle	2	280		Rose Gold Meteor	Knife
+Roger	Jungle	5	800	Knife	Rose Gold Meteor	Vampire Mallet
+Roger	Jungle	8	2400	Knife|Vampire Mallet	Malefic Roar	
+Roger	Jungle	11	1800	Knife|Vampire Mallet|Malefic Roar	Sea Halberd	
+Roger	Jungle	14	3300	Vampire Mallet|Malefic Roar|Sea Halberd	Windtalker	
+Roger	Jungle	17	2750	Vampire Mallet|Malefic Roar|Sea Halberd|Windtalker	Valkyrie's Shield	
+Roger	Jungle	20	3000	Vampire Mallet|Malefic Roar|Sea Halberd|Windtalker|Valkyrie's Shield	Demon Hunter Sword	
+Ruby	Exp	2	280		Tough Boots	Boots
+Ruby	Exp	5	800	Boots	Valkyrie's Shield	Vitality Crystal
+Ruby	Exp	8	2400	Boots|Vitality Crystal	Malefic Roar	
+Ruby	Exp	11	1800	Boots|Vitality Crystal|Malefic Roar	Valkyrie's Shield	Silence Robe
+Ruby	Exp	14	3300	Boots|Malefic Roar|Silence Robe	Demon Hunter Sword	
+Ruby	Exp	17	2750	Boots|Malefic Roar|Silence Robe|Demon Hunter Sword	Corrosion Scythe	
+Ruby	Exp	20	3000	Boots|Malefic Roar|Silence Robe|Demon Hunter Sword|Corrosion Scythe	Golden Staff	
+Saber	Jungle	2	280		Tough Boots	Boots
+Saber	Jungle	5	800	Boots	Blade of Despair	Dagger
+Saber	Jungle	8	2400	Boots|Dagger	Blade of Despair	Legion Sword
+Saber	Jungle	11	1800	Boots|Legion Sword	Sea Halberd	
+Saber	Jungle	14	3300	Boots|Sea Halberd	Malefic Roar	
+Saber	Jungle	17	2750	Boots|Sea Halberd|Malefic Roar	Demon Hunter Sword	
+Saber	Jungle	20	3000	Boots|Sea Halberd|Malefic Roar|Demon Hunter Sword	Hunter Strike	
+Saber	Roam	2	280		Blade of Despair	Dagger
+Saber	Roam	5	800	Dagger	Blade of Despair	Legion Sword
+Saber	Roam	8	2400	Legion Sword	Hunter Strike	
+Saber	Roam	11	1800	Legion Sword|Hunter Strike	Sea Halberd	
+Saber	Roam	14	3300	Hunter Strike|Sea Halberd	Malefic Roar	
+Saber	Roam	17	2750	Hunter Strike|Sea Halberd|Malefic Roar	Demon Hunter Sword	
+Saber	Roam	20	3000	Hunter Strike|Sea Halberd|Malefic Roar|Demon Hunter Sword	Corrosion Scythe	
+Selena	Mid	2	280		Lightning Truncheon	Power Crystal
+Selena	Mid	5	800	Power Crystal	Lightning Truncheon	Book of Sages
+Selena	Mid	8	2400	Power Crystal|Book of Sages	Divine Glaive	
+Selena	Mid	11	1800	Power Crystal|Book of Sages|Divine Glaive	Glowing Wand	Exotic Veil
+Selena	Mid	14	3300	Power Crystal|Book of Sages|Divine Glaive|Exotic Veil	Glowing Wand	
+Selena	Mid	17	2750	Power Crystal|Book of Sages|Divine Glaive|Glowing Wand	Wishing Lantern	
+Selena	Mid	20	3000	Divine Glaive|Glowing Wand|Wishing Lantern	Lightning Truncheon	
+Silvanna	Exp	2	280		Feather of Heaven	Knife
+Silvanna	Exp	5	800	Knife	Feather of Heaven	Swift Crossbow
+Silvanna	Exp	8	2400	Swift Crossbow	Genius Wand	
+Silvanna	Exp	11	1800	Swift Crossbow|Genius Wand	Glowing Wand	Exotic Veil
+Silvanna	Exp	14	3300	Swift Crossbow|Genius Wand|Exotic Veil	Glowing Wand	
+Silvanna	Exp	17	2750	Swift Crossbow|Genius Wand|Glowing Wand	Divine Glaive	
+Silvanna	Exp	20	3000	Swift Crossbow|Genius Wand|Glowing Wand|Divine Glaive	Blade Armor	
+Sora	Exp	2	280		Tough Boots	Boots
+Sora	Exp	5	800	Boots	Malefic Roar	Dagger
+Sora	Exp	8	2400	Boots|Dagger	Malefic Roar	
+Sora	Exp	11	1800	Boots|Malefic Roar	Sea Halberd	Legion Sword
+Sora	Exp	14	3300	Boots|Malefic Roar|Legion Sword	Sea Halberd	
+Sora	Exp	17	2750	Boots|Malefic Roar|Sea Halberd	War Axe	
+Sora	Exp	20	3000	Boots|Malefic Roar|Sea Halberd|War Axe	Oracle	
+Sun	Exp	2	280		Sea Halberd	Knife
+Sun	Exp	5	800	Knife	Sea Halberd	Regular Spear
+Sun	Exp	8	2400	Regular Spear	Sea Halberd	
+Sun	Exp	11	1800	Sea Halberd	Malefic Roar	Legion Sword
+Sun	Exp	14	3300	Sea Halberd|Legion Sword	Malefic Roar	
+Sun	Exp	17	2750	Sea Halberd|Malefic Roar	Demon Hunter Sword	
+Sun	Exp	20	3000	Sea Halberd|Malefic Roar|Demon Hunter Sword	Corrosion Scythe	
+Sun	Jungle	2	280		Sea Halberd	Knife
+Sun	Jungle	5	800	Knife	Sea Halberd	Regular Spear
+Sun	Jungle	8	2400	Regular Spear	Sea Halberd	
+Sun	Jungle	11	1800	Sea Halberd	Malefic Roar	Legion Sword
+Sun	Jungle	14	3300	Sea Halberd|Legion Sword	Malefic Roar	
+Sun	Jungle	17	2750	Sea Halberd|Malefic Roar	Corrosion Scythe	
+Sun	Jungle	20	3000	Sea Halberd|Malefic Roar|Corrosion Scythe	Demon Hunter Sword	
+Suyou	Jungle	2	280		Tough Boots	Boots
+Suyou	Jungle	5	800	Boots	Sea Halberd	Regular Spear
+Suyou	Jungle	8	2400	Boots|Regular Spear	Hunter Strike	
+Suyou	Jungle	11	1800	Boots|Regular Spear|Hunter Strike	Sea Halberd	
+Suyou	Jungle	14	3300	Boots|Hunter Strike|Sea Halberd	Demon Hunter Sword	
+Suyou	Jungle	17	2750	Boots|Hunter Strike|Sea Halberd|Demon Hunter Sword	Malefic Roar	
+Suyou	Jungle	20	3000	Boots|Hunter Strike|Sea Halberd|Demon Hunter Sword|Malefic Roar	Golden Staff	
+Terizla	Exp	2	280		Valkyrie's Shield	Magic Resist Cloak
+Terizla	Exp	5	800	Magic Resist Cloak	Valkyrie's Shield	Silence Robe
+Terizla	Exp	8	2400	Silence Robe	Antique Cuirass	
+Terizla	Exp	11	1800	Silence Robe|Antique Cuirass	Dominance Ice	Black Ice Shield
+Terizla	Exp	14	3300	Silence Robe|Antique Cuirass|Black Ice Shield	Dominance Ice	
+Terizla	Exp	17	2750	Silence Robe|Antique Cuirass|Dominance Ice	Malefic Roar	
+Terizla	Exp	20	3000	Silence Robe|Antique Cuirass|Dominance Ice|Malefic Roar	Blade Armor	
+Thamuz	Exp	2	280		Tough Boots	Boots
+Thamuz	Exp	5	800	Boots	Valkyrie's Shield	Vitality Crystal
+Thamuz	Exp	8	2400	Boots|Vitality Crystal	Sea Halberd	
+Thamuz	Exp	11	1800	Boots|Vitality Crystal|Sea Halberd	Valkyrie's Shield	Silence Robe
+Thamuz	Exp	14	3300	Boots|Sea Halberd|Silence Robe	Blade Armor	
+Thamuz	Exp	17	2750	Boots|Sea Halberd|Silence Robe|Blade Armor	Malefic Roar	
+Thamuz	Exp	20	3000	Boots|Sea Halberd|Silence Robe|Blade Armor|Malefic Roar	Demon Hunter Sword	
+Thamuz	Jungle	2	280		Tough Boots	Boots
+Thamuz	Jungle	5	800	Boots	Valkyrie's Shield	Vitality Crystal
+Thamuz	Jungle	8	2400	Boots|Vitality Crystal	Sea Halberd	
+Thamuz	Jungle	11	1800	Boots|Vitality Crystal|Sea Halberd	Valkyrie's Shield	Silence Robe
+Thamuz	Jungle	14	3300	Boots|Sea Halberd|Silence Robe	Malefic Roar	
+Thamuz	Jungle	17	2750	Boots|Sea Halberd|Silence Robe|Malefic Roar	Demon Hunter Sword	
+Thamuz	Jungle	20	3000	Boots|Sea Halberd|Silence Robe|Malefic Roar|Demon Hunter Sword	Corrosion Scythe	
+Tigreal	Roam	2	280		Valkyrie's Shield	Magic Resist Cloak
+Tigreal	Roam	5	800	Magic Resist Cloak	Valkyrie's Shield	Silence Robe
+Tigreal	Roam	8	2400	Silence Robe	Radiant Armor	
+Tigreal	Roam	11	1800	Radiant Armor	Malefic Roar	Legion Sword
+Tigreal	Roam	14	3300	Radiant Armor|Legion Sword	Dominance Ice	
+Tigreal	Roam	17	2750	Radiant Armor|Legion Sword|Dominance Ice	Valkyrie's Shield	
+Tigreal	Roam	20	3000	Radiant Armor|Legion Sword|Dominance Ice|Valkyrie's Shield	Malefic Roar	
+Uranus	Exp	2	280		Valkyrie's Shield	Magic Resist Cloak
+Uranus	Exp	5	800	Magic Resist Cloak	Valkyrie's Shield	Silence Robe
+Uranus	Exp	8	2400	Silence Robe	Chastise Pauldron	
+Uranus	Exp	11	1800	Silence Robe|Chastise Pauldron	Valkyrie's Shield	
+Uranus	Exp	14	3300	Chastise Pauldron|Valkyrie's Shield	Radiant Armor	
+Uranus	Exp	17	2750	Chastise Pauldron|Valkyrie's Shield|Radiant Armor	Blade Armor	
+Uranus	Exp	20	3000	Chastise Pauldron|Valkyrie's Shield|Radiant Armor|Blade Armor	Thunder Belt	
+Vale	Mid	2	280		Glowing Wand	
+Vale	Mid	5	800		Glowing Wand	Exotic Veil
+Vale	Mid	8	2400	Exotic Veil	Glowing Wand	
+Vale	Mid	11	1800	Glowing Wand	Divine Glaive	Magic Wand
+Vale	Mid	14	3300	Glowing Wand|Magic Wand	Divine Glaive	
+Vale	Mid	17	2750	Glowing Wand|Divine Glaive	Genius Wand	
+Vale	Mid	20	3000	Glowing Wand|Divine Glaive|Genius Wand	Lightning Truncheon	
+Valentina	Mid	2	280		Lightning Truncheon	Power Crystal
+Valentina	Mid	5	800	Power Crystal	Lightning Truncheon	Book of Sages
+Valentina	Mid	8	2400	Power Crystal|Book of Sages	Divine Glaive	
+Valentina	Mid	11	1800	Power Crystal|Book of Sages|Divine Glaive	Glowing Wand	Exotic Veil
+Valentina	Mid	14	3300	Power Crystal|Book of Sages|Divine Glaive|Exotic Veil	Glowing Wand	
+Valentina	Mid	17	2750	Power Crystal|Book of Sages|Divine Glaive|Glowing Wand	Lightning Truncheon	
+Valentina	Mid	20	3000	Divine Glaive|Glowing Wand|Lightning Truncheon	Blood Wings	
+Valir	Mid	2	280		Glowing Wand	
+Valir	Mid	5	800		Divine Glaive	Mystery Codex
+Valir	Mid	8	2400	Mystery Codex	Glowing Wand	
+Valir	Mid	11	1800	Glowing Wand	Divine Glaive	Magic Wand
+Valir	Mid	14	3300	Glowing Wand|Magic Wand	Ice Queen Wand	
+Valir	Mid	17	2750	Glowing Wand|Magic Wand|Ice Queen Wand	Divine Glaive	
+Valir	Mid	20	3000	Glowing Wand|Ice Queen Wand|Divine Glaive	Wishing Lantern	
+Vexana	Mid	2	280		Lightning Truncheon	Power Crystal
+Vexana	Mid	5	800	Power Crystal	Lightning Truncheon	Book of Sages
+Vexana	Mid	8	2400	Power Crystal|Book of Sages	Glowing Wand	
+Vexana	Mid	11	1800	Power Crystal|Book of Sages|Glowing Wand	Lightning Truncheon	
+Vexana	Mid	14	3300	Glowing Wand|Lightning Truncheon	Divine Glaive	
+Vexana	Mid	17	2750	Glowing Wand|Lightning Truncheon|Divine Glaive	Blood Wings	
+Vexana	Mid	20	3000	Glowing Wand|Lightning Truncheon|Divine Glaive|Blood Wings	Genius Wand	
+Wanwan	Gold	2	280		Sea Halberd	Knife
+Wanwan	Gold	5	800	Knife	Sea Halberd	Regular Spear
+Wanwan	Gold	8	2400	Regular Spear	Malefic Roar	
+Wanwan	Gold	11	1800	Regular Spear|Malefic Roar	Sea Halberd	
+Wanwan	Gold	14	3300	Malefic Roar|Sea Halberd	Demon Hunter Sword	
+Wanwan	Gold	17	2750	Malefic Roar|Sea Halberd|Demon Hunter Sword	Corrosion Scythe	
+Wanwan	Gold	20	3000	Malefic Roar|Sea Halberd|Demon Hunter Sword|Corrosion Scythe	Golden Staff	
+X.Borg	Exp	2	280		Sea Halberd	Knife
+X.Borg	Exp	5	800	Knife	Sea Halberd	Regular Spear
+X.Borg	Exp	8	2400	Regular Spear	Sea Halberd	
+X.Borg	Exp	11	1800	Sea Halberd	War Axe	Ogre Tomahawk
+X.Borg	Exp	14	3300	Sea Halberd|Ogre Tomahawk	Malefic Roar	
+X.Borg	Exp	17	2750	Sea Halberd|Ogre Tomahawk|Malefic Roar	Radiant Armor	
+X.Borg	Exp	20	3000	Sea Halberd|Ogre Tomahawk|Malefic Roar|Radiant Armor	Blade Armor	
+Xavier	Mid	2	280		Glowing Wand	
+Xavier	Mid	5	800		Glowing Wand	Exotic Veil
+Xavier	Mid	8	2400	Exotic Veil	Glowing Wand	
+Xavier	Mid	11	1800	Glowing Wand	Divine Glaive	Magic Wand
+Xavier	Mid	14	3300	Glowing Wand|Magic Wand	Wishing Lantern	
+Xavier	Mid	17	2750	Glowing Wand|Wishing Lantern	Divine Glaive	
+Xavier	Mid	20	3000	Glowing Wand|Wishing Lantern|Divine Glaive	Radiant Armor	
+Yi Sun-shin	Jungle	2	280		Tough Boots	Boots
+Yi Sun-shin	Jungle	5	800	Boots	Hunter Strike	Iron Hunting Bow
+Yi Sun-shin	Jungle	8	2400	Boots|Iron Hunting Bow	Malefic Roar	
+Yi Sun-shin	Jungle	11	1800	Boots|Iron Hunting Bow|Malefic Roar	Sea Halberd	Legion Sword
+Yi Sun-shin	Jungle	14	3300	Boots|Iron Hunting Bow|Malefic Roar|Legion Sword	Sea Halberd	
+Yi Sun-shin	Jungle	17	2750	Boots|Iron Hunting Bow|Malefic Roar|Sea Halberd	Demon Hunter Sword	
+Yi Sun-shin	Jungle	20	3000	Boots|Iron Hunting Bow|Malefic Roar|Sea Halberd|Demon Hunter Sword	Corrosion Scythe	
+Yin	Exp	2	280		Tough Boots	Boots
+Yin	Exp	5	800	Boots	Sea Halberd	Regular Spear
+Yin	Exp	8	2400	Boots|Regular Spear	Malefic Roar	
+Yin	Exp	11	1800	Boots|Regular Spear|Malefic Roar	Sea Halberd	
+Yin	Exp	14	3300	Boots|Malefic Roar|Sea Halberd	Blade of the Heptaseas	
+Yin	Exp	17	2750	Boots|Malefic Roar|Sea Halberd|Blade of the Heptaseas	Hunter Strike	
+Yin	Exp	20	3000	Boots|Malefic Roar|Sea Halberd|Blade of the Heptaseas|Hunter Strike	Demon Hunter Sword	
+Yin	Jungle	2	280		Sea Halberd	Knife
+Yin	Jungle	5	800	Knife	Sea Halberd	Regular Spear
+Yin	Jungle	8	2400	Regular Spear	Malefic Roar	
+Yin	Jungle	11	1800	Regular Spear|Malefic Roar	Sea Halberd	
+Yin	Jungle	14	3300	Malefic Roar|Sea Halberd	Blade of the Heptaseas	
+Yin	Jungle	17	2750	Malefic Roar|Sea Halberd|Blade of the Heptaseas	Hunter Strike	
+Yin	Jungle	20	3000	Malefic Roar|Sea Halberd|Blade of the Heptaseas|Hunter Strike	Demon Hunter Sword	
+Yu Zhong	Exp	2	280		Hunter Strike	Dagger
+Yu Zhong	Exp	5	800	Dagger	Hunter Strike	Fury Hammer
+Yu Zhong	Exp	8	2400	Fury Hammer	Malefic Roar	
+Yu Zhong	Exp	11	1800	Fury Hammer|Malefic Roar	Hunter Strike	
+Yu Zhong	Exp	14	3300	Malefic Roar|Hunter Strike	War Axe	
+Yu Zhong	Exp	17	2750	Malefic Roar|Hunter Strike|War Axe	Sea Halberd	
+Yu Zhong	Exp	20	3000	Malefic Roar|Hunter Strike|War Axe|Sea Halberd	Demon Hunter Sword	
+Yve	Mid	2	280		Ice Queen Wand	
+Yve	Mid	5	800		Ice Queen Wand	Exotic Veil
+Yve	Mid	8	2400	Exotic Veil	Glowing Wand	
+Yve	Mid	11	1800	Glowing Wand	Wishing Lantern	Magic Wand
+Yve	Mid	14	3300	Glowing Wand|Magic Wand	Ice Queen Wand	
+Yve	Mid	17	2750	Glowing Wand|Magic Wand|Ice Queen Wand	Wishing Lantern	
+Yve	Mid	20	3000	Glowing Wand|Ice Queen Wand|Wishing Lantern	Divine Glaive	
+Zetian	Mid	2	280		Lightning Truncheon	Power Crystal
+Zetian	Mid	5	800	Power Crystal	Lightning Truncheon	Book of Sages
+Zetian	Mid	8	2400	Power Crystal|Book of Sages	Divine Glaive	
+Zetian	Mid	11	1800	Power Crystal|Book of Sages|Divine Glaive	Glowing Wand	Exotic Veil
+Zetian	Mid	14	3300	Power Crystal|Book of Sages|Divine Glaive|Exotic Veil	Glowing Wand	
+Zetian	Mid	17	2750	Power Crystal|Book of Sages|Divine Glaive|Glowing Wand	Lightning Truncheon	
+Zetian	Mid	20	3000	Divine Glaive|Glowing Wand|Lightning Truncheon	Genius Wand	
+Zhask	Mid	2	280		Holy Crystal	
+Zhask	Mid	5	800		Divine Glaive	Mystery Codex
+Zhask	Mid	8	2400	Mystery Codex	Glowing Wand	
+Zhask	Mid	11	1800	Glowing Wand	Divine Glaive	Magic Wand
+Zhask	Mid	14	3300	Glowing Wand|Magic Wand	Divine Glaive	
+Zhask	Mid	17	2750	Glowing Wand|Divine Glaive	Genius Wand	
+Zhask	Mid	20	3000	Glowing Wand|Divine Glaive|Genius Wand	Holy Crystal	
+Zhuxin	Mid	2	280		Glowing Wand	
+Zhuxin	Mid	5	800		Glowing Wand	Exotic Veil
+Zhuxin	Mid	8	2400	Exotic Veil	Glowing Wand	
+Zhuxin	Mid	11	1800	Glowing Wand	Divine Glaive	Magic Wand
+Zhuxin	Mid	14	3300	Glowing Wand|Magic Wand	Ice Queen Wand	
+Zhuxin	Mid	17	2750	Glowing Wand|Magic Wand|Ice Queen Wand	Clock of Destiny	
+Zhuxin	Mid	20	3000	Glowing Wand|Magic Wand|Ice Queen Wand|Clock of Destiny	Blade Armor	
+Zilong	Exp	2	280		Tough Boots	Boots
+Zilong	Exp	5	800	Boots	Sea Halberd	Regular Spear
+Zilong	Exp	8	2400	Boots|Regular Spear	Malefic Roar	
+Zilong	Exp	11	1800	Boots|Regular Spear|Malefic Roar	Sea Halberd	
+Zilong	Exp	14	3300	Boots|Malefic Roar|Sea Halberd	Corrosion Scythe	
+Zilong	Exp	17	2750	Boots|Malefic Roar|Sea Halberd|Corrosion Scythe	Demon Hunter Sword	
+Zilong	Exp	20	3000	Boots|Malefic Roar|Sea Halberd|Corrosion Scythe|Demon Hunter Sword	Berserker's Fury	

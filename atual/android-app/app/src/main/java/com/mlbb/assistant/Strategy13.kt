@@ -156,9 +156,6 @@ object Strategy13 {
    if(n in inv)return false
    val i=db.items[n]?:return false
    if(i.category=="Movement"&&inv.any{db.items[it]?.category=="Movement"})return false
-   if(n in antiHeal&&inv.any{it in antiHeal})return false
-   if(n in penetration&&inv.any{it in penetration})return false
-   if(n=="Golden Staff"&&inv.any{it in crit}||n in crit&&"Golden Staff" in inv)return false
    return true
   }
   val threatText=team.summary.ifBlank{"Sem ameaça confirmada"}+" • "+foes.size+"/5 inimigos"
@@ -206,8 +203,9 @@ object Strategy13 {
        references.getValue(c.name),gain,q).score
      }
      val after=(stock.filterIndexed{idx,_->idx !in q.consumedIndices}+c.name).sorted()
+     val conflict=BuildCompare14.warnings(db,after).size-BuildCompare14.warnings(db,stock).size
      val continuity=if(depth==0 && !team.urgent && incumbent==c.name)2.0 else 0.0
-     Path(path.items+c.name,after,path.score+(value+continuity)/(1+depth*.85))
+     Path(path.items+c.name,after,path.score+(value+continuity-36*conflict.coerceAtLeast(0))/(1+depth*.85))
     }
    }
    if(next.isEmpty())break
@@ -231,7 +229,7 @@ object Strategy13 {
      ?:if(s.owned.size>=6)"Sem compra segura: inventário cheio; confirme componentes ou libere espaço." else null
   val reason=(choice?.reason?: "Sem compra válida").trimEnd('.')+
    (if(!s.inventoryKnown||unknown)". Inventário parcial: sugestão provisória" else "")+". Dados comunitários "+db.date+"; não certificados pelo patch."
-  val alternatives = candidates.filter { valid(it.name, full) && it.name != next }.partition { canStart(it.name) }
+  val alternatives = candidates.filter { valid(it.name, full) && it.name != next && BuildCompare14.warnings(db,full+it.name).size<=BuildCompare14.warnings(db,full).size }.partition { canStart(it.name) }
   val alternative=orderedPaths.asSequence().drop(1).filter {
     pathScore(orderedPaths.first())-pathScore(it)<=1.8
   }.mapNotNull{it.items.firstOrNull()}.firstOrNull { other ->

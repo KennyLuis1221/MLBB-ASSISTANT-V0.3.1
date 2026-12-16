@@ -1,3 +1,11 @@
+## 0.22.0 • SME 22.0 e validação de campo
+
+- Priorização de barragens e picos mágicos, penalidade de conflitos e simulação condicional.
+- Cobertura por jogador, atualização seletiva de OCR, novos controles de painel e arte inicial.
+- Diário privado, anotação, prévia, ZIP local e análise offline.
+- Cálculo incremental do resumo do catálogo após falha de memória na API 29.
+- [Relatório](V022.md) e [protocolo físico](CAMPO22.md).
+
 ## 0.21.0 • Buildmaster Mobile
 
 - Início com arte original, grade responsiva, consentimento separado e biblioteca pesquisável. Controles de tamanho, lado e opacidade do painel.

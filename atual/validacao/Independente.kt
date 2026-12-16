@@ -23,6 +23,33 @@ fun main(args:Array<String>){
   val points=names.map{if(it==goal || db.items[it]?.category==goal)1 else 0}
   println(listOf(hero,players.joinToString("|"){it.hero},goal,names.joinToString("|"),points.joinToString("|")).joinToString("\t"))
  }
+ if(args.getOrNull(1)=="campo"){
+  trial("Ixia","Valkyrie's Shield",p("Gusion",12300),p("Hilda",4200))
+  trial("Hanabi","Radiant Armor",p("Gord",12600),p("Angela",3200))
+  trial("Bruno","Blade Armor",p("Layla",11000),p("Clint",5900))
+  trial("Moskov","Malefic Roar",p("Grock",11500,"Blade Armor","Antique Cuirass"),p("Angela",3600))
+  trial("Lunox","Divine Glaive",p("Baxia",9800,"Radiant Armor","Oracle"),p("Miya",3200))
+  trial("Valir","Glowing Wand",p("Ruby",9500),p("Estes",8300),p("Esmeralda",8500))
+  trial("Popol and Kupa","Sea Halberd",p("Yu Zhong",8400),p("Estes",7200))
+  trial("Hayabusa","Attack",p("Odette",2700),p("Franco",2400))
+  trial("Helcurt","Attack",p("Ruby",2350),p("Franco",2700))
+  trial("Harley","Magic",p("Hylos",2400),p("Aulus",2500))
+  trial("Lancelot","Malefic Roar",p("Johnson",11600,"Blade Armor","Antique Cuirass"),p("Miya",3100))
+  trial("Miya","Antique Cuirass",p("Hayabusa",11700),p("Hilda",4100))
+  trial("Balmond","Dominance Ice",p("Alucard",8800),p("Floryn",7800),p("Ruby",9000))
+  trial("Atlas","Dominance Ice",p("Estes",7800),p("Uranus",9200),p("Miya",9200))
+  trial("Belerick","Blade Armor",p("Moskov",11700),p("Hanabi",9800))
+  trial("Lolita","Valkyrie's Shield",p("Kadita",10900),p("Tigreal",7900),p("Atlas",6200))
+  trial("Minotaur","Radiant Armor",p("Odette",11800),p("Franco",4700))
+  trial("Rafaela","Glowing Wand",p("Estes",9000),p("Uranus",10200))
+  trial("Angela","Defense",p("Fanny",12400),p("Clint",9900))
+  trial("Nana","Magic",p("Alucard",2700),p("Yin",2100))
+  trial("Minsitthar","Attack",p("Cyclops",2600),p("Guinevere",2200))
+  trial("Brody","Valkyrie's Shield",p("Aurora",11500),p("Tigreal",6800),p("Harley",6700))
+  trial("Clint","Radiant Armor",p("Chang'e",11550),p("Rafaela",4800))
+  trial("Hanzo","Sea Halberd",p("Ruby",8900),p("Estes",8700),p("Uranus",9100))
+  return
+ }
  if(args.getOrNull(1)=="v21"){
   trial("Hanzo","Attack",p("Miya",2500),p("Gord",2800),p("Atlas",3200))
   trial("Claude","Malefic Roar",p("Tigreal",11500,"Antique Cuirass","Blade Armor"),p("Miya",3000))

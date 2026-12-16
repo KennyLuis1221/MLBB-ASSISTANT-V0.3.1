@@ -1,3 +1,7 @@
+## V0.22
+
+[Reconhecimento e limites](V022.md) · [Medições reproduzíveis](TEST_REPORT.md). Sem verdade de referência em partidas reais. A seguir, histórico.
+
 > Histórico da V0.19. Consulte [o relatório da V0.21](V021.md) e [a validação Android](TEST_REPORT.md) para os resultados atuais.
 
 # Reconhecimento e cobertura do catálogo

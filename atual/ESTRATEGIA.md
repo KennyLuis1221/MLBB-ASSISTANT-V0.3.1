@@ -1,3 +1,7 @@
+## V0.22
+
+[SME 22.0, ensaios comparativos e divergências](V022.md). A seguir, histórico.
+
 > Histórico da V0.19. Consulte [o relatório da V0.21](V021.md) e [a validação Android](TEST_REPORT.md) para os resultados atuais.
 
 # Qualidade estratégica da política SME 19.2
