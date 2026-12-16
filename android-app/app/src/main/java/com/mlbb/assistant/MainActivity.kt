@@ -272,7 +272,10 @@ class MainActivity : Activity() {
         val sale=input("Valores de venda reais por slot: 1=ouro,2=ouro (opcional)","")
         val budget=input("Saldo atual real (opcional)","")
         val pool=input("Itens candidatos a troca (opcional)","")
-        for(v in listOf(hero,level,targets,first,second,sale,budget,pool))ui.addView(v)
+        for(v in listOf(hero,level,targets,first,second,sale,budget,pool)){
+            ui.addView(label(v.hint.toString(),12,cyan,true))
+            ui.addView(v); ui.addView(space(10))
+        }
         val out=card()
         ui.addView(button("COMPARAR"){
             out.removeAllViews()
@@ -328,8 +331,13 @@ class MainActivity : Activity() {
         val rate=input("Ataques por segundo conhecidos (opcional)","")
         val heal=input("Cura bruta recebida (opcional)","")
         val anti=check("Lifebane ativo no alvo")
-        for(v in listOf(hero,enemy,level,enemyLevel,items,enemyItems,physical,magic,trueDmg,hits,sequence,stacks,targetHp,targetLost,crystal,axe,emblem,talents,spell,shield,rate,heal))ui.addView(v)
-        ui.addView(anti);ui.addView(magicGuard);ui.addView(wings)
+        val echo=check("Lightning Truncheon pronto • incluir uma ativação em habilidade")
+        val ambush=check("Heptaseas pronto • ataque básico após 5 s sem troca")
+        for(v in listOf(hero,enemy,level,enemyLevel,items,enemyItems,physical,magic,trueDmg,hits,sequence,stacks,targetHp,targetLost,crystal,axe,emblem,talents,spell,shield,rate,heal)){
+            ui.addView(label(v.hint.toString(),12,cyan,true))
+            ui.addView(v); ui.addView(space(10))
+        }
+        ui.addView(echo);ui.addView(ambush);ui.addView(anti);ui.addView(magicGuard);ui.addView(wings)
         val out=card()
         ui.addView(button("CALCULAR"){
             out.removeAllViews()
@@ -358,6 +366,19 @@ class MainActivity : Activity() {
                 }
             }
             fun fmt(v:Double?)=v?.let{String.format(java.util.Locale.US,"%.1f",it)}?:"não disponível"
+            if(echo.isChecked || ambush.isChecked){
+                val basic=ambush.isChecked
+                val item=if(basic)"Blade of the Heptaseas" else "Lightning Truncheon"
+                if(echo.isChecked && basic || item !in a.items || basic && a.physical==null || events.isEmpty()){
+                    out.addView(label("Selecione um gatilho por vez, equipe o item e informe o dano do golpe.",13,muted))
+                    return@button
+                }
+                val value=Knowledge21.proc(if(basic)Collective20.Effect.AMBUSH else Collective20.Effect.ECHO,
+                    Knowledge21.Window(a.physical?:0.0,a.magic,0.0,null,basic,true,if(basic)5.0 else 0.0))
+                if(value==null){out.addView(label("Atributos insuficientes para esta passiva.",13,muted));return@button}
+                events.add(Combat132.Hit(value,if(basic)Combat132.Damage.PHYSICAL else Combat132.Damage.MAGIC))
+                out.addView(label("$item • +${fmt(value)} bruto uma vez no alvo",13,gold))
+            }
             val extracted=Combat132.events(db,h!!.name)
             out.addView(label("COMBOS DE REFERÊNCIA • NÃO SÃO SIMULAÇÕES COMPLETAS",12,cyan,true))
             for(c in db.combos[h.name].orEmpty()){

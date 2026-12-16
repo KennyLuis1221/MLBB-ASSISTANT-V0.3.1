@@ -26,6 +26,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
     private var previousText:Text?=null
     private var previousAt=0L
     private var previousClock=false
+    private var previousSize=0 to 0
     private var textReused=false
     private fun forgetText(){
         previousImage?.recycle()
@@ -327,7 +328,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
         scaleX = if(clockOnly)1f else frame.width.toFloat() / image.width
         scaleY = if(clockOnly)1f else frame.height.toFloat() / image.height
         val started=SystemClock.elapsedRealtime()
-        if(previousClock==clockOnly && started-previousAt in 0..2200 &&
+        if(previousSize==(frame.width to frame.height) && previousClock==clockOnly && started-previousAt in 0..2200 &&
             previousText!=null && previousImage?.sameAs(image)==true) {
             image.recycle()
             textReused=true
@@ -347,6 +348,7 @@ class OfflineTextAnalyzer(context: Context, replay: Boolean = false) {
                     previousImage=image
                     previousText=text
                     previousClock=clockOnly
+                    previousSize=frame.width to frame.height
                     previousAt=started
                 }
             }

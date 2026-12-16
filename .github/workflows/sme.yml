@@ -1,6 +1,11 @@
 name: Buildmaster offline 0.21
 on:
   workflow_dispatch:
+    inputs:
+      stable_validation:
+        type: boolean
+        description: Usar chave debug de validação configurada pelo responsável
+        default: false
   push:
     branches: [codex/buildmaster-v021]
     paths: ['android-app/**', 'tools/**', '.github/workflows/sme.yml']
@@ -30,6 +35,17 @@ jobs:
           python -m pip install pytest
           python -m pytest -q tools/tests validacao
           python tools/audit_visual_catalog.py android-app/app/src/main/assets > cobertura.json
+      - name: Instalar certificado de validação somente por solicitação manual
+        if: github.event_name == 'workflow_dispatch' && inputs.stable_validation
+        env:
+          KEY_B64: ${{ secrets.BUILDMASTER_VALIDATION_DEBUG_BASE64 }}
+        run: |
+          set -eu
+          test -n "$KEY_B64"
+          umask 077
+          mkdir -p "$HOME/.android"
+          printf '%s' "$KEY_B64" | base64 -d > "$HOME/.android/debug.keystore"
+          keytool -list -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey >/dev/null
       - name: Testar e montar
         id: build
         working-directory: android-app

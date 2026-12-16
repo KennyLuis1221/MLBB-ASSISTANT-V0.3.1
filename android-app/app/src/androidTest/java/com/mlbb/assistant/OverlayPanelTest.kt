@@ -62,11 +62,15 @@ class OverlayPanelTest {
         val device=androidx.test.uiautomator.UiDevice.getInstance(instrumentation)
         try {
             device.setOrientationLeft()
+            main { assertTrue(header().performLongClick()) }
             shot("minimo")
+            main { tap() }
             main { panel.showResult(reading()) }
             shot("compacto")
             main { tap() }
             shot("expandido")
+            main { scroll().fullScroll(View.FOCUS_DOWN) }
+            shot("detalhes")
         } finally { device.setOrientationNatural(); device.unfreezeRotation() }
     }
 

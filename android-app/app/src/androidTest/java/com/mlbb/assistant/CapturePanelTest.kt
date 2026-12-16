@@ -135,6 +135,11 @@ class CapturePanelTest {
             (context.resources.getStringArray(R.array.modules).toList()+context.getString(R.string.start_panel)).forEachIndexed { i,n ->
                 click(n)
                 shot("modulo-$i")
+                if(i==3){click("Dicas de build para meu herói");shot("build")}
+                if(i==5){
+                    click("Permissões e privacidade");shot("privacidade");click("‹  Voltar")
+                    click(n);click("Configurações avançadas  ⚙");shot("avancado")
+                }
                 click("‹  Voltar")
             }
         } finally { main { activity.finish() } }
