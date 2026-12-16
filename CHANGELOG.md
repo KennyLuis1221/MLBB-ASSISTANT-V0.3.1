@@ -1,3 +1,12 @@
+## 0.21.0 • Buildmaster Mobile
+
+- Início com arte original, grade responsiva, consentimento separado e biblioteca pesquisável. Controles de tamanho, lado e opacidade do painel.
+- Conhecimento suplementar, Dori parcial, 28 referências de formas e regras versionadas para os 102 registros de equipamento.
+- Ameaças combinadas, proteção aliada, novas opções durante o planejamento e duas ativações manuais no simulador.
+- Reutilização restrita a entradas OCR idênticas, proteção de coordenadas duplicadas e validação de estados contraditórios.
+- Verificação de capturas em emulador, distribuição de fontes materializadas e opção de certificado de validação em execução manual.
+- [Resultados e limitações](V021.md) · [Ensaios Android](TEST_REPORT.md)
+
 # Mudanças da V0.20.0
 
 - 16aaf19 introduziu os perfis das duas equipes, a prioridade contínua, o inventário projetado por nó, GZIP e execução concorrente de leitura visual com OCR.

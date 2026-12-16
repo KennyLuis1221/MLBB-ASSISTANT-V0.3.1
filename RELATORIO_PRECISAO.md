@@ -1,4 +1,4 @@
-> Histórico da V0.19. Consulte [o relatório da V0.20](V020.md) e [a validação Android](TEST_REPORT.md) para os resultados atuais.
+> Histórico da V0.19. Consulte [o relatório da V0.21](V021.md) e [a validação Android](TEST_REPORT.md) para os resultados atuais.
 
 # Reconhecimento e cobertura do catálogo
 

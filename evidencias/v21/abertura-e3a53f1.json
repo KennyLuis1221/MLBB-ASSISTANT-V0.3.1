@@ -1,0 +1,18 @@
+{
+  "API-29": {
+    "consentCapturePauseResumeAndStop": [
+      581
+    ],
+    "navigateModules": [
+      1861
+    ]
+  },
+  "API-35": {
+    "consentCapturePauseResumeAndStop": [
+      420
+    ],
+    "navigateModules": [
+      2333
+    ]
+  }
+}

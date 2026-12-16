@@ -1,6 +1,9 @@
-# Atualização 0.20.0
+# Atualização 0.21.0
 
-Consulte [a revisão técnica](V020.md) para o grafo coletivo, planejamento por inventário, cache e reconhecimento concorrente. As seções anteriores à revisão descrevem a base herdada.
+Consulte [a revisão técnica](V021.md) para o grafo coletivo, planejamento por inventário, cache e reconhecimento concorrente. As seções anteriores à revisão descrevem a base herdada.
+
+A Activity coordena páginas e permissões com Views Android. BrandHome monta a página inicial, Library21 controla busca e filtros e PanelSettings persiste preferências. ProjectionService mantém a projeção consentida. OfflineTextAnalyzer interpreta os quadros, MatchTracker separa sessões e OverlayPanel limita a apresentação. O catálogo chega via CatalogStorage e recebe knowledge21.tsv antes da construção dos índices. A versão local e o resumo do catálogo participam da chave da memória. Ainda há responsabilidades de navegação e formulários concentradas em MainActivity.
+
 
 # Arquitetura local do SME
 

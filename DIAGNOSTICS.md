@@ -1,6 +1,6 @@
 # Diagnóstico
 
-Abra **Diagnóstico da captura**, toque em **Atualizar** e, para guardar a evidência, toque em **Exportar JSON**. Use o arquivo exportado logo após reproduzir a falha. O relógio do Android é registrado em UTC para os horários absolutos. As latências usam relógio monotônico.
+Abra **Diagnósticos**, toque em **Atualizar** e, para guardar a evidência, toque em **Exportar JSON**. Use o arquivo exportado logo após reproduzir a falha. O relógio do Android é registrado em UTC para os horários absolutos. As latências usam relógio monotônico.
 
 | Campo | Interpretação |
 | --- | --- |
