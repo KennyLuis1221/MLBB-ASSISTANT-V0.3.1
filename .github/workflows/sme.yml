@@ -92,8 +92,7 @@ jobs:
             adb shell cmd connectivity airplane-mode enable
             adb shell svc wifi disable
             adb shell svc data disable
-            gradle --no-daemon -PmlbbCommit="$GITHUB_SHA" :app:connectedDebugAndroidTest
-            adb pull /sdcard/bm-shots "$GITHUB_WORKSPACE/screens-35"
+            bash ../validacao/emulador.sh 35
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -118,8 +117,7 @@ jobs:
             adb shell settings put global airplane_mode_on 1
             adb shell svc wifi disable
             adb shell svc data disable
-            gradle --no-daemon -PmlbbCommit="$GITHUB_SHA" :app:connectedDebugAndroidTest
-            adb pull /sdcard/bm-shots "$GITHUB_WORKSPACE/screens-29"
+            bash ../validacao/emulador.sh 29
       - uses: actions/upload-artifact@v4
         if: always()
         with:

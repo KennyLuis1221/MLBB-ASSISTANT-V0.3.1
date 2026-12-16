@@ -109,7 +109,6 @@ class CapturePanelTest {
             }
             await("Pausa do serviço") { state().optString("captura") == "Captura pausada" }
             main {
-                tree(activity.window.decorView).filterIsInstance<TextView>().single { it.text.toString()==context.getString(R.string.start_panel) }.performClick()
                 val controls = tree(requireNotNull(overlay())).filterIsInstance<TextView>().toList()
                 controls.single { it.text == "Retomar" }.performClick()
                 assertTrue(controls.any { it.text == "Aguardando quadro novo" })
