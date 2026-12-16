@@ -1,0 +1,4 @@
+2026-12-14 heroes=133 cases=399 no_next=50 violations=0 us p50=2226 p95=17616 p99=37315 max=117217
+JVM 5 adversários • 133 heróis • 23 objetivos distintos • us p50/p95/p99/max
+Cálculo e gravação [12569, 29598, 33693, 153419]
+Reabertura, validação e planejamento [9947, 20492, 30254, 53620]

@@ -1,0 +1,85 @@
+Habilidades por tipo de evidência (sobreposição permitida)
+total=532 intervalo=38 impactos=31 escudo_base=31
+efeitos_por_item=44/102
+Antique Cuirass	[DETER]
+Berserker's Fury	[CRITICAL]
+Black Ice Shield	[FORTRESS]
+Blade Armor	[RETALIATE]
+Blood Wings	[GUARD]
+Brute Force Breastplate	[PROLONGED]
+Chastise Pauldron	[SLOW_ATTACK]
+Clock of Destiny	[PROLONGED]
+Concentrated Energy	[PROLONGED]
+Corrosion Scythe	[ON_HIT]
+Cursed Helmet	[NEARBY]
+Demon Hunter Sword	[CURRENT_HP]
+Divine Glaive	[MAGIC_PEN]
+Dominance Ice	[FORTRESS, LIFEBANE]
+Dreadnaught Armor	[DETER]
+Enchanted Talisman	[MANA]
+Endless Battle	[COMBO]
+Feather of Heaven	[ON_HIT]
+Flask of the Oasis	[PROTECT]
+Genius Wand	[REDUCE_MAGIC]
+Glowing Wand	[LIFEBANE, BURN]
+Golden Staff	[CONVERT]
+Haas' Claws	[CRITICAL]
+Ice Queen Wand	[SLOW]
+Immortality	[REVIVE]
+Magic Blade	[RESCUE]
+Malefic Gun	[ARMOR]
+Malefic Roar	[ARMOR]
+Molten Essence	[NEARBY]
+Necklace of Durance	[LIFEBANE]
+Oracle	[RECOVERY]
+Queen's Wings	[RESCUE]
+Radiant Armor	[PROTECT, REPEATED]
+Rose Gold Meteor	[RESCUE]
+Scarlet Phantom	[CRITICAL]
+Sea Halberd	[LIFEBANE]
+Sky Piercer	[EXECUTE]
+Starlium Scythe	[COMBO]
+Tough Boots	[TENACITY]
+Twilight Armor	[HEAVY_HIT]
+Valkyrie's Shield	[BURST]
+War Axe	[PROLONGED]
+Warrior Boots	[STACK_PHYSICAL]
+Wishing Lantern	[MAGIC_HP]
+pares_counter=3986
+pares_sinergia=2418
+passos_sem_habilidade=41
+(Beatrix, Bennett's Rage)	1
+(Beatrix, Nibiru's Passion)	1
+(Edith, Lightning Bolt)	1
+(Edith, Divine Retribution)	1
+(Fredrinn, Appraiser's Wrath)	1
+(Guinevere, @UNKNOWN)	1
+(Hanzo, Forbidden Ninjutsu: Black Mist)	2
+(Hanzo, Forbidden Ninjutsu: Soul Snatch)	2
+(Hirara, Infernal Torrent)	2
+(Hirara, Falling Maple)	2
+(Julian, Enhanced Scythe)	1
+(Julian, Enhanced Chain)	1
+(Lapu-Lapu, Raging Slash)	1
+(Lapu-Lapu, Storm Sword)	1
+(Lapu-Lapu, Land Shaker)	1
+(Lukas, Shockwave Blast)	1
+(Lunox, Cosmic Fission)	2
+(Lunox, Power of Chaos: Darkening)	1
+(Lunox, Power of Order: Brilliance)	1
+(Pharsa, Wings by Wings)	1
+(Popol and Kupa, Popol's Surprise)	2
+(Roger, Bloodthirsty Howl)	2
+(Roger, Lycan Pounce)	2
+(Selena, Garotte)	2
+(Selena, Soul Eater)	1
+(Sun, Instantaneous Move)	2
+(Yin, Frenzy Strike)	1
+(Yu Zhong, Furious Dive)	2
+(Zhask, Hive Clones)	2
+alternativa	Balmond	Chastise Pauldron	Tough Boots
+alternativa	Lapu-Lapu	Hunter Strike	Tough Boots
+alternativa	Ling	Berserker's Fury	Tough Boots
+alternativa	Nolan	Hunter Strike	Tough Boots
+alternativa	Yi Sun-shin	Hunter Strike	Tough Boots
+alternativas=5 arquivos=96 gzip=145670 original=407129

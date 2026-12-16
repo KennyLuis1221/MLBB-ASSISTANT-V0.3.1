@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.MLBBAssistant" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#19B9FC</item>
+        <item name="android:statusBarColor">#091420</item>
+        <item name="android:navigationBarColor">#091420</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

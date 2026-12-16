@@ -1,0 +1,1 @@
+estados=1148 herois=134 itens_finais_expostos=55 objetivos_distintos=37 compras=1124 componentes=393 abstencoes=0

@@ -1,0 +1,1 @@
+2026-12-14 heroes=133 cases=399 no_next=50 violations=0 us p50=2629 p95=10947 p99=34413 max=139097

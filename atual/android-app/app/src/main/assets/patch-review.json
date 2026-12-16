@@ -1,0 +1,22 @@
+{
+  "target_patch": "2.2.23",
+  "patch_date": "2026-11-11",
+  "snapshot_certified": false,
+  "source": "https://mlbbhub.com/patch-notes/original/2.2.23",
+  "corrections": [
+    "Aldous cooldown",
+    "Atlas defense",
+    "Sprint cooldown 75s"
+  ],
+  "conflicts": {
+    "Vale.magic_def15": [
+      15,
+      50
+    ],
+    "Zetian.physical_atk15": [
+      "unknown",
+      165
+    ]
+  },
+  "notes": "Community sources disagree; never fill missing values silently. All other changed heroes and effects still require full audit."
+}
