@@ -59,19 +59,44 @@ class OverlayPanelTest {
         "Leitura local", "Layla", 1, 0, "Diagnóstico de teste", observedAt = SystemClock.elapsedRealtime())
 
     @Test fun panelScreens() {
-        val device=androidx.test.uiautomator.UiDevice.getInstance(instrumentation)
+        // This is a dedicated synthetic window created by open(), never the capture service.
+        val activity=instrumentation.startActivitySync(Intent(context,MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as MainActivity
         try {
-            device.setOrientationLeft()
-            main { assertTrue(header().performLongClick()) }
+            main {
+                activity.requestedOrientation=ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+            }
+            val deadline=SystemClock.elapsedRealtime()+7000
+            while(main{activity.resources.configuration.orientation}!=Configuration.ORIENTATION_LANDSCAPE &&
+                SystemClock.elapsedRealtime()<deadline) SystemClock.sleep(80)
+            main {
+                assertEquals(Configuration.ORIENTATION_LANDSCAPE,activity.resources.configuration.orientation)
+                activity.setContentView(TextView(activity).apply{
+                    setBackgroundColor(0xff0a192c.toInt())
+                    setTextColor(0xff8db9da.toInt())
+                    textSize=16f
+                    setPadding(64,72,0,0)
+                    text="Buildmaster Mobile  •  Teste de interface\nDados simulados no emulador"
+                })
+                val view=root()
+                val params=view.layoutParams as WindowManager.LayoutParams
+                assertTrue(params.flags and WindowManager.LayoutParams.FLAG_SECURE != 0)
+                // Test fixture only. The production window and manifest stay unchanged.
+                params.flags=params.flags and WindowManager.LayoutParams.FLAG_SECURE.inv()
+                view.context.getSystemService(WindowManager::class.java)!!.updateViewLayout(view,params)
+                assertTrue(header().performLongClick())
+            }
             shot("minimo")
-            main { tap() }
-            main { panel.showResult(reading()) }
+            main { tap(); panel.showResult(reading()) }
             shot("compacto")
-            main { tap() }
+            main { panel.showResult(reading()); tap() }
             shot("expandido")
             main { scroll().fullScroll(View.FOCUS_DOWN) }
             shot("detalhes")
-        } finally { device.setOrientationNatural(); device.unfreezeRotation() }
+        } finally {
+            main { panel.remove(); activity.finish() }
+            instrumentation.waitForIdleSync()
+        }
     }
 
     @Before fun open() {
