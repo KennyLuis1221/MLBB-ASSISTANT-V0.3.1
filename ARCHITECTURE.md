@@ -1,3 +1,7 @@
+# Atualização 0.20.0
+
+Consulte [a revisão técnica](V020.md) para o grafo coletivo, planejamento por inventário, cache e reconhecimento concorrente. As seções anteriores à revisão descrevem a base herdada.
+
 # Arquitetura local do SME
 
 O código Android está em [android-app](android-app/). A base de 7f50bd8 foi extraída do pacote da branch de validação no commit 8de8df9 e comparada com a árvore que havia passado no CI anterior. O histórico conserva a cadeia de atualizações. O diretório historico/v018 do repositório não é módulo do Gradle, fonte de dados ativa ou etapa de construção. O pacote de fontes desta versão exclui esse diretório.
@@ -22,7 +26,7 @@ O TSV embarcado contém fatos, descrições, receitas, dados por rank e caminhos
 
 O estado consolidado fica em RAM. O rastreador exige repetição e expira os campos principais após 45 s. O relógio usa validade menor e marca extrapolação. A completude da mochila requer seis slots confirmados recentes. A origem manual é diferenciada do destaque. Cenários de lobby, carregamento, draft, recuo confirmado e mudança de elenco podem iniciar outra sessão. Em interrupções que invalidam a projeção, o serviço limpa a apresentação e pode descartar o histórico para evitar misturar capturas.
 
-A assinatura SHA-256 usa versão do motor, revisão de patch, conteúdo do snapshot e estado ordenado. Inclui quantidades repetidas, sinais de cobertura, função, equipes, níveis e economia. Ouro e preços são exatos para preservar limiares de compra. O minuto substitui timestamps de captura. O mecanismo usa um diretório privado noBackupFilesDir, com até 96 entradas, sete dias de validade e leitura limitada a 64 KiB por arquivo. A limpeza ocorre na gravação. Um checksum inválido, ausência de arquivo ou diferença de versão leva ao recálculo. São guardados candidatos com suas parcelas, pontuações e razões. Não são guardados frames, nomes de conta ou históricos completos de partida no cache.
+A assinatura SHA-256 usa versão do motor, revisão de patch, conteúdo do snapshot e estado ordenado. Inclui quantidades repetidas, sinais de cobertura, função, equipes, níveis e economia. Ouro e preços são exatos para preservar limiares de compra. O minuto substitui timestamps de captura. O mecanismo usa um diretório privado noBackupFilesDir, com 96 entradas por padrão, sete dias de validade e leitura limitada a 64 KiB por arquivo. A limpeza ocorre na gravação. Um checksum inválido, ausência de arquivo ou diferença de versão leva ao recálculo. São guardados candidatos com suas parcelas, pontuações e razões. Não são guardados frames, nomes de conta ou históricos completos de partida no cache.
 
 O caminho de RAM evita refazer a estratégia quando o estado não muda. Um acerto no disco reaproveita as utilidades, recalcula o perfil coletivo e verifica a lista, os conflitos, caminhos e receita. A continuidade é aplicada depois da leitura. Trocar o catálogo invalida conservadoramente todo o espaço de chaves. Não há reaprendizado por repetição. A revisão do conteúdo é integral e ainda não identifica o menor subconjunto de interações a reconstruir.
 

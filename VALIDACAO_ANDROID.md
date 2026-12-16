@@ -2,7 +2,7 @@
 
 Use dois aparelhos com proporções diferentes, um com Android 10 a 13 e outro com Android 14 ou superior. Registre modelo, API, resolução, build, commit, patch do MLBB e idioma. Colete 60 sequências autorizadas com ao menos três quadros úteis por sessão. Reserve partidas distintas para treino, calibração e avaliação. Execute 30 minutos por dispositivo. Inclua modos, fases, skins e equipamentos diferentes e informe as classes sem amostra. Os limiares completos estão nos [critérios de aceitação](ACCEPTANCE_CRITERIA.md).
 
-1. Instale MLBB-SME-0.19.0.apk. O identificador é `com.mlbb.assistant.validation`. Confira o certificado e siga a seção de instalação segura antes de atualizar.
+1. Instale MLBB-SME-0.20.0.apk. O identificador é `com.mlbb.assistant.validation`. Confira o certificado e siga a seção de instalação segura antes de atualizar.
 2. Autorize sobreposição e acesso de uso. Recuse a primeira solicitação de captura e confirme o aviso. Tente novamente e autorize. No Android 14 ou superior, selecione apenas MLBB quando essa opção for oferecida.
 3. Abra o placar em treino ou replay autorizado. Deixe o painel compacto fora dos retratos e itens. Calibre placar, slot vazio e saldo da loja com prints da sessão de calibração quando necessário. Verifique primeiro o herói próprio automático. Registre separadamente a tentativa com indicação manual de herói.
 4. Colete o placar com posições diferentes, retrato ilegível, duplicatas de herói, slots vazios e ilegíveis, compra, venda e troca de equipamentos. Inclua os casos de seis slots ocupados, saldo baixo, evolução e ausência temporária do placar. Abra o HUD e a loja para verificar a atualização de relógio e saldo.
@@ -64,3 +64,9 @@ Verifique a persistência em duas aberturas com o mesmo replay. No diagnóstico,
 Declare `modo_heroi` por quadro como `automatico` para o replay sem indicação ou `manual` para uma seleção assistida. Sem essa declaração a medição fica em `heroi_proprio_indefinido`. Só `heroi_proprio` mede a meta automática. O avaliador depende da declaração correta de quem coleta.
 
 Use as métricas de `deteccao_itens` para avaliar identificações, incluindo falsos positivos em vazios. A linha de confusão de vazio representa alarmes falsos. `associacao_completa` mede pelo recall a fração de equipamentos ocupados com item, posição, equipe, herói e identidade corretos. Examine também `sem_anotacao_de_dono` antes de aceitar o resultado. Os totais antigos de slots incluem vazios. A lista `sem_amostra` usa os descritores desta distribuição.
+
+## Adições da versão 0.20
+
+Priorize um Xiaomi ou Redmi com HyperOS. Exporte o diagnóstico após cada mudança relevante e registre o horário de abertura do placar. O campo primeira_decisao_ms conta desde o início da sessão, incluindo o tempo até abrir a tela. O campo decisao_exibida mede do quadro ao retorno de renderização, com placar atual, herói próprio, inventário completo, decisão e adversário presente. Confira se a decisão está correta nas anotações. Registre também sessões sem leitura útil.
+
+Execute `python validacao/campo20.py manifesto.json > campo.json` para medir associação dos slots 1 a 6 e mudança observada entre anotações do mesmo jogador. Ausência de amostra produz valor nulo. Saldo é opcional na anotação. O replay atual não exporta esse valor isolado e a medição automatizada registra abstenção quando só há o valor esperado. Confronte manualmente com o saldo exibido na loja. A troca de conteúdo em um slot não comprova a causa da mudança.

@@ -1,3 +1,9 @@
+# Mudanças da V0.20.0
+
+- 16aaf19 introduziu os perfis das duas equipes, a prioridade contínua, o inventário projetado por nó, GZIP e execução concorrente de leitura visual com OCR.
+- 8fbe8f7 ampliou o catálogo de padrões, diferenciou rotas pelo primeiro objetivo, reaproveitou projeções econômicas, alternou a leitura de relógio e acrescentou medição de decisões exibidas.
+- A revisão de validação acrescenta novos confrontos reservados, comparação exata em conjuntos reduzidos e avaliação por posição. [Resultados e pendências](V020.md).
+
 # 0.19.0 • Mudanças e correções
 
 ## Retomada da validação 0.19.0

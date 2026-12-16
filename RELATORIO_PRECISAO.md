@@ -1,3 +1,5 @@
+> Histórico da V0.19. Consulte [o relatório da V0.20](V020.md) e [a validação Android](TEST_REPORT.md) para os resultados atuais.
+
 # Reconhecimento e cobertura do catálogo
 
 A auditoria foi executada sobre o TSV e os descritores que entram no APK. [Resultados por equipamento](evidencias/cobertura.json) · [Origem e licença](android-app/app/src/main/assets/DATA_ATTRIBUTION.md)

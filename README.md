@@ -1,29 +1,30 @@
-# MLBB Assistant 0.19.0 • Strategic Memory Engine
+# MLBB Assistant 0.20.0 • SME 20.1
 
-Edição única de validação para Android 10 ou posterior. A captura consentida, a leitura de texto, os descritores, o catálogo e a análise funcionam localmente. O assistente não executa compras. O painel indica um objetivo e, quando útil, um componente imediato. Confira o preço e a disponibilidade na loja do jogo.
+Aplicativo de validação para Android 10 ou superior. Analisa localmente uma captura consentida ou replay e recomenda uma compra com base em dados visíveis. O assistente não executa comandos. O jogo pode exigir conexão. O APK usa o identificador com.mlbb.assistant.validation e versão interna 21.
 
-## Instalação
+## Instalar e conferir
 
-1. Abra a [execução de validação](https://github.com/KennyLuis1221/MLBB-ASSISTANT-V0.3.1/actions/runs/49545021725) com login no GitHub e baixe SME-019-offline. Extraia o ZIP. O artefato tem retenção limitada.
-2. No diretório extraído, execute `sha256sum -c SHA256SUMS.txt` e compare com o [registro no repositório](evidencias/apk/SHA256SUMS.txt). No PowerShell use `Get-FileHash .\MLBB-SME-0.19.0.apk`.
-3. Transfira o APK ao Android e autorize a instalação pela fonte escolhida. Revogue essa autorização após instalar. Outra opção com depuração autorizada é `adb install -r MLBB-SME-0.19.0.apk`. A assinatura debug é da execução. Se houver conflito de certificado com com.mlbb.assistant.validation, preserve os dados e use outro aparelho sem o pacote instalado. Não desinstale uma versão com dados necessários.
-4. Ative o modo avião e desligue Wi-Fi e dados. Abra o app, permita sobreposição e inicie a captura pelo diálogo do Android. Use uma tela autorizada sem dados privados. Confira o herói e os itens identificados. Informe o herói manualmente se necessário. Encerre a captura após o teste.
-
-## Compilação
-
-Use JDK 17, SDK Android 35, Build Tools 35.0.0 e Gradle 8.9. A primeira compilação pode precisar baixar dependências. O ZIP contém a árvore pronta. Para reproduzir a identificação do APK publicado, use o SHA registrado em evidencias/apk/COMMIT.txt com os mesmos fontes Android.
-
-```bash
-cd android-app
-gradle --no-daemon -PmlbbCommit="$(cat ../evidencias/apk/COMMIT.txt)" :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
-```
-
-Use o SHA próprio em builds modificados. Uma nova assinatura altera o hash. [Workflow](.github/workflows/sme.yml) · [Reprodução dos ensaios](validacao/README.md)
+1. Entre no GitHub e baixe [SME-020-offline](https://github.com/KennyLuis1221/MLBB-ASSISTANT-V0.3.1/actions/runs/49809285333/artifacts/17005821853). Extraia o ZIP. O artefato tem retenção limitada.
+2. Execute `sha256sum -c SHA256SUMS.txt` na pasta extraída ou `Get-FileHash .\MLBB-SME-0.20.0.apk` no PowerShell. Compare com [o hash publicado](evidencias/v20/apk/SHA256SUMS.txt).
+3. Use o instalador do Android com autorização temporária para a fonte escolhida ou `adb install -r MLBB-SME-0.20.0.apk` com depuração autorizada. A assinatura é de teste e pode mudar entre execuções. Em caso de conflito de certificado, preserve os dados e use um aparelho de teste sem a instalação anterior.
+4. Em modo avião, teste primeiro o replay local com imagens autorizadas. Para a captura, permita sobreposição, acesso de uso e a projeção pelo diálogo do Android. Abra o placar. Confira a identidade do jogador, o saldo e a disponibilidade na loja. Encerre a projeção após o teste.
 
 ## Evidências e limites
 
-- [Matriz](MATRIZ.md) · [Resultados e problemas restantes](TEST_REPORT.md) · [Mudanças](CHANGELOG.md)
-- [Arquitetura](ARCHITECTURE.md) · [Catálogo e precisão](RELATORIO_PRECISAO.md) · [Estratégia A–J](ESTRATEGIA.md) · [Desempenho](RELATORIO_DESEMPENHO.md)
-- [Teste físico](VALIDACAO_ANDROID.md) · [Diagnósticos](DIAGNOSTICS.md) · [Aceitação](ACCEPTANCE_CRITERIA.md)
+- [Relatório de estratégia, conhecimento, desempenho e limitações](V020.md)
+- [Matriz](MATRIZ.md) · [Resultados Android](TEST_REPORT.md) · [Mudanças](CHANGELOG.md)
+- [Validação física](VALIDACAO_ANDROID.md) · [Diagnóstico](DIAGNOSTICS.md) · [Testes locais](validacao/README.md)
+- [GitHub Actions](https://github.com/KennyLuis1221/MLBB-ASSISTANT-V0.3.1/actions/runs/49809285333) · [Workflow](.github/workflows/sme.yml)
 
-O diretório historico conserva os arquivos da versão anterior fora da compilação. O ZIP de fontes inclui somente a árvore ativa. Não há certificação de uso em partida real.
+A precisão em partidas reais e a latência de uma recomendação útil no celular ainda não foram comprovadas. Os resultados anteriores à V0.20 permanecem identificados como históricos. Para esta versão consulte evidencias/v20.
+
+## Compilar
+
+Use JDK 17, SDK 35, Build Tools 35.0.0 e Gradle 8.9. A primeira compilação baixa dependências. O commit da compilação de referência está em evidencias/v20/apk/COMMIT.txt. Use sua própria revisão se modificar o código.
+
+```bash
+cd android-app
+gradle --no-daemon -PmlbbCommit="$(cat ../evidencias/v20/apk/COMMIT.txt)" :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
+```
+
+A assinatura de uma nova compilação altera seu hash. Nunca importe dados de origem desconhecida.

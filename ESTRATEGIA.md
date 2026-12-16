@@ -1,3 +1,5 @@
+> Histórico da V0.19. Consulte [o relatório da V0.20](V020.md) e [a validação Android](TEST_REPORT.md) para os resultados atuais.
+
 # Qualidade estratégica da política SME 19.2
 
 **O que foi demonstrado** — o motor distingue ameaças de pesos diferentes, considera equipamento e contexto aliado e preserva restrições de compra nos casos executados. Não há evidência de impacto em vitórias nem de superioridade geral da política. Os testes são cenários controlados de engenharia, sem partidas reais anotadas por especialistas independentes.

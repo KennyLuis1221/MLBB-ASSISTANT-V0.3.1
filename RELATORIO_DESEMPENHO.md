@@ -1,3 +1,5 @@
+> Histórico da V0.19. Consulte [o relatório da V0.20](V020.md) e [a validação Android](TEST_REPORT.md) para os resultados atuais.
+
 # Desempenho do planejamento
 
 JVM 21 em ambiente de desenvolvimento, uma série por condição. Tempos em milissegundos, arredondados. [Amostras resumidas em microssegundos](evidencias/jvm.txt) · [Código](validacao/Perfis.kt)

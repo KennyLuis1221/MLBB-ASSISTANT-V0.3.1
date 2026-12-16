@@ -23,6 +23,21 @@ fun main(args:Array<String>){
   val points=names.map{if(it==goal || db.items[it]?.category==goal)1 else 0}
   println(listOf(hero,players.joinToString("|"){it.hero},goal,names.joinToString("|"),points.joinToString("|")).joinToString("\t"))
  }
+ if(args.getOrNull(1)=="final"){
+  trial("Beatrix","Valkyrie's Shield",p("Kadita",12000),p("Alpha",3900))
+  trial("Lesley","Attack",p("Cyclops",2400),p("Lylia",2700))
+  trial("Wanwan","Malefic Roar",p("Barats",8100,"Antique Cuirass","Blade Armor"),p("Alpha",4500))
+  trial("Kagura","Divine Glaive",p("Carmilla",9500,"Valkyrie's Shield","Radiant Armor"))
+  trial("Brody","Sea Halberd",p("Cici",9000),p("Ruby",8500))
+  trial("Cyclops","Glowing Wand",p("Belerick",10100),p("Cici",6200))
+  trial("Melissa","Blade Armor",p("Beatrix",11900),p("Barats",4400))
+  trial("Lylia","Magic",p("Alpha",2600),p("Carmilla",3200))
+  trial("Hanzo","Attack",p("Gatotkaca",3200),p("Kimmy",2300))
+  trial("Kagura","Valkyrie's Shield",p("Harley",12900),p("Novaria",9600))
+  trial("Wanwan","Antique Cuirass",p("Fanny",12200),p("Carmilla",3500))
+  trial("Aamon","Magic",p("Lesley",2200),p("Melissa",3250))
+  return
+ }
  trial("Claude","Radiant Armor",p("Odette",12000),p("Baxia"))
  trial("Karrie","Valkyrie's Shield",p("Aurora",12200),p("Hanabi",3500))
  trial("Irithel","Attack",p("Xavier",2500),p("Zhask",2900))
