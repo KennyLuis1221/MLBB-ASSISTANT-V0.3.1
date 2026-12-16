@@ -3,6 +3,12 @@ import com.mlbb.assistant.Collective20.Effect
 import org.junit.Assert.*
 import org.junit.Test
 class FieldEffectsTest{
+ @Test fun streamingDigestMatchesLegacy(){
+  val db=GameData13.Snapshot("teste",emptyMap(),emptyMap(),emptyMap(),emptyMap(),
+   linkedMapOf(Triple("Á","B","all") to 2.0,Triple("C","D","all") to -0.5),emptyMap())
+  assertEquals(StrategicMemory.hash(db.toString()),db.digest)
+  assertNotEquals(db.digest,db.copy(counters=emptyMap()).digest)
+ }
  @Test fun explicitActivation(){
   for(e in Effect22.specs.keys){
    assertNull(Effect22.evaluate(e,null,100.0,1,10))

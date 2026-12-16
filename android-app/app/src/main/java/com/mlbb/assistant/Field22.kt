@@ -37,7 +37,7 @@ internal object Field22 {
         worker.execute {
             runCatching {
                 val f=File(dir(app),if(kind=="nota")"notas.jsonl" else "sessao.jsonl")
-                if(f.length()>=6*1024*1024){
+                if(f.length()>=512*1024){
                     val old=File(f.parentFile,"anterior-"+f.name)
                     check(f.renameTo(old))
                 }
