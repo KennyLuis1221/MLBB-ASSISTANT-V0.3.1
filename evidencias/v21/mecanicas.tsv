@@ -1,0 +1,237 @@
+tipo	nome	sinais
+herói	Aamon	basic attack|cooldown|lost hp|magic damage|slow
+herói	Akai	basic attack|immunity|knock|max hp|physical damage|shield|slow|suppress
+herói	Aldous	basic attack|damage reduction|dash|knock|physical damage|shield|stun
+herói	Alice	blink|damage reduction|immobil|immunity|magic damage|max hp|slow
+herói	Alpha	heal|knock|physical damage|slow|stun|true damage
+herói	Alucard	basic attack|cooldown|dash|lifesteal|physical damage|slow
+herói	Angela	cooldown|immobil|magic damage|shield|slow
+herói	Argus	attack speed|basic attack|cooldown|critical|dash|immunity|physical damage|slow|stun
+herói	Arlott	cooldown|knock|physical damage|stun|suppress
+herói	Atlas	immunity|magic damage|max hp|slow|stun|suppress
+herói	Aulus	attack speed|basic attack|damage reduction|dash|immunity|physical damage|slow|stun
+herói	Aurora	cooldown|magic damage|slow
+herói	Badang	basic attack|dash|knock|physical damage|shield|slow|stun
+herói	Balmond	knock|lost hp|max hp|physical damage|slow|suppress|true damage
+herói	Bane	basic attack|cooldown|knock|magic damage|max hp|physical damage|slow
+herói	Barats	basic attack|cooldown|max hp|physical damage|slow|stun|suppress
+herói	Baxia	cooldown|damage reduction|knock|magic damage|shield|slow|stun
+herói	Beatrix	basic attack|cooldown|critical|forma referenciada|physical damage
+herói	Belerick	basic attack|cooldown|lost hp|magic damage|slow
+herói	Benedetta	basic attack|dash|immunity|physical damage|slow|stun|untargetable
+herói	Brody	attack speed|basic attack|critical|dash|lost hp|physical damage|slow|stun
+herói	Bruno	attack speed|basic attack|cooldown|dash|knock|physical damage|slow|stun
+herói	Carmilla	immobil|magic damage|slow|stun
+herói	Cecilion	cooldown|immobil|immunity|lost hp|magic damage|slow
+herói	Chang'e	basic attack|cooldown|magic damage|shield|slow
+herói	Chip	basic attack|immobil|knock|lost hp|magic damage|shield|slow|stun
+herói	Chou	basic attack|cooldown|immunity|knock|physical damage|shield|slow
+herói	Cici	physical damage|slow|spell vamp
+herói	Claude	attack speed|basic attack|physical damage|shield
+herói	Clint	basic attack|cooldown|immobil|physical damage|slow
+herói	Cyclops	cooldown|immobil|magic damage
+herói	Diggie	immunity|magic damage|shield|slow|untargetable
+herói	Dyrroth	basic attack|dash|knock|lost hp|physical damage|slow|suppress
+herói	Edith	attack speed|basic attack|damage reduction|forma referenciada|knock|lifesteal|magic damage|max hp|physical damage|shield|suppress
+herói	Esmeralda	basic attack|blink|cooldown|immobil|magic damage|physical damage|shield
+herói	Estes	basic attack|heal|magic damage|slow
+herói	Eudora	cooldown|magic damage|stun
+herói	Fanny	physical damage
+herói	Faramis	cooldown|magic damage
+herói	Floryn	cooldown|heal|magic damage|shield|stun
+herói	Franco	physical damage|slow|suppress
+herói	Fredrinn	basic attack|cooldown|dash|forma referenciada|knock|max hp|physical damage|slow
+herói	Freya	attack speed|basic attack|cooldown|immunity|knock|physical damage|shield|slow
+herói	Gatotkaca	basic attack|cooldown|knock|lost hp|magic damage|physical damage|slow
+herói	Gloo	basic attack|cooldown|immobil|magic damage|max hp
+herói	Gord	magic damage|slow|stun|true damage
+herói	Granger	cooldown|dash|physical damage|slow
+herói	Grock	basic attack|cooldown|immunity|knock|physical damage|shield
+herói	Guinevere	basic attack|blink|cooldown|immunity|knock|lost hp|magic damage|slow
+herói	Gusion	basic attack|cooldown|dash|magic damage|slow
+herói	Hanabi	attack speed|basic attack|immobil|physical damage|shield
+herói	Hanzo	attack speed|basic attack|cooldown|dash|forma referenciada|physical damage|slow|untargetable
+herói	Harith	basic attack|cooldown|dash|lifesteal|magic damage|shield|slow
+herói	Harley	attack speed|basic attack|blink|magic damage|slow
+herói	Hayabusa	cooldown|dash|physical damage|slow|spell vamp
+herói	Helcurt	attack speed|basic attack|blink|cooldown|physical damage
+herói	Hilda	basic attack|cooldown|knock|physical damage|shield|stun
+herói	Hirara	cooldown|dash|forma referenciada|physical damage
+herói	Hylos	attack speed|basic attack|immunity|knock|magic damage|slow|stun
+herói	Irithel	basic attack|physical damage|slow
+herói	Ixia	basic attack|critical|knock|lifesteal|physical damage
+herói	Jawhead	knock|physical damage|shield|stun|suppress
+herói	Johnson	basic attack|cooldown|magic damage|shield|slow|stun
+herói	Joy	basic attack|cooldown|dash|magic damage|shield|slow|spell vamp
+herói	Julian	basic attack|cooldown|dash|forma referenciada|immobil|lifesteal|magic damage|slow
+herói	Kadita	damage reduction|immunity|knock|magic damage|slow|suppress|untargetable
+herói	Kagura	cooldown|knock|magic damage|shield|slow|stun
+herói	Kaja	basic attack|cooldown|dash|heal|immunity|knock|magic damage|slow|stun
+herói	Kalea	attack speed|basic attack|dash|immunity|knock|max hp|physical damage|slow
+herói	Karina	basic attack|cooldown|critical|dash|lost hp|magic damage|slow|true damage
+herói	Karrie	basic attack|dash|physical damage|slow|true damage
+herói	Khaleed	basic attack|knock|lost hp|physical damage|slow|stun
+herói	Khufra	basic attack|blink|cooldown|knock|magic damage|physical damage|slow|stun|suppress
+herói	Kimmy	attack speed|basic attack|immobil|magic damage|slow
+herói	Lancelot	cooldown|physical damage|slow|untargetable
+herói	Lapu-Lapu	basic attack|critical|dash|forma referenciada|physical damage|shield|slow
+herói	Layla	basic attack|physical damage|stun
+herói	Leomord	basic attack|knock|max hp|physical damage|slow
+herói	Lesley	basic attack|cooldown|knock|lost hp|physical damage|true damage
+herói	Ling	basic attack|cooldown|dash|knock|physical damage|slow
+herói	Lolita	basic attack|dash|max hp|physical damage|shield|slow|stun
+herói	Lukas	attack speed|basic attack|dash|forma referenciada|immunity|physical damage|stun
+herói	Lunox	blink|cooldown|forma referenciada|magic damage|spell vamp
+herói	Luo Yi	cooldown|magic damage|shield|slow|stun
+herói	Lylia	magic damage|slow
+herói	Marcel	basic attack|cooldown|dash|physical damage|shield|slow|true damage
+herói	Martis	attack speed|damage reduction|immunity|knock|physical damage|slow|true damage
+herói	Masha	attack speed|basic attack|cooldown|dash|knock|max hp|physical damage|stun
+herói	Mathilda	basic attack|cooldown|dash|immunity|knock|magic damage|shield|slow
+herói	Melissa	attack speed|basic attack|immunity|knock|magic damage|physical damage|shield|slow
+herói	Minotaur	basic attack|heal|knock|lost hp|max hp|physical damage|slow|true damage
+herói	Minsitthar	basic attack|heal|max hp|physical damage|shield|slow|stun
+herói	Miya	attack speed|basic attack|immobil|physical damage|slow
+herói	Moskov	attack speed|basic attack|cooldown|knock|physical damage|slow|stun
+herói	Nana	magic damage|slow|stun
+herói	Natalia	basic attack|dash|physical damage|slow
+herói	Natan	attack speed|basic attack|cooldown|knock|magic damage
+herói	Nolan	basic attack|dash|heal|physical damage|slow
+herói	Novaria	magic damage|slow
+herói	Obsidia	basic attack|cooldown|physical damage|shield|stun
+herói	Odette	basic attack|immobil|magic damage|shield|slow
+herói	Paquito	basic attack|cooldown|dash|knock|physical damage|shield|slow
+herói	Pharsa	basic attack|forma referenciada|magic damage|slow|stun
+herói	Phoveus	basic attack|blink|cooldown|dash|knock|lost hp|magic damage|max hp|physical damage|shield|slow
+herói	Popol and Kupa	attack speed|basic attack|cooldown|forma referenciada|knock|max hp|physical damage|shield|slow|true damage
+herói	Rafaela	cooldown|immunity|magic damage|slow|stun
+herói	Roger	attack speed|forma referenciada|physical damage|slow
+herói	Ruby	basic attack|dash|lifesteal|physical damage|slow|spell vamp|stun
+herói	Saber	basic attack|cooldown|dash|knock|physical damage|slow
+herói	Selena	cooldown|forma referenciada|magic damage|stun
+herói	Silvanna	attack speed|basic attack|dash|lifesteal|magic damage|shield|slow|stun
+herói	Sora	cooldown|dash|immunity|max hp|physical damage|slow|untargetable
+herói	Sun	basic attack|cooldown|forma referenciada|physical damage
+herói	Suyou	basic attack|blink|damage reduction|lost hp|physical damage|stun
+herói	Terizla	attack speed|damage reduction|knock|lost hp|physical damage|slow
+herói	Thamuz	attack speed|basic attack|heal|max hp|physical damage|slow|true damage
+herói	Tigreal	basic attack|knock|physical damage|slow|stun|suppress
+herói	Uranus	magic damage|shield|slow
+herói	Vale	knock|magic damage|slow
+herói	Valentina	basic attack|cooldown|dash|magic damage|physical damage|slow
+herói	Valir	knock|magic damage|slow|stun
+herói	Vexana	knock|magic damage
+herói	Wanwan	attack speed|basic attack|dash|immobil|physical damage|slow|true damage|untargetable
+herói	X.Borg	physical damage|slow|true damage
+herói	Xavier	cooldown|immobil|magic damage|slow
+herói	Yi Sun-shin	attack speed|basic attack|cooldown|dash|immunity|physical damage|slow|stun
+herói	Yin	basic attack|cooldown|damage reduction|dash|forma referenciada|max hp|physical damage|spell vamp|stun
+herói	Yu Zhong	basic attack|forma referenciada|knock|lost hp|physical damage|slow
+herói	Yve	cooldown|immobil|magic damage|shield|slow|suppress
+herói	Zetian	cooldown|knock|magic damage|shield|slow|spell vamp|stun
+herói	Zhask	attack speed|basic attack|forma referenciada|magic damage|slow|stun
+herói	Zhuxin	blink|magic damage|shield|slow
+herói	Zilong	attack speed|basic attack|cooldown|heal|immunity|physical damage|slow
+herói	Dori	area|control|mobilidade|shield|slow|stun
+item	Antique Cuirass	armadura
+item	Arcane Boots	magia|penetração
+item	Ares Belt	
+item	Azure Blade	
+item	Berserker's Fury	ataques básicos|físico
+item	Black Ice Shield	armadura|resistência mágica
+item	Blade Armor	armadura
+item	Blade of Despair	físico
+item	Blade of the Heptaseas	físico
+item	Blood Wings	magia
+item	Bloodlust Axe	físico
+item	Book of Sages	magia
+item	Boots	
+item	Brute Force Breastplate	armadura
+item	Bud of Hope	
+item	Calamity Reaper	magia
+item	Chastise Pauldron	armadura
+item	Clock of Destiny	magia
+item	Concentrated Energy	magia
+item	Corrosion Scythe	ataques básicos|físico
+item	Cursed Helmet	resistência mágica
+item	Dagger	físico
+item	Demon Hunter Sword	ataques básicos|físico
+item	Demon Shoes	
+item	Divine Glaive	magia|penetração
+item	Dominance Ice	armadura|resistência mágica
+item	Dreadnaught Armor	armadura
+item	Elegant Gem	
+item	Enchanted Talisman	magia
+item	Endless Battle	físico
+item	Exotic Veil	magia
+item	Expert Gloves	
+item	Feather of Heaven	ataques básicos|magia|sustentação
+item	Flask of the Oasis	magia
+item	Fleeting Time	
+item	Flower of Hope	
+item	Fury Hammer	físico
+item	Genius Wand	magia
+item	Glowing Wand	magia
+item	Golden Staff	ataques básicos|físico
+item	Great Dragon Spear	ataques básicos|físico
+item	Guardian Helmet	
+item	Haas' Claws	ataques básicos|físico
+item	Healing Necklace	
+item	Hero's Ring	
+item	Holy Crystal	magia
+item	Hunter Strike	físico
+item	Ice Queen Wand	magia|sustentação
+item	Immortality	armadura
+item	Iron Hunting Bow	físico
+item	Javelin	ataques básicos
+item	Knife	ataques básicos
+item	Lantern of Hope	magia
+item	Leather Jerkin	armadura
+item	Legion Sword	físico
+item	Lightning Truncheon	magia
+item	Magic Blade	físico|sustentação
+item	Magic Necklace	
+item	Magic Potion	
+item	Magic Resist Cloak	resistência mágica
+item	Magic Shoes	
+item	Magic Wand	magia
+item	Malefic Gun	ataques básicos|físico
+item	Malefic Roar	físico|penetração
+item	Molten Essence	
+item	Mystery Codex	magia
+item	Mystic Container	magia|sustentação
+item	Necklace of Durance	magia
+item	Ogre Tomahawk	físico
+item	Oracle	armadura|resistência mágica
+item	Power Crystal	
+item	Power Potion	
+item	Queen's Wings	sustentação
+item	Radiant Armor	resistência mágica
+item	Rapid Boots	
+item	Regular Spear	ataques básicos|físico
+item	Rock Potion	
+item	Rogue Meteor	ataques básicos
+item	Rose Gold Meteor	ataques básicos|físico|sustentação
+item	Scarlet Phantom	ataques básicos|físico
+item	Sea Halberd	ataques básicos|físico
+item	Shadow Twinblades	magia|sustentação
+item	Shimmering Lantern	magia
+item	Silence Robe	resistência mágica
+item	Sky Piercer	
+item	Starlium Scythe	magia|sustentação
+item	Steel Legplates	armadura
+item	Swift Boots	ataques básicos
+item	Swift Crossbow	ataques básicos
+item	Thunder Belt	armadura|resistência mágica
+item	Tome of Evil	magia
+item	Tough Boots	resistência mágica
+item	Twilight Armor	armadura
+item	Valkyrie's Shield	resistência mágica
+item	Vampire Mallet	físico|sustentação
+item	Vitality Crystal	
+item	War Axe	físico|sustentação
+item	Warrior Boots	armadura
+item	Wind of Nature	ataques básicos|físico|sustentação
+item	Windtalker	ataques básicos
+item	Winter Crown	
+item	Wishing Lantern	magia
