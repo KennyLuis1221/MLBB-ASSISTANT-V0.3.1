@@ -8,6 +8,8 @@ import java.time.Instant
 
 /** Stores only selected diagnostic fields. No raw OCR, frame pixels, player IDs or credentials. */
 internal class LiveDiagnostics(context: Context) {
+    private val app=context.applicationContext
+    private var session:String?=null
     private val saved = context.getSharedPreferences("capture_diagnostics", Context.MODE_PRIVATE)
     private var fields = JSONObject()
     private val windows = mutableMapOf<String, LatencyWindow>()
@@ -25,7 +27,9 @@ internal class LiveDiagnostics(context: Context) {
 
     @Synchronized
     fun start(value: String) {
-        fields = JSONObject()
+        session=Field22.begin(app)
+        fields = JSONObject().put("sessao_campo",session)
+        Field22.append(app,session,"inicio",Field22.options(app))
         windows.clear()
         sessionStart=SystemClock.elapsedRealtime()
         mode = value
@@ -84,11 +88,7 @@ internal class LiveDiagnostics(context: Context) {
         measure("publicacao", duration)
         measure("processamento", processing)
         if (result.currentBoard) {
-            val complete = result.hero != null && result.players.count { it.hero.isNotBlank() } == 10 &&
-                result.players.all { row -> row.slots.size == 6 && row.slots.all {
-                    it.observedAt == result.observedAt && (
-                    it.state == SlotState.ITEM_CONFIRMED || it.state == SlotState.EMPTY_CONFIRMED)
-                } }
+            val complete=result.boardComplete
             count(if (complete) "reconhecimentos_completos" else "reconhecimentos_parciais")
         }
         fields.put("captura", "Captura ativa").put("dados_atuais", result.currentBoard)
@@ -100,7 +100,10 @@ internal class LiveDiagnostics(context: Context) {
             .put("base", result.item ?: "Aguardando dados")
             .put("heroi_proprio", result.hero ?: JSONObject.NULL)
             .put("tempo_partida", result.matchTime ?: JSONObject.NULL)
-        fields.put("jogadores", playerRows(result))
+        fields.put("jogadores", playerRows(result)).put("partida",result.matchId)
+            .put("cobertura",result.coverage).put("origem",result.source)
+            .put("componente",result.recommendation?.componentNow).put("alternativa",result.recommendation?.alternative)
+            .put("cotacao",result.purchaseDetail).put("relogio_estado",if(result.clockEstimated)"Estimado" else if(result.matchTime==null)"Desconhecido" else "Confirmado")
             .put("latencia_maxima_ms", maxOf(fields.optLong("latencia_maxima_ms"), duration))
             .put("placar_atual", result.currentBoard)
             .put("justificativa_base", result.reason)
@@ -110,7 +113,9 @@ internal class LiveDiagnostics(context: Context) {
         if (result.observedAt > 0) fields.put("idade_observacao_ms",
             (SystemClock.elapsedRealtime() - result.observedAt).coerceAtLeast(0))
         else fields.remove("idade_observacao_ms")
+        fields.remove("ultimo_erro")
         result.localError?.let { fields.put("ultimo_erro", it); count("erros") }
+        Field22.append(app,session,"quadro",fields)
         persist(true)
     }
 
@@ -126,7 +131,8 @@ internal class LiveDiagnostics(context: Context) {
     }
 
     @Synchronized
-    fun delivery(elapsed: Long) {
+    fun delivery(elapsed: Long,frame:Int=0,render:Long=0) {
+        Field22.append(app,session,"exibicao",JSONObject().put("quadro",frame).put("total_ms",elapsed).put("render_ms",render))
         measure("entrega", elapsed)
         fields.put("latencia_entrega_ms", elapsed)
         if (elapsed > FrameBudget.DEADLINE_MS) count("entregas_acima_da_meta")
@@ -145,6 +151,7 @@ internal class LiveDiagnostics(context: Context) {
 
     @Synchronized
     fun state(status: String, error: String? = null) {
+        Field22.append(app,session,"estado",JSONObject().put("estado",status).put("erro",error))
         fields.put("captura", status)
         if (error != null) fields.put("ultimo_erro", error)
         persist(true)
@@ -156,7 +163,7 @@ internal class LiveDiagnostics(context: Context) {
         fields.put("placar_atual", false).put("dados_atuais", false)
             .put("jogadores", JSONArray()).put("heroi_proprio", JSONObject.NULL)
             .put("base", JSONObject.NULL).put("tempo_partida", JSONObject.NULL)
-        for (key in listOf("idade_observacao_ms", "justificativa_base", "ocr", "estado_versao",
+        for (key in listOf("cobertura","alternativa","componente","cotacao","origem","relogio_estado","idade_observacao_ms", "justificativa_base", "ocr", "estado_versao",
                 "tempo_estimado", "inventario_completo", "historico", "etapas_us", "utilidade", "memoria", "ameacas")) fields.remove(key)
         fields.put("estado", status)
         state(status, reason)
@@ -164,6 +171,7 @@ internal class LiveDiagnostics(context: Context) {
 
     @Synchronized
     fun error(message: String) {
+        Field22.append(app,session,"erro",JSONObject().put("tipo",message))
         fields.put("ultimo_erro", message)
         persist(true)
     }
@@ -171,6 +179,7 @@ internal class LiveDiagnostics(context: Context) {
 
     @Synchronized
     fun ended() {
+        Field22.append(app,session,"fim",JSONObject().put("recebidos",fields.optLong("quadros_recebidos")).put("descartados",fields.optLong("quadros_descartados")).put("erros",fields.optLong("erros")))
         fields.put("servico_ativo", false).put("placar_atual", false).put("dados_atuais", false)
         if (fields.optString("captura").startsWith("Captura ativa") || fields.optString("captura").isBlank())
             fields.put("captura", "Encerrada")
@@ -184,7 +193,7 @@ internal class LiveDiagnostics(context: Context) {
                 val slots = JSONArray()
                 for (slot in player.slots) {
                     slots.put(JSONObject().put("slot", slot.index + 1)
-                        .put("estado", slot.state.name).put("item", slot.item ?: JSONObject.NULL)
+                        .put("confiabilidade",Coverage22.state(slot,result.observedAt)).put("estado", slot.state.name).put("item", slot.item ?: JSONObject.NULL)
                         .put("candidato", slot.candidate ?: JSONObject.NULL)
                         .put("origem", slot.origin).put("observado_ms", slot.observedAt)
                         .put("confirmado_ms", slot.confirmedAt ?: JSONObject.NULL)

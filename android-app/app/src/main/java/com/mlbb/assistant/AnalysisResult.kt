@@ -40,5 +40,6 @@ data class AnalysisResult(
     val frameValid: Boolean = true, val recommendation: StrategicEngine.Recommendation? = null,
     val stages:Map<String,Long> = emptyMap(), val scoreTrace:String = "",
     val memorySource:String = "", val events:List<String> = emptyList(),
+    val coverage:String="", val boardComplete:Boolean=false, val identified:Int=0,
     val futureAlternatives: List<String> = emptyList()
 )

@@ -38,6 +38,7 @@ class MainActivity : Activity() {
     private var permissionLabel: TextView? = null
     private var consentBox: CheckBox? = null
     private var page = "home"
+    @Volatile private var replayRevision=0
     private var replayExport: String? = null
     private val navy = 0xFF030B17.toInt()
     private val slate = 0xFF0D2036.toInt()
@@ -90,6 +91,7 @@ class MainActivity : Activity() {
     }
 
     private fun showHome() {
+        replayRevision++
         page="home"
         consentBox=null
         statusLabel=null
@@ -145,7 +147,9 @@ class MainActivity : Activity() {
         page="settings"
         val ui=root()
         back(ui,"Configurações")
+        ui.addView(label("Painel flutuante",16,gold,true))
         PanelSettings(this,prefs).mount(ui)
+        ui.addView(button("Validação de campo e relatórios"){showDiagnostics()})
         ui.addView(button("Permissões e privacidade"){showPermissions()})
         ui.addView(label("Calibração e replays",16,gold,true))
         ui.addView(space(12))
@@ -183,7 +187,7 @@ class MainActivity : Activity() {
         page = "draft"
         val ui = root()
         back(ui, "ESCOLHA INTELIGENTE DE HERÓIS")
-        ui.addView(label("Smart Hero Pick", 24, gold, true))
+        ui.addView(label("Escolha por composição", 24, gold, true))
         ui.addView(label("Dados comunitários e regras locais. Ausências de medida não são taxas de vitória.", 12, muted))
         ui.addView(space(15))
         val lanes = arrayOf("Selva", "EXP", "Meio", "Ouro", "Roam")
@@ -261,7 +265,7 @@ class MainActivity : Activity() {
 
     private fun showBuildCompare(){
         page="compare"
-        val ui=root();back(ui,"COMPARAR BUILDS")
+        val ui=root();back(ui,"Comparador de builds")
         val db=GameData13.current?:return
         ui.addView(label("Comparação de atributos e eventos modelados. Não considera todos os efeitos condicionais nem afirma melhor build global.",12,muted))
         val hero=input("Seu herói","Layla")
@@ -289,6 +293,7 @@ class MainActivity : Activity() {
             if(results.size!=listOf(a,b).distinct().size)out.addView(label("Build inválida ou com conflito de equipamento.",12,muted))
             for(r in results){
                 val m=r.metrics
+                m.warnings.distinct().forEach { out.addView(label(it,12,gold)) }
                 out.addView(label(if(r.items==a)"Cenário A" else "Cenário B",14,gold,true))
                 out.addView(label("Preço de referência: "+m.price+" • Pontuação do modelo: "+fmt(r.score)+" • Hit básico "+fmt(m.basicHit)+" • média de eventos "+fmt(m.sampleSkillDamage)+" ("+m.skillSamples+" amostras) • HP efetivo físico "+fmt(m.physicalEhp)+" • mágico "+fmt(m.magicEhp),12,white))
             }
@@ -305,7 +310,7 @@ class MainActivity : Activity() {
 
     private fun showCombat() {
         page="combat"
-        val ui=root();back(ui,"COMBATE OFFLINE")
+        val ui=root();back(ui,"Simulador de dano")
         val db=GameData13.current?:return
         ui.addView(label("Modelo parcial: nível interpolado, atributos estáticos e eventos explícitos. Não simula automaticamente todas as passivas, ranks de skill ou combos.",12,muted))
         val hero=input("Herói atacante","Eudora");val enemy=input("Alvo","Tigreal")
@@ -328,12 +333,15 @@ class MainActivity : Activity() {
         val spell=input("Feitiço atacante (opcional)","")
         val magicGuard=check("Ativar redução mágica temporária de Valkyrie's Shield no alvo")
         val shield=input("Escudo inicial do alvo","0")
+        val radiant=input("Cargas atuais de Radiant Armor no alvo (0–6)","")
+        val nearby=input("Inimigos a até 5 unidades de Dominance Ice no alvo (0–5)","")
+        val scorch=input("Segundos completos de queimadura de Glowing Wand (1–3)","")
         val rate=input("Ataques por segundo conhecidos (opcional)","")
         val heal=input("Cura bruta recebida (opcional)","")
         val anti=check("Lifebane ativo no alvo")
         val echo=check("Lightning Truncheon pronto • incluir uma ativação em habilidade")
         val ambush=check("Heptaseas pronto • ataque básico após 5 s sem troca")
-        for(v in listOf(hero,enemy,level,enemyLevel,items,enemyItems,physical,magic,trueDmg,hits,sequence,stacks,targetHp,targetLost,crystal,axe,emblem,talents,spell,shield,rate,heal)){
+        for(v in listOf(hero,enemy,level,enemyLevel,items,enemyItems,physical,magic,trueDmg,hits,sequence,stacks,targetHp,targetLost,crystal,axe,emblem,talents,spell,shield,radiant,nearby,scorch,rate,heal)){
             ui.addView(label(v.hint.toString(),12,cyan,true))
             ui.addView(v); ui.addView(space(10))
         }
@@ -350,13 +358,30 @@ class MainActivity : Activity() {
             if(crystalText.isNotEmpty()&&crystalPct==null||axeText.isNotEmpty()&&axeCount==null){out.addView(label("Parâmetros de passiva inválidos.",12,muted));return@button}
             val effects=if(base!=null&&h!=null)Effects16.apply(db,h.name,base,Effects16.Inputs(crystalPct,axeCount,wings.isChecked))else null
             val a=effects?.stats
-            val d=e?.let{Combat132.stats(db,it.name,enemyLevel.text.toString().toIntOrNull()?:0,list(enemyItems.text.toString()))}
+            val defender=e?.let{Combat132.stats(db,it.name,enemyLevel.text.toString().toIntOrNull()?:0,list(enemyItems.text.toString()))}
             val n=hits.text.toString().toIntOrNull()
             val sh=shield.text.toString().toDoubleOrNull()
-            if(a==null||d==null||n==null||n !in 1..100||sh==null||!sh.isFinite()||sh<0){
+            if(a==null||defender==null||n==null||n !in 1..100||sh==null||!sh.isFinite()||sh<0){
                 out.addView(label("Confira heróis, níveis, nomes e quantidade de itens.",13,muted));return@button
             }
             val events=mutableListOf<Combat132.Hit>()
+            fun extra(field:EditText,effect:Collective20.Effect):Double?{
+                if(field.text.isBlank())return 0.0
+                if(defender.items.none{effect in db.knowledge.effects[it].orEmpty()})return null
+                return Effect22.evaluate(effect,true,count=field.text.toString().toIntOrNull(),level=enemyLevel.text.toString().toIntOrNull())
+            }
+            val defense=extra(radiant,Collective20.Effect.REPEATED)
+            val hybrid=extra(nearby,Collective20.Effect.FORTRESS)
+            if(defense==null||hybrid==null){out.addView(label("Confira cargas e equipamentos defensivos do alvo.",13,gold));return@button}
+            val d=defender.copy(mdef=defender.mdef?.plus(defense+hybrid),pdef=defender.pdef?.plus(hybrid))
+            if(scorch.text.isNotBlank()){
+                val ticks=scorch.text.toString().toIntOrNull()
+                val burn=Effect22.evaluate(Collective20.Effect.BURN,true,d.hp,ticks)
+                if(burn==null||ticks==null||ticks<1||a.items.none{Collective20.Effect.BURN in db.knowledge.effects[it].orEmpty()}){
+                    out.addView(label("Equipe Glowing Wand e confirme 1 a 3 segundos de queimadura.",13,gold));return@button
+                }
+                events.add(Combat132.Hit(burn/ticks,Combat132.Damage.MAGIC,ticks))
+            }
             for((v,t) in listOf(physical to Combat132.Damage.PHYSICAL,magic to Combat132.Damage.MAGIC,trueDmg to Combat132.Damage.TRUE)){
                 val text=v.text.toString().trim()
                 if(text.isNotEmpty()){
@@ -671,6 +696,19 @@ class MainActivity : Activity() {
     @Deprecated("Activity result retained to keep this APK dependency-free")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if(requestCode==7322){
+            val files=pendingReport
+            pendingReport=null
+            val uri=data?.data
+            if(resultCode==RESULT_OK && uri!=null){
+                if(files==null){toast("Reabra a prévia para exportar novamente");return}
+                Thread{
+                    val ok=runCatching { Field22.write(checkNotNull(contentResolver.openOutputStream(uri,"wt")),files) }.isSuccess
+                    runOnUiThread{if(!isDestroyed)toast(if(ok)"Relatório salvo" else "Falha ao gravar o relatório")}
+                }.start()
+            }
+            return
+        }
         if(requestCode in 7304..7305){
             if(resultCode==RESULT_OK)data?.data?.let{showFieldCalibration(it,requestCode==7304)}
             return
@@ -879,24 +917,113 @@ class MainActivity : Activity() {
             .toString(2)
     }
 
+    private var pendingReport:Map<String,String>?=null
     private fun showDiagnostics() {
-        page = "diagnostics"
-        val ui = root()
-        back(ui, "DIAGNÓSTICO DA CAPTURA")
-        val details = label(diagnosticText(), 13, white).apply { setTextIsSelectable(true) }
-        ui.addView(button("ATUALIZAR") { details.text = diagnosticText() })
-        ui.addView(button("EXPORTAR JSON") {
-            startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-                addCategory(Intent.CATEGORY_OPENABLE)
-                type = "application/json"
-                putExtra(Intent.EXTRA_TITLE, "mlbb-diagnostico.json")
-            }, 7306)
-        })
-        ui.addView(label("Memória local • "+java.io.File(noBackupFilesDir,"sme20").listFiles().orEmpty().count{it.name.length==64}+" situações",13,cyan))
+        page="diagnostics"
+        val ui=root()
+        back(ui,"Diagnósticos")
+        val raw=diagnosticText()
+        val snapshot=org.json.JSONObject(raw)
+        fun value(key:String)=snapshot.optString(key,"—").takeUnless{it=="null"}?:"—"
+        fun section(name:String,vararg rows:String){
+            val box=card()
+            box.addView(label(name,15,gold,true))
+            box.addView(label(rows.joinToString("\n"),14,white))
+            ui.addView(box);ui.addView(space(10))
+        }
+        val mode=check("Modo de validação de campo").apply {
+            isChecked=Field22.enabled(this@MainActivity)
+            setOnCheckedChangeListener{_,on->
+                prefs.edit().putBoolean("field22",on).apply()
+                toast(if(on)"Inicie uma nova captura para registrar a sessão" else "Registro de campo desligado")
+            }
+        }
+        ui.addView(mode)
+        ui.addView(label("Ative antes da captura. Registro local rotativo, sem imagens, áudio ou texto bruto do OCR. Exporte antes da próxima sessão.",12,muted))
+        ui.addView(button("EXPORTAR RELATÓRIO DE TESTE",true){previewField()})
+        ui.addView(button("Anotar erro"){annotate(snapshot)})
+        ui.addView(button("Atualizar diagnóstico"){showDiagnostics()})
+        Field22.failure?.let{ui.addView(label(it,14,gold))}
+        fun granted(k:String)=if(snapshot.optBoolean(k))"permitido" else "pendente"
+        section("Captura",value("captura"),"Painel • "+granted("permissao_painel"),"Acesso de uso • "+granted("permissao_acesso_uso"),"Notificações • "+granted("permissao_notificacao"))
+        section("Última observação",value("estado"),"Meu herói • "+value("heroi_proprio"),value("cobertura"),"Objetivo • "+value("base"),value("justificativa_base"))
+        section("Desempenho","OCR • "+value("ocr"),"Processados • "+value("quadros_processados"),"Descartados • "+value("quadros_descartados"),"Entrega • "+value("latencia_entrega_ms")+" ms","Memória • "+value("memoria"),"Último erro • "+value("ultimo_erro"))
+        val details=label(raw,12,muted).apply{visibility=View.GONE;setTextIsSelectable(true)}
+        ui.addView(button("Dados técnicos ▾"){details.visibility=if(details.visibility==View.GONE)View.VISIBLE else View.GONE})
         ui.addView(details)
+        ui.addView(button("Exportar JSON técnico"){
+            startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE); type="application/json"
+                putExtra(Intent.EXTRA_TITLE,"buildmaster-diagnostico.json")
+            },7306)
+        })
+        ui.addView(button("Excluir registros de campo"){
+            AlertDialog.Builder(this).setMessage("Apagar histórico e notas de campo deste aparelho e desligar o registro? O diagnóstico normal será mantido.")
+                .setNegativeButton("Cancelar",null).setPositiveButton("Excluir"){_,_->
+                    pendingReport=null
+                    Field22.erase(this){runOnUiThread{if(!isDestroyed && page=="diagnostics")showDiagnostics()}}
+                }.show()
+        })
     }
-
+    private fun annotate(snapshot:org.json.JSONObject){
+        val id=Field22.session(this)
+        if(id==null || !Field22.enabled(this) || snapshot.optString("sessao_campo")!=id){
+            toast("Ative o modo de campo e faça uma captura antes de anotar.");return
+        }
+        val box=card()
+        val category=Spinner(this).apply{adapter=ArrayAdapter(this@MainActivity,android.R.layout.simple_spinner_dropdown_item,Field22.categories)}
+        val expected=input("Valor esperado, sem dados pessoais","").apply{filters=arrayOf(android.text.InputFilter.LengthFilter(100))}
+        box.addView(category);box.addView(expected)
+        val number=snapshot.optLong("quadros_processados")
+        AlertDialog.Builder(this).setTitle("Anotar • quadro $number").setView(box).setNegativeButton("Cancelar",null)
+            .setPositiveButton("Salvar"){_,_->
+                if(id==Field22.session(this)&&Field22.enabled(this)){
+                    Field22.append(this,id,"nota",org.json.JSONObject().put("tipo",category.selectedItem.toString())
+                        .put("esperado",expected.text.toString().trim()).put("quadro",number)
+                        .put("estado_versao",snapshot.optLong("estado_versao")).put("partida",snapshot.optString("partida")))
+                    toast("Nota registrada separadamente")
+                }
+            }.show()
+    }
+    private fun previewField(){
+        page="report"
+        val ui=root()
+        back(ui,"Relatório de campo")
+        val info=label("Preparando prévia…",14,muted)
+        ui.addView(info)
+        Field22.preview(this){result->runOnUiThread{
+            if(page!="report"||isDestroyed||isFinishing)return@runOnUiThread
+            val parts=result.getOrNull()?.parts
+            if(parts==null){info.text="Falha ao abrir o histórico local";return@runOnUiThread}
+            info.text=if("sessao.jsonl" !in parts)"Sem sessão registrada. Apenas os arquivos selecionados e o resumo serão incluídos."
+                else "Desmarque o que deseja excluir. O resumo usa somente os arquivos selecionados. Confira se as notas contêm dados pessoais."
+            val selected=parts.mapValues{(name,body)->
+                val pick=check("$name • ${body.length} caracteres").apply{isChecked=name!="notas.jsonl"}
+                ui.addView(pick)
+                val preview=label("",12,muted).apply{visibility=View.GONE}
+                var offset=0
+                ui.addView(button("Visualizar trecho • $name"){
+                    val end=minOf(body.length,offset+2500)
+                    preview.text="Trecho ${offset+1}–$end de ${body.length}\n"+body.substring(offset,end)
+                    preview.visibility=View.VISIBLE
+                    offset=if(end==body.length)0 else end
+                })
+                ui.addView(preview)
+                pick
+            }
+            ui.addView(button("Salvar ZIP",true){
+                val files=parts.filterKeys{selected.getValue(it).isChecked}
+                if(files.isEmpty()){toast("Selecione ao menos um arquivo");return@button}
+                pendingReport=files
+                startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply{
+                    addCategory(Intent.CATEGORY_OPENABLE);type="application/zip"
+                    putExtra(Intent.EXTRA_TITLE,"Buildmaster-0.22-${System.currentTimeMillis()}.zip")
+                },7322)
+            })
+        }}
+    }
     private fun showReplay(uris: List<Uri>) {
+        val token=++replayRevision
         page = "replay"
         replayExport = null
         val ui = root()
@@ -914,14 +1041,19 @@ class MainActivity : Activity() {
                 val analyzer = OfflineTextAnalyzer(this, replay = true)
                 try {
                     ReplaySequence(contentResolver).read(uris) { frame ->
-                        if (isDestroyed) throw InterruptedException()
+                        if (isDestroyed || token!=replayRevision) throw InterruptedException()
                         val digest = ReplaySequence.contentHash(frame.bitmap)
                         val duplicate = !digests.add(digest)
+                        val began=System.nanoTime()
                         val reading = if (duplicate) null else analyzer.analyze(frame.bitmap, "", 1_000 + frame.timeMs)
                         if (reading != null) latest = reading
                         val export = org.json.JSONObject().put("quadro", frame.index)
                             .put("tempo_ms", frame.timeMs).put("sha256", digest).put("duplicado", duplicate)
                         if (reading != null) export.put("estado", reading.status)
+                            .put("latencia_us",(System.nanoTime()-began)/1000).put("etapas_us",org.json.JSONObject(reading.stages))
+                            .put("objetivo",reading.item?:org.json.JSONObject.NULL).put("motivo",reading.reason)
+                            .put("cobertura",reading.coverage).put("eventos",org.json.JSONArray(reading.events))
+                            .put("erro",reading.localError?:org.json.JSONObject.NULL).put("partida",reading.matchId)
                             .put("placar_atual", reading.currentBoard)
                             .put("tempo_partida", reading.matchTime ?: org.json.JSONObject.NULL)
                             .put("heroi_proprio", reading.hero ?: org.json.JSONObject.NULL)
@@ -938,7 +1070,7 @@ class MainActivity : Activity() {
                 Triple(export, latest, frames.length() - digests.size)
             }
             runOnUiThread {
-                if (page != "replay" || isFinishing || isDestroyed) return@runOnUiThread
+                if (token!=replayRevision || page != "replay" || isFinishing || isDestroyed) return@runOnUiThread
                 outcome.onSuccess { (export, reading, duplicates) ->
                     replayExport = export
                     status.text = "Sequência processada • $duplicates duplicatas excluídas"

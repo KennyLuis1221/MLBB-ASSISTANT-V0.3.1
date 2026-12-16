@@ -11,6 +11,14 @@ object BuildCompare14 {
  private val anti=setOf("Sea Halberd","Dominance Ice","Glowing Wand")
  private val pen=setOf("Malefic Gun","Malefic Roar")
  private val crit=setOf("Berserker's Fury","Haas' Claws","Windtalker","Great Dragon Spear")
+ // Legacy strict recommendation profile, not a statement about shop restrictions.
+ fun warnings(db:GameData13.Snapshot,names:List<String>)=buildList {
+  if(names.distinct().size<names.size)add("Repetição • a passiva pode não acumular")
+  if(names.count{it in anti}>1)add("Anticura redundante")
+  if(names.count{it in pen}>1)add("Penetração redundante")
+  if(names.count{db.items[it]?.category=="Movement"}>1)add("Mobilidade repetida • confira a loja")
+  if("Golden Staff" in names&&names.any{it in crit})add("Conversão reduz o benefício do crítico")
+ }
  fun legal(db:GameData13.Snapshot,items:List<String>):Boolean{
   if(items.size>6)return false
   val names=items.map{db.canonicalItem(it)?:return false}
@@ -49,9 +57,10 @@ object BuildCompare14 {
  /** Rerank provided candidates only; never claim global optimum. */
  fun rank(db:GameData13.Snapshot,hero:String,level:Int,candidates:List<List<String>>,targets:List<StrategicEngine.Player>,setup:Loadout14.Selection?=null):List<Rated>{
   val baseline=metrics(db,hero,level,emptyList(),targets,setup)?:return emptyList()
-  return candidates.take(80).filter{legal(db,it)}.distinct().mapNotNull{items->
+  return candidates.filter{it.size<=6 && it.all{n->db.canonicalItem(n)!=null}}.distinct().mapNotNull{items->
    val m=metrics(db,hero,level,items,targets,setup)?:return@mapNotNull null
-   Rated(items,relative(db,hero,baseline,m),m)
+   val alerts=warnings(db,items.mapNotNull(db::canonicalItem))
+   Rated(items,relative(db,hero,baseline,m)-alerts.size*3.0,m.copy(warnings=m.warnings+alerts))
   }.sortedWith(compareByDescending<Rated>{it.score}.thenBy{it.metrics.price?:Int.MAX_VALUE}.thenBy{it.items.joinToString("|")})
  }
  /** Compare single and double swaps using explicit in-game sale values by slot.

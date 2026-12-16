@@ -28,6 +28,11 @@ internal class PanelSettings(private val ctx:Context,private val prefs:SharedPre
             ui.addView(value)
             ui.addView(control)
         }
+        ui.addView(CheckBox(ctx).apply{
+            text="Abrir minimizado"
+            isChecked=prefs.getBoolean("panel_mini",false)
+            setOnCheckedChangeListener{_,yes->prefs.edit().putBoolean("panel_mini",yes).apply()}
+        })
         slider("panel_dp","Largura compacta"," dp",180,270,202)
         slider("panel_opacity","Opacidade","%",55,100,95)
         ui.addView(CheckBox(ctx).apply{

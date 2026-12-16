@@ -23,7 +23,7 @@ R	Dagger	STATS	atributos	+15 Physical Attack	?	?	strategy13.tsv#Dagger	snapshot-
 R	Demon Hunter Sword	CURRENT_HP	Engulf	+35 Physical Attack, +20% Attack Speed	?	?	strategy13.tsv#Demon Hunter Sword	snapshot-2026-12-14
 R	Demon Shoes	MANA	participação em eliminação de tropa	restaura mana	?	?	strategy13.tsv#Demon Shoes	snapshot-2026-12-14
 R	Divine Glaive	MAGIC_PEN	Spellbreaker	+65 Magic Power	?	?	strategy13.tsv#Divine Glaive	snapshot-2026-12-14
-R	Dominance Ice	FORTRESS|LIFEBANE	Fortress Shield	+40 Physical Defense, +40 Magic Defense, +5% Movement Speed	?	?	strategy13.tsv#Dominance Ice	snapshot-2026-12-14
+R	Dominance Ice	FORTRESS|LIFEBANE	Por herói inimigo a até 5 unidades	+8 de defesa híbrida até 40 e cura e escudo próximos × 0,60	1	?	strategy13.tsv#Dominance Ice	snapshot-2026-12-14
 R	Dreadnaught Armor	DETER	Deter	+30 Physical Defense	?	?	strategy13.tsv#Dreadnaught Armor	snapshot-2026-12-14
 R	Elegant Gem	RECOVERY	vida abaixo de 50%	recuperação condicional	3	?	strategy13.tsv#Elegant Gem	snapshot-2026-12-14
 R	Enchanted Talisman	MANA	Mana Spring	+70 Magic Power, +300 HP, +15% Cooldown Reduction	?	?	strategy13.tsv#Enchanted Talisman	snapshot-2026-12-14
@@ -36,7 +36,7 @@ R	Fleeting Time	RESET	abate ou assistência	recarga restante da ultimate × 0,70
 R	Flower of Hope	STATS	Flower of Hope	+5% Adaptive Attack	?	?	strategy13.tsv#Flower of Hope	snapshot-2026-12-14
 R	Fury Hammer	STATS	atributos	+35 Physical Attack	?	?	strategy13.tsv#Fury Hammer	snapshot-2026-12-14
 R	Genius Wand	REDUCE_MAGIC	Magic	+75 Magic Power, +5% Movement Speed	?	?	strategy13.tsv#Genius Wand	snapshot-2026-12-14
-R	Glowing Wand	LIFEBANE|BURN	Scorch	+60 Magic Power, +300 HP, +5% Movement Speed	?	?	strategy13.tsv#Glowing Wand	snapshot-2026-12-14
+R	Glowing Wand	LIFEBANE|BURN	Queimadura por dano mágico e anticura ao causar dano	1% da vida máxima por segundo e cura e escudo × 0,60	3	?	strategy13.tsv#Glowing Wand	snapshot-2026-12-14
 R	Golden Staff	CONVERT	Swift	+55 Physical Attack, +15% Attack Speed	?	?	strategy13.tsv#Golden Staff	snapshot-2026-12-14
 R	Great Dragon Spear	SPRINT	após ultimate	velocidade +30%	7,5	15	https://mlbbhub.com/items/great-dragon-spear	2.2.38
 R	Guardian Helmet	REGEN	5 s fora de combate	2,5% da vida máxima por segundo	?	?	https://mlbbhub.com/items/guardian-helmet	2.2.38
@@ -67,18 +67,18 @@ R	Mystery Codex	STATS	atributos	+15 Magic Power	?	?	strategy13.tsv#Mystery Codex
 R	Mystic Container	STATS	atributos	+15 Magic Power, +8% Spell Vamp	?	?	strategy13.tsv#Mystic Container	snapshot-2026-12-14
 R	Necklace of Durance	LIFEBANE	Gift	+60 Magic Power, +300 HP, +380 Mana, +5% Cooldown Reduction	?	?	strategy13.tsv#Necklace of Durance	snapshot-2026-12-14
 R	Ogre Tomahawk	STATS	atributos	+25 Physical Attack, +230 HP	?	?	strategy13.tsv#Ogre Tomahawk	snapshot-2026-12-14
-R	Oracle	RECOVERY	Bless	+850 HP, +20 Physical Defense, +20 Magic Defense, +10% Cooldown Reduction	?	?	strategy13.tsv#Oracle	snapshot-2026-12-14
+R	Oracle	RECOVERY	Receber cura ou escudo	Valor recebido × 1,25	?	?	strategy13.tsv#Oracle	snapshot-2026-12-14
 R	Power Crystal	STATS	atributos	+280 Mana	?	?	strategy13.tsv#Power Crystal	snapshot-2026-12-14
 R	Power Potion	STATS	Increase Power	?	?	?	strategy13.tsv#Power Potion	snapshot-2026-12-14
 R	Queen's Wings	RESCUE	Demonize	+750 HP, +30 Adaptive Attack, +10% Cooldown Reduction, +10% Spell Vamp	?	?	strategy13.tsv#Queen's Wings	snapshot-2026-12-14
-R	Radiant Armor	PROTECT|REPEATED	Holy Blessing	+950 HP, +40 Magic Defense, +12 HP Regen	?	?	strategy13.tsv#Radiant Armor	snapshot-2026-12-14
+R	Radiant Armor	REPEATED	Ao receber dano mágico, no máximo uma carga a cada 0,4 s	(5 + nível) × cargas de defesa mágica, até 6	5	0,4	strategy13.tsv#Radiant Armor	snapshot-2026-12-14
 R	Rapid Boots	STATS	atributos	+55 Movement Speed, +35% Slow Reduction, +12 HP Regen	?	?	strategy13.tsv#Rapid Boots	snapshot-2026-12-14
 R	Regular Spear	STATS	atributos	+20 Physical Attack, +10% Attack Speed	?	?	strategy13.tsv#Regular Spear	snapshot-2026-12-14
 R	Rock Potion	STATS	Increase Power	?	?	?	strategy13.tsv#Rock Potion	snapshot-2026-12-14
 R	Rogue Meteor	STATS	atributos	+15% Attack Speed, +10% Crit Chance	?	?	strategy13.tsv#Rogue Meteor	snapshot-2026-12-14
 R	Rose Gold Meteor	RESCUE	Dragon Scale	+30 Physical Attack, +20% Attack Speed, +10% Lifesteal	?	?	strategy13.tsv#Rose Gold Meteor	snapshot-2026-12-14
 R	Scarlet Phantom	CRITICAL	Frenzy	+30 Physical Attack, +20% Attack Speed, +25% Crit Chance	?	?	strategy13.tsv#Scarlet Phantom	snapshot-2026-12-14
-R	Sea Halberd	LIFEBANE	Lifebane	+80 Physical Attack, +20% Attack Speed	?	?	strategy13.tsv#Sea Halberd	snapshot-2026-12-14
+R	Sea Halberd	LIFEBANE	Causar dano ao alvo	Cura e escudo × 0,60	3	?	strategy13.tsv#Sea Halberd	snapshot-2026-12-14
 R	Shadow Twinblades	STATS	Assassination	+75 Magic Power, +15% Magic Lifesteal, +5% Movement Speed	?	?	strategy13.tsv#Shadow Twinblades	snapshot-2026-12-14
 R	Shimmering Lantern	STATS	atributos	+20 Magic Power, +5% Movement Speed	?	?	strategy13.tsv#Shimmering Lantern	snapshot-2026-12-14
 R	Silence Robe	STATS	atributos	+540 HP, +23 Magic Defense	?	?	strategy13.tsv#Silence Robe	snapshot-2026-12-14
@@ -89,7 +89,7 @@ R	Swift Boots	STATS	atributos	+40 Movement Speed, +15% Attack Speed	?	?	strategy
 R	Swift Crossbow	ON_HIT	ataque básico	40 de dano adaptativo	?	?	strategy13.tsv#Swift Crossbow	snapshot-2026-12-14
 R	Thunder Belt	THUNDER	ataque básico pronto	50 + defesas extras, redutor por função	?	4	https://mlbbhub.com/items/thunder-belt	2.2.38
 R	Tome of Evil	STATS	atributos	+30 Magic Power, +2 Mana Regen, +10% Cooldown Reduction	?	?	strategy13.tsv#Tome of Evil	snapshot-2026-12-14
-R	Tough Boots	TENACITY	Fortitude	+40 Movement Speed, +18 Magic Defense	?	?	strategy13.tsv#Tough Boots	snapshot-2026-12-14
+R	Tough Boots	TENACITY	Sofrer controle redutível	Duração × 0,75	?	?	strategy13.tsv#Tough Boots	snapshot-2026-12-14
 R	Twilight Armor	HEAVY_HIT	Twilight	+1200 HP, +15 Physical Defense	?	?	strategy13.tsv#Twilight Armor	snapshot-2026-12-14
 R	Valkyrie's Shield	BURST	Shield	+900 HP, +48 Magic Defense, +2 HP Regen	?	?	strategy13.tsv#Valkyrie's Shield	snapshot-2026-12-14
 R	Vampire Mallet	STATS	atributos	+8 Physical Attack, +8% Lifesteal	?	?	strategy13.tsv#Vampire Mallet	snapshot-2026-12-14

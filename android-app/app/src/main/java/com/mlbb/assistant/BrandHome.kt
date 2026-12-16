@@ -14,7 +14,7 @@ internal class BrandHome(private val ctx:Context) {
     private val icons=intArrayOf(R.drawable.bm_helm,R.drawable.bm_damage,R.drawable.bm_layers,
         R.drawable.bm_book,R.drawable.bm_chart,R.drawable.bm_settings)
     private fun buttonSkin(primary:Boolean)=RippleDrawable(ColorStateList.valueOf(0x405BCDFF),GradientDrawable(
-        GradientDrawable.Orientation.TL_BR,if(primary) intArrayOf(0xFF885212.toInt(),0xFF382003.toInt(),0xFF734109.toInt())
+        GradientDrawable.Orientation.TL_BR,if(primary) intArrayOf(0xFF99611C.toInt(),0xFF382003.toInt(),0xFF734109.toInt())
         else intArrayOf(0xFF102742.toInt(),0xFF050E1D.toInt())).apply {
         cornerRadius=dp(if(primary)30 else 16).toFloat()
         setStroke(dp(1),if(primary)0xFFFFD173.toInt() else 0xFF285580.toInt())
@@ -28,7 +28,7 @@ internal class BrandHome(private val ctx:Context) {
             orientation=LinearLayout.VERTICAL
             gravity=Gravity.CENTER_HORIZONTAL
             background=ctx.getDrawable(R.drawable.skyline)
-            setPadding(0,dp(width/6),0,0)
+            setPadding(0,dp(width/7),dp(width*3/10),0)
         }
         fun title(id:Int,size:Int,spacing:Float,color:Int,serif:Boolean=false)=TextView(ctx).apply {
             setText(id)
@@ -40,8 +40,8 @@ internal class BrandHome(private val ctx:Context) {
             if(serif)typeface=Typeface.create("serif",Typeface.BOLD)
             setShadowLayer(8f,0f,2f,0xFF000814.toInt())
         }
-        banner.addView(title(R.string.brand,(width/12).coerceIn(22,40),.012f,0xFFFFF2D8.toInt(),true))
-        banner.addView(title(R.string.mobile,13,.42f,0xFF8DE2FF.toInt()))
+        banner.addView(title(R.string.brand,(width/14/cfg.fontScale).toInt().coerceIn(16,38),.012f,0xFFFFF2D8.toInt(),true))
+        banner.addView(title(R.string.mobile,14,.36f,0xFFADF2FF.toInt()))
         host.addView(banner,dp(width),dp(width/2))
         host.addView(title(R.string.subtitle,13,0f,0xFFC7D9EA.toInt()))
         val space=dp(if(width<360)12 else 18)
@@ -52,7 +52,8 @@ internal class BrandHome(private val ctx:Context) {
             setTextColor(0xFFFFF5DA.toInt())
             background=buttonSkin(true)
             setPadding(dp(10),dp(12),dp(10),dp(12))
-            minimumHeight=dp(58)
+            setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_assistant,0,0,0)
+            minimumHeight=dp(60)
             setOnClickListener{start()}
         },LinearLayout.LayoutParams(inner,-2).apply{topMargin=dp(18);bottomMargin=dp(14)})
         val cols=when { cfg.fontScale>1.4f || width<300 -> 1
@@ -78,6 +79,7 @@ internal class BrandHome(private val ctx:Context) {
             host.addView(row,inner+dp(8),-2)
         }
         host.addView(TextView(ctx).apply{
+            gravity=Gravity.CENTER
             text="──────   ✦   ──────"
             importantForAccessibility=android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO
             setPadding(0,dp(16),0,0)

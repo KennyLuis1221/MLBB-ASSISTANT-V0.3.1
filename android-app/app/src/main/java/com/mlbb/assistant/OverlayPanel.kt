@@ -33,7 +33,7 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
     private val gold=0xFFECC16B.toInt();private val white=0xFFF0F6FF.toInt()
     private val muted=0xFFB6C9DE.toInt()
     private var attached=false;private var expanded=false;private var paused=false
-    private var minimized = false
+    private var minimized = options.getBoolean("panel_mini",false)
     private var lastResult:AnalysisResult?=null
     private val timer=android.os.Handler(android.os.Looper.getMainLooper())
     private var layoutSize = Point()
@@ -70,7 +70,7 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
         scaleType = ImageView.ScaleType.CENTER_CROP
     }
     private val compact = label("Aguardando captura", 11, white).apply {
-        setLines(4)
+        setLines(5)
         ellipsize = android.text.TextUtils.TruncateAt.END
     }
     private val header = row().apply {
@@ -113,6 +113,7 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
         WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED,
         android.graphics.PixelFormat.TRANSLUCENT).apply { gravity=Gravity.TOP or Gravity.END;x=dp(8);y=dp(70) }
 
+    private val controls=row()
     init {
         surface.addView(header)
         surface.addView(scroll)
@@ -145,9 +146,9 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
             pause.text = if (paused) "Retomar" else "Pausar"
             onPause()
         }
-        content.addView(row().apply{
-            addView(pause,LinearLayout.LayoutParams(0,dp(36),1f))
-            addView(action("Encerrar"){onStop()},LinearLayout.LayoutParams(0,dp(36),1f))
+        surface.addView(controls.apply{
+            addView(pause,LinearLayout.LayoutParams(0,dp(46),1f))
+            addView(action("Encerrar"){onStop()},LinearLayout.LayoutParams(0,dp(46),1f))
         })
         clearResult("Aguardando captura")
     }
@@ -200,7 +201,8 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
         val headerWidth = (p.width - surface.paddingLeft - surface.paddingRight).coerceAtLeast(0)
         header.measure(View.MeasureSpec.makeMeasureSpec(headerWidth, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.UNSPECIFIED)
-        val chrome = header.measuredHeight + surface.paddingTop + surface.paddingBottom
+        controls.visibility=if(expanded)View.VISIBLE else View.GONE
+        val chrome = (if(expanded)dp(46) else 0) + header.measuredHeight + surface.paddingTop + surface.paddingBottom
         val height = if (expanded) minOf(dp(460), (size.y * .75).toInt(), (size.y - chrome).coerceAtLeast(0)) else 0
         scroll.layoutParams = LinearLayout.LayoutParams(-1, height)
         scroll.visibility = if (expanded) View.VISIBLE else View.GONE
@@ -243,8 +245,8 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
         lastResult=result
         status.text=result.status
         val art = result.players.asSequence().mapNotNull { it.itemImages[result.item] }.firstOrNull()
-        compactArt.setImageBitmap(art)
-        compactArt.contentDescription = result.item
+        if(art!=null)compactArt.setImageBitmap(art) else if(result.item!=null)compactArt.setImageResource(R.drawable.bm_layers) else compactArt.setImageDrawable(null)
+        compactArt.contentDescription = if(art==null)"Símbolo genérico de equipamento" else result.item
         renderCompact(result)
         if (!expanded) {
             updateHeading()
@@ -262,7 +264,7 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
 
     private fun renderExpanded(result: AnalysisResult) {
         hero.text = result.hero ?: context.getString(R.string.panel_unknown_hero)
-        heroSource.text=result.source
+        heroSource.text=listOf(result.source,result.coverage).filter{it.isNotBlank()}.joinToString("\n")
         val own = result.players.singleOrNull {
             it.team == "Aliado" && (if (result.ownPlayerId != null) it.playerId == result.ownPlayerId
                                     else it.hero.equals(result.hero, true))
@@ -272,8 +274,9 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
         title.text=if(result.draftPicks.isNotEmpty())"SELEÇÃO DE HERÓI" else context.getString(R.string.panel_next_purchase)
         item.text=if(result.draftPicks.isNotEmpty())result.draftPicks.mapIndexed{i,s->"${i+1}. $s"}.joinToString("\n") else result.item?:"Aguardando dados"
         val art=result.players.asSequence().mapNotNull{it.itemImages[result.item]}.firstOrNull()
-        itemArt.setImageBitmap(art)
-        itemArt.visibility=if(art!=null&&result.draftPicks.isEmpty())View.VISIBLE else View.GONE
+        if(art!=null)itemArt.setImageBitmap(art) else itemArt.setImageResource(R.drawable.bm_layers)
+        itemArt.contentDescription=if(art==null)"Símbolo genérico de equipamento" else result.item
+        itemArt.visibility=if(result.item!=null&&result.draftPicks.isEmpty())View.VISIBLE else View.GONE
         reason.text=result.reason + result.recommendation?.alternative?.let { "\nAlternativa • $it" }.orEmpty()
         economy.text=result.purchaseDetail
         threats.text=result.threatSummary.ifBlank{"Sem evidência de ameaças"}
@@ -287,6 +290,10 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
             if(group.rows.isEmpty()&&group.expected==null)continue
             val count=group.expected?.let{"/"+it}?: ""
             playerRows.addView(label(group.label.uppercase(java.util.Locale.ROOT)+" • "+group.rows.size+count+" linhas observadas",11,cyan,true))
+            if(group.label=="Inimigos" && group.expected==5){
+                val missing=5-group.rows.count{it.hero.isNotBlank()}
+                if(missing>0)playerRows.addView(label("Identidade desconhecida • $missing de 5",11,muted))
+            }
             if(group.rows.isEmpty())playerRows.addView(label("Sem observação suficiente.",10,muted))
             for(er in group.rows){
             val r=result.players.singleOrNull{if(er.id!=null)it.playerId==er.id else it.hero==er.hero&&it.team==er.side}?:continue
@@ -322,8 +329,8 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
         val age = seconds?.let { " • ${it}s" }.orEmpty()
         val state = when {
             !result.currentBoard && result.players.isNotEmpty() -> "Anterior"
-            result.item != null && !result.inventoryComplete -> "Provisório"
-            else -> "SME"
+            result.item != null && !result.boardComplete -> "Provisório • ${result.identified}/5"
+            else -> "Atual"
         }
         compact.text = if (result.item == null) result.status + age
             else "$state$age\n${result.item}\n" + (result.recommendation?.componentNow?.let { "Agora • $it\n" } ?: result.recommendation?.alternative?.let { "Alternativa • $it\n" }).orEmpty() +

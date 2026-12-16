@@ -58,6 +58,31 @@ class OverlayPanelTest {
     private fun reading() = AnalysisResult("Leitura atual", "Dagger", "Compra de teste", 1,
         "Leitura local", "Layla", 1, 0, "Diagnóstico de teste", observedAt = SystemClock.elapsedRealtime())
 
+    // Render only the isolated test View. Never sample display pixels or change secure flags.
+    private fun panelShot(name:String) {
+        instrumentation.waitForIdleSync()
+        SystemClock.sleep(400)
+        val bitmap=main {
+            val v=root()
+            assertTrue((v.layoutParams as WindowManager.LayoutParams).flags and WindowManager.LayoutParams.FLAG_SECURE != 0)
+            assertTrue(v.width>0 && v.height>0)
+            android.graphics.Bitmap.createBitmap(v.width,v.height,android.graphics.Bitmap.Config.ARGB_8888).also {
+                v.draw(android.graphics.Canvas(it))
+            }
+        }
+        val values=android.content.ContentValues().apply{
+            put("_display_name","$name.png")
+            put("mime_type","image/png")
+            put("relative_path","Pictures/bm-panel/")
+        }
+        val resolver=context.contentResolver
+        val uri=requireNotNull(resolver.insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI,values))
+        requireNotNull(resolver.openOutputStream(uri)).use {
+            assertTrue(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it))
+        }
+        bitmap.recycle()
+    }
+
     @Test fun panelScreens() {
         // This is a dedicated synthetic window created by open(), never the capture service.
         val activity=instrumentation.startActivitySync(Intent(context,MainActivity::class.java)
@@ -81,18 +106,15 @@ class OverlayPanelTest {
                 val view=root()
                 val params=view.layoutParams as WindowManager.LayoutParams
                 assertTrue(params.flags and WindowManager.LayoutParams.FLAG_SECURE != 0)
-                // Test fixture only. The production window and manifest stay unchanged.
-                params.flags=params.flags and WindowManager.LayoutParams.FLAG_SECURE.inv()
-                view.context.getSystemService(WindowManager::class.java)!!.updateViewLayout(view,params)
                 assertTrue(header().performLongClick())
             }
-            shot("minimo")
+            panelShot("minimo")
             main { tap(); panel.showResult(reading()) }
-            shot("compacto")
+            panelShot("compacto")
             main { panel.showResult(reading()); tap() }
-            shot("expandido")
+            panelShot("expandido")
             main { scroll().fullScroll(View.FOCUS_DOWN) }
-            shot("detalhes")
+            panelShot("detalhes")
         } finally {
             main { panel.remove(); activity.finish() }
             instrumentation.waitForIdleSync()
