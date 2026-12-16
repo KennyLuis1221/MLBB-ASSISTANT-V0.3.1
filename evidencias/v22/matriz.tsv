@@ -1,0 +1,36 @@
+id	criterio	heroi	inimigos	objetivo	componente	passou
+1	escudo isolado	Claude	Chang'e	Demon Hunter Sword	-	true
+2	cura isolada	Claude	Estes	Sea Halberd	-	true
+3	cura e escudo	Claude	Estes|Chang'e	Sea Halberd	-	true
+4	explosão mágica	Claude	Eudora	Demon Hunter Sword	-	true
+5	magia contínua	Claude	Gord	Demon Hunter Sword	-	true
+6	explosão física	Claude	Saber	Corrosion Scythe	-	true
+7	físico contínuo	Claude	Miya	Demon Hunter Sword	-	true
+8	básicos	Claude	Layla	Demon Hunter Sword	-	true
+9	verdadeiro	Claude	Karrie	Demon Hunter Sword	-	true
+10	controle em dupla	Claude	Tigreal|Atlas	Golden Staff	-	true
+11	proteção aliada	Claude	Miya	Demon Hunter Sword	-	true
+12	iniciação e explosão	Claude	Tigreal|Atlas|Eudora	Tough Boots	-	true
+13	mesma economia	Claude	Miya|Layla	Golden Staff	-	true
+14	dominante	Claude	Eudora|Miya	Valkyrie's Shield	-	true
+15	assistências de suporte	Claude	Estes	Sea Halberd	-	true
+16	híbrido	Claude	Gord|Layla	Golden Staff	-	true
+17	counter dispensável	Claude	Miya	Demon Hunter Sword	-	true
+18	ofensiva	Hanzo	Miya	Golden Staff	-	true
+19	defesa antecipada	Layla	Eudora|Miya	Valkyrie's Shield	-	true
+20	trinca de contato	Claude	Miya	Demon Hunter Sword	-	true
+21	efeito condicional	Claude	Miya	Demon Hunter Sword	-	true
+22	conflito crítico	Claude	Miya	Demon Hunter Sword	-	true
+23	botas duplas	Claude	Miya	Demon Hunter Sword	-	true
+24	sem saldo	Claude	Miya	Demon Hunter Sword	-	true
+25	seis finais	Claude	Miya	-	-	true
+26	armadura inimiga	Claude	Miya	Malefic Roar	-	true
+27	compra própria	Claude	Miya	Corrosion Scythe	-	true
+28	componente	Claude	Miya	Demon Hunter Sword	Vampire Mallet	true
+29	fase tardia	Claude	Miya	Demon Hunter Sword	-	true
+30	parcial	Claude	Miya	Demon Hunter Sword	-	true
+31	contradição	Claude	Miya	-	-	true
+32	revisão dos dados	Claude	Miya	Demon Hunter Sword	-	true
+33	reabertura	Claude	Miya	Demon Hunter Sword	-	true
+34	estabilidade	Claude	Miya	Demon Hunter Sword	-	true
+35	até dois itens	Claude	Miya	Demon Hunter Sword	-	true
