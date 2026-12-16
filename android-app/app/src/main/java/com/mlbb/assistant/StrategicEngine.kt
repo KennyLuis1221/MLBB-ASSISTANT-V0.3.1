@@ -18,7 +18,7 @@ object StrategicEngine {
     data class Recommendation(
         val item: String, val reasons: List<String>, val enemyEvidence: List<String>,
         val remainingCost: Int?, val buyableNow: Boolean?, val componentNow: String?,
-        val inventoryConfirmed: Boolean
+        val inventoryConfirmed: Boolean, val alternative:String?=null
     )
     data class Result(val next:String?,val reason:String,val alternatives:List<String>,val plan:List<String>,
                       val threat:String,val profile:String,val purchase:String?,val evaluated:Int,

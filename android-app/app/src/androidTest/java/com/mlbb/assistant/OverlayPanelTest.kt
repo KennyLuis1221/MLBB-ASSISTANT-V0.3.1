@@ -104,6 +104,18 @@ class OverlayPanelTest {
         }
     }
 
+    @Test fun alternativeIsLabeledInBothViews() = main {
+        val data = reading().copy(item = "Swift Boots", recommendation =
+            StrategicEngine.Recommendation("Swift Boots",emptyList(),emptyList(),710,true,null,true,"Tough Boots"))
+        panel.showResult(data)
+        repeat(2) {
+            val visible = views(root()).filterIsInstance<TextView>().filter { it.isShown }.joinToString { it.text }
+            assertTrue(visible.contains("Alternativa • Tough Boots"))
+            assertFalse(visible.contains("Agora •"))
+            tap()
+        }
+    }
+
     @Test fun minimizeRestoreAndExpand() = main {
         val width = (root().layoutParams as WindowManager.LayoutParams).width
         assertTrue(header().performLongClick())

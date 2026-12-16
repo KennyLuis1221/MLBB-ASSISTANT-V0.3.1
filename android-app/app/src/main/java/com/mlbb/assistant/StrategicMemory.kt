@@ -6,7 +6,7 @@ import kotlin.math.roundToInt
 
 /** Scores are bounded policy utilities, never probabilities or measured damage. */
 object StrategicMemory {
-    const val VERSION = "SME-19.2"
+    const val VERSION = "SME-20.0"
     val anti = setOf("Sea Halberd", "Glowing Wand", "Dominance Ice")
     val onHit = setOf("Demon Hunter Sword", "Golden Staff", "Corrosion Scythe")
     val controls = setOf("Crowd Control", "Control", "Initiator")
@@ -16,6 +16,8 @@ object StrategicMemory {
 
     data class Affinity(val fit: Double, val basic: Boolean, val source: String)
     class Knowledge(db: GameData13.Snapshot) {
+        val skills=db.skills.mapValues { (_,v)->v.map(Collective20::skill) }
+        val effects=db.items.mapValues { (_,i)->Collective20.effects(i) }
         val mechanics = db.heroes.mapValues { (hero,_) ->
             db.skills[hero].orEmpty().flatMap { it.tags }.toSet()
         }
@@ -59,7 +61,10 @@ object StrategicMemory {
 
     private val armorBonus=Regex("""[+](\d+) Physical Defense""")
     data class Risk(val hero: String, val power: Double, val reason: String, val tags: Set<String>, val addedArmor: Int)
-    data class Team(val risks: List<Risk>, val linked: Boolean, val allyCoverage: Double) {
+    data class Team(val risks: List<Risk>, val linked: Boolean, val allyCoverage: Double,
+        val support:Collective20.Profile=Collective20.Profile(emptyList()),
+        val effects:Map<String,Set<Collective20.Effect>> = emptyMap()) {
+        val profile=Collective20.Profile(risks)
         val first get() = risks.firstOrNull()
         val urgent get() = (first?.power ?: 0.0) >= 3.0
         val summary get() = risks.take(2).joinToString(" • ") {
@@ -69,7 +74,7 @@ object StrategicMemory {
     }
 
     fun analyze(db: GameData13.Snapshot, s: StrategicEngine.State): Team {
-        val risks = s.enemies.take(5).mapNotNull { p ->
+        fun assess(players:List<StrategicEngine.Player>) = players.distinctBy{it.hero}.take(5).mapNotNull { p ->
             val h = db.hero(p.hero) ?: return@mapNotNull null
             val items = p.items.mapNotNull { db.items[GameData13.normalizeItem(it)] }
             val tags=items.flatMap { db.knowledge.equipment[it.name].orEmpty() }.toMutableSet()
@@ -77,7 +82,8 @@ object StrategicMemory {
             if (items.count { " HP" in it.bonus } >= 2) tags += "vida"
             if (h.name in sustain || "Regen" in h.traits) tags += "sustentação"
             if (h.traits.any { it in controls } || "stun" in mechanics) tags += "controle"
-            if ("Burst" in h.traits || "Finisher" in h.traits) tags += "explosão"
+            if (h.traits.any { it in controls }) tags+="controle central"
+            if ("Burst" in h.traits || "Finisher" in h.traits && "Marksman" !in h.roles) tags += "explosão"
             if ("Marksman" in h.roles) tags += "ataques básicos"
             if ("true damage" in mechanics) tags += "dano verdadeiro"
             if ("shield" in mechanics) tags += "escudos"
@@ -85,6 +91,17 @@ object StrategicMemory {
             if ("Poke" in h.traits) tags += "desgaste"
             if (h.damage != "Physical") tags += "magia"
             if (h.damage != "Magic") tags += "físico"
+            val skills=db.knowledge.skills[h.name].orEmpty()
+            if ("Tank" in h.roles) tags+="frente"
+            if ("Support" in h.roles && ("escudos" in tags || "sustentação" in tags)) tags+="proteção"
+            if (h.attack=="Ranged") tags+="alcance"
+            if ("Initiator" in h.traits || "Tank" in h.roles && "controle" in tags) tags+="iniciação"
+            if ("Chase" in h.traits || "Charge" in h.traits) tags+="perseguição"
+            if (skills.any{it.source.description.contains("area",true)}) tags+="área"
+            if (skills.any{it.shieldBase!=null}) tags+=listOf("escudos","escudo dimensionado")
+            if (skills.any{it.interval!=null && "magic damage" in it.source.tags}) tags+="periódico"
+            if ("periódico" in tags || skills.any{(it.impacts?:0)>=3 && "magic damage" in it.source.tags}
+                || "ataques básicos" in tags || "Sustained Damage" in h.traits) tags+="contínuo"
             val gold = if (s.ownGold != null && s.ownGold > 0 && p.totalGold != null)
                 (p.totalGold.toDouble()/s.ownGold - 1).coerceIn(-.5,1.5) else 0.0
             val levels = if (p.level != null && s.ownLevel != null) (p.level-s.ownLevel).coerceIn(-4,5) else 0
@@ -102,6 +119,7 @@ object StrategicMemory {
             }
             Risk(h.name,power,reason,tags,items.sumOf { armorBonus.find(it.bonus)?.groupValues?.get(1)?.toIntOrNull() ?: 0 })
         }.sortedWith(compareByDescending<Risk>{it.power}.thenBy{it.hero})
+        val risks=assess(s.enemies)
         val linked = risks.any { a -> "controle" in a.tags && risks.any { b ->
             a.hero != b.hero && "explosão" in b.tags && (db.teammate(a.hero,b.hero,s.rank) ?: 0.0) > 0
         } }
@@ -115,7 +133,7 @@ object StrategicMemory {
                 else -> 0.0
             }
         } ?: 0.0
-        return Team(risks,linked,coverage)
+        return Team(risks,linked,coverage,Collective20.Profile(assess(s.allies)),db.knowledge.effects)
     }
 
     data class Grade(val name:String, val score:Double, val reason:String, val trace:String)
@@ -129,24 +147,8 @@ object StrategicMemory {
             "Dominance Ice" -> if (tank && h.attack=="Melee") 1.0 else .22
             else -> 0.0
         }
-        val responses = team.risks.map { r ->
-            val t=r.tags
-            val protection = if (tank) .9 else if ("Assassin" in h.roles) .4 else .61
-            val need = when {
-                n in anti && "sustentação" in t -> antiFit*(1-team.allyCoverage)
-                n in setOf("Malefic Roar","Malefic Gun") && "armadura" in t && h.damage!="Magic" -> if(n=="Malefic Roar") 1.0 else .76
-                n=="Divine Glaive" && "resistência mágica" in t && h.damage!="Physical" -> 1.0
-                n=="Demon Hunter Sword" && "vida" in t && affinity.basic && h.damage!="Magic" -> .95
-                n=="Valkyrie's Shield" && "magia" in t && "explosão" in t -> protection
-                n=="Blade Armor" && "físico" in t && "ataques básicos" in t -> protection
-                n=="Antique Cuirass" && "físico" in t && "explosão" in t && "ataques básicos" !in t -> protection
-                n=="Tough Boots" && "controle" in t -> if(team.linked) .84 else .48
-                else -> 0.0
-            }
-            r to need
-        }
-        val top = responses.firstOrNull()
-        val focused = top?.takeIf {team.urgent && it.second > 0.0}
+        val effects=team.effects[n]?:Collective20.effects(i)
+        val responses=team.risks.map { r -> r to Collective20.response(effects,r,team,h,affinity,antiFit,i) }
         val collective = if (responses.isEmpty()) 0.0 else responses.sumOf { (r,v) ->
             v*r.power
         } / team.risks.sumOf { it.power }.coerceAtLeast(2.0)
@@ -156,7 +158,10 @@ object StrategicMemory {
             s.magicHint && n=="Valkyrie's Shield" -> .55
             else -> 0.0
         }
-        val priority = (top?.second ?: 0.0) * (((top?.first?.power ?: 0.0)-1)/2).coerceIn(0.0,1.0)
+        val mass=responses.sumOf{it.first.power*it.first.power}.coerceAtLeast(1.0)
+        val priority=responses.sumOf{(r,need)->
+            need*r.power*r.power*((r.power-1)/2).coerceIn(0.0,1.0)
+        }/mass
         val synergy = if(affinity.basic && n in onHit && s.owned.any {it in onHit}) 1.0 else 0.0
         val timing = when {
             quote != null && quote.consumed>0 -> .95
@@ -167,10 +172,17 @@ object StrategicMemory {
         }
         val role = affinity.fit*.5 + reference.coerceIn(0.0,1.0)*.5
         val build = maxOf(synergy,(marginal/12).coerceIn(0.0,1.0))
-        val ally = if(n in anti && responses.any{ it.second>0 }) -team.allyCoverage else 0.0
+        val ally = when {
+            n in anti && team.allyCoverage>0 -> -team.allyCoverage
+            team.support.members.isEmpty() -> 0.0
+            tank && i.category=="Defense" -> team.support.has("ataques básicos")*(1-team.support.has("frente"))
+            i.category=="Attack" && h.damage=="Physical" -> team.support.has("controle")*(1-team.support.has("físico"))
+            i.category=="Magic" && h.damage=="Magic" -> team.support.has("controle")*(1-team.support.has("magia"))
+            else -> 0.0
+        }
         // Opportunity cost when the anti-heal passive has no target in the observed roster.
         val redundant = if(n in anti && !s.healingHint && team.risks.isNotEmpty() && responses.none{it.second>0}) -4.0 else 0.0
-        val urgent = if(focused!=null && focused.second>=.4) .24*focused.second else 0.0
+        val urgent = priority*.24
         // Lower-bound scenario for Breaker on a hit. Only use observed flat armor, no assumed base stats.
         val breaker = if(n=="Malefic Roar" && "0.1%" in i.passiveText && "capped at 30%" in i.passiveText)
             team.risks.maxOfOrNull { minOf(30.0, it.addedArmor*.1) * minOf(1.0,it.power) } ?: 0.0 else 0.0
@@ -179,7 +191,9 @@ object StrategicMemory {
         val why=when {
             target!=null && values[1]+values[2]+values[6]+values[8] >= values[0]*.35 -> {
                 val action = when(n) {
-                    in anti -> "Reduza a sustentação"
+                    in anti -> if("escudos" in target.tags) "Reduza escudos" else "Reduza a sustentação"
+                    "Radiant Armor" -> "Resista a impactos mágicos sucessivos"
+                    "Golden Staff","Corrosion Scythe" -> "Reforce ataques básicos contra a pressão"
                     "Malefic Roar","Malefic Gun" -> "Perfure a armadura"
                     "Divine Glaive" -> "Supere a defesa mágica"
                     "Demon Hunter Sword" -> "Ataque a vida acumulada"
@@ -188,7 +202,12 @@ object StrategicMemory {
                     "Tough Boots" -> "Mitigue controles redutíveis"
                     else -> "Mitigue o dano físico de habilidades"
                 }
-                "$action de ${target.hero} (${target.reason})."
+                when {
+                    team.profile.link("controle","explosão")>0 && n in setOf("Valkyrie's Shield","Antique Cuirass","Tough Boots") ->
+                        "$action de ${target.hero} (${target.reason}) sob risco de controle combinado."
+                    responses.count{it.second>0}>1 && !team.urgent -> "$action da equipe rival."
+                    else -> "$action de ${target.hero} (${target.reason})."
+                }
             }
             quote!=null && quote.consumed>0 -> "Aproveite os componentes já adquiridos para ${affinity.source}."
             synergy>0 -> "Combine efeitos por ataque com seus itens atuais."

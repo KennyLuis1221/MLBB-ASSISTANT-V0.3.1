@@ -5,7 +5,7 @@ assets="$1/android-app/app/src/main/assets"
 src="$1/android-app/app/src/main/java/com/mlbb/assistant"
 base="$(dirname "$0")"
 jar="$(mktemp -d)/checks.jar"
-java -cp "$lib/*" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-reflect -no-stdlib -classpath "$lib/kotlin-stdlib-1.9.23.jar" -d "$jar" "$src"/{GameData13,Patch15,Strategy13,StrategicEngine,Recipe131,Combat132,Effects16,Tactics132,Team15,Loadout14,Draft14,HeroCatalog,ItemReference,DraftRules,BuildCompare14,StrategicMemory,SituationCache}.kt "$base"/{RegressaoBase,Perfis,Cenarios,Sequencia,Progressao}.kt
+java -cp "$lib/*" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler -no-reflect -no-stdlib -classpath "$lib/kotlin-stdlib-1.9.23.jar" -d "$jar" "$src"/{GameData13,Patch15,Strategy13,StrategicEngine,Recipe131,Combat132,Effects16,Tactics132,Team15,Loadout14,Draft14,HeroCatalog,ItemReference,DraftRules,BuildCompare14,StrategicMemory,Collective20,SituationCache}.kt "$base"/{RegressaoBase,Perfis,Cenarios,Sequencia,Progressao}.kt
 java -Xmx1g -cp "$jar:$lib/*" RegressaoBaseKt "$assets/strategy13.tsv"
 java -Xmx1g -cp "$jar:$lib/*" PerfisKt "$assets/strategy13.tsv" "$base/../evidencias"
 java -Xmx1g -cp "$jar:$lib/*" CenariosKt "$assets/strategy13.tsv" > "$base/../evidencias/cenarios_A_J.tsv"

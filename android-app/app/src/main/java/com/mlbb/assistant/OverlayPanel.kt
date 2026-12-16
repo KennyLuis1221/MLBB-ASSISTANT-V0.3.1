@@ -271,7 +271,7 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
         val art=result.players.asSequence().mapNotNull{it.itemImages[result.item]}.firstOrNull()
         itemArt.setImageBitmap(art)
         itemArt.visibility=if(art!=null&&result.draftPicks.isEmpty())View.VISIBLE else View.GONE
-        reason.text=result.reason
+        reason.text=result.reason + result.recommendation?.alternative?.let { "\nAlternativa • $it" }.orEmpty()
         economy.text=result.purchaseDetail
         threats.text=result.threatSummary.ifBlank{"Sem evidência de ameaças"}
         playerRows.removeAllViews()
@@ -323,7 +323,7 @@ class OverlayPanel(serviceContext:Context,private val onPause:()->Unit,private v
             else -> "SME"
         }
         compact.text = if (result.item == null) result.status + age
-            else "$state$age\n${result.item}\n" + result.recommendation?.componentNow?.let { "Agora • $it\n" }.orEmpty() +
+            else "$state$age\n${result.item}\n" + (result.recommendation?.componentNow?.let { "Agora • $it\n" } ?: result.recommendation?.alternative?.let { "Alternativa • $it\n" }).orEmpty() +
                 result.reason.substringBefore('.').take(44)
     }
     private fun refreshAge(result:AnalysisResult) {

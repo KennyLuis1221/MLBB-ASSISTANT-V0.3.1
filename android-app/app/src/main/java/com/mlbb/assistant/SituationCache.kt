@@ -1,6 +1,8 @@
 package com.mlbb.assistant
 
 import java.io.File
+import java.util.zip.GZIPInputStream
+import java.util.zip.GZIPOutputStream
 import com.mlbb.assistant.StrategicMemory.Grade
 
 /** One private file per SHA-256 key. Never stores images or player identifiers. */
@@ -27,7 +29,18 @@ class SituationCache(private val root: File, private val limit: Int = 96,
         val rows=runCatching {
             val file=File(root,key)
             require(file.length() in 1L..65536L && now-file.lastModified() in 0..ttl)
-            val lines=file.readLines()
+            val bytes=GZIPInputStream(file.inputStream().buffered()).use { input ->
+                val buffer=ByteArray(65537)
+                var size=0
+                while(size<buffer.size){
+                    val n=input.read(buffer,size,buffer.size-size)
+                    if(n<0)break
+                    size+=n
+                }
+                require(size<=65536)
+                buffer.copyOf(size)
+            }
+            val lines=bytes.toString(Charsets.UTF_8).lines()
             val payload=lines.drop(1).joinToString("\n")
             require(lines.first()==StrategicMemory.hash(key+payload))
             lines.drop(1).map { line ->
@@ -47,7 +60,9 @@ class SituationCache(private val root: File, private val limit: Int = 96,
             val payload=rows.joinToString("\n") { listOf(it.name,it.score,it.reason,it.trace).joinToString("\t") }
             val temp=File.createTempFile("sme", ".tmp",root)
             try {
-                temp.writeText(StrategicMemory.hash(key+payload)+"\n"+payload)
+                val bytes=(StrategicMemory.hash(key+payload)+"\n"+payload).toByteArray()
+                require(bytes.size<=65536)
+                GZIPOutputStream(temp.outputStream().buffered()).use { it.write(bytes) }
                 check(temp.renameTo(File(root,key)))
             } finally { temp.delete() }
             val now=System.currentTimeMillis()

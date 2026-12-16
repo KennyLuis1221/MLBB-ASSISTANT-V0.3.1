@@ -148,7 +148,7 @@ object Combat132 {
   return hit(Hit(raw,type,critAllowed=true),a,d)?.times(attackRate)
  }
  /** A modest numerical marginal signal, not a simulated skill rotation. Unknown level disables marginal simulation. */
- fun marginal(db:GameData13.Snapshot,hero:String,owned:List<String>,candidate:String,level:Int?,foes:List<StrategicEngine.Player>):Double{
+ fun marginal(db:GameData13.Snapshot,hero:String,owned:List<String>,candidate:String,level:Int?,foes:List<StrategicEngine.Player>,team:StrategicMemory.Team?=null):Double{
   if(level==null||candidate in owned)return 0.0
   val consumed=Recipe131.quote(db,candidate,owned,null)?.consumedIndices?:return 0.0
   val kept=owned.filterIndexed{index,_->index !in consumed}
@@ -156,20 +156,27 @@ object Combat132 {
   val before=stats(db,hero,level,owned)?:return 0.0
   val after=stats(db,hero,level,kept+candidate)?:return 0.0
   val h=db.hero(hero)?:return 0.0
-  val p=foes.mapNotNull{foe->foe.level?.let{stats(db,foe.hero,it,foe.items.take(6))}}
+  val p=foes.mapNotNull{foe->
+   val weight=team?.risks?.find{it.hero==foe.hero}?.power?:1.0
+   foe.level?.let{stats(db,foe.hero,it,foe.items.take(6))}?.let{it to weight}
+  }
   val events=events(db,hero).filter{!it.conditional}.distinctBy{it.skill}
-  val damageGains=p.flatMap{d->events.mapNotNull{e->
+  val damageGains=p.flatMap{(d,w)->events.mapNotNull{e->
    val a=raw(e,before)?.let{hit(Hit(it,e.type),before,d)}
    val b=raw(e,after)?.let{hit(Hit(it,e.type),after,d)}
-   if(a!=null&&b!=null&&a>0)(b-a)/a else null
+   if(a!=null&&b!=null&&a>0)((b-a)/a) to w else null
   }}
   val ehp=listOf(Damage.PHYSICAL,Damage.MAGIC).mapNotNull{t->
    val a=effectiveHP(before,t);val b=effectiveHP(after,t)
    if(a!=null&&b!=null&&a>0)(b-a)/a else null
   }
   val attack=if(h.damage=="Physical"&&before.physical!=null&&after.physical!=null&&before.physical>0)(expectedCrit(after.physical,after)-expectedCrit(before.physical,before))/before.physical else 0.0
-  val off=if(damageGains.isEmpty())attack else damageGains.average()
-  val def=if(ehp.isEmpty())0.0 else ehp.average()
+  val off=if(damageGains.isEmpty())attack else damageGains.sumOf{it.first*it.second}/damageGains.sumOf{it.second}
+  val def=if(ehp.size!=2 || team==null || team.risks.isEmpty())ehp.average().takeIf{it.isFinite()}?:0.0 else {
+   val physical=team.profile.has("físico")
+   val magic=team.profile.has("magia")
+   (ehp[0]*physical+ehp[1]*magic)/(physical+magic).coerceAtLeast(1.0)
+  }
   val tank="Tank" in h.roles||"Support" in h.roles
   return (if(tank)off*3+def*12 else off*12+def*3).coerceIn(-5.0,12.0)
  }

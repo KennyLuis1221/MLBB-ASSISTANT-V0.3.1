@@ -100,7 +100,8 @@ object Strategy13 {
  }
 
  fun waiting(reason:String)=StrategicEngine.Result(null,reason,emptyList(),emptyList(),"","SME",null,0)
- fun recommend(input:StrategicEngine.State, memory:SituationCache?=null, incumbent:String?=null):StrategicEngine.Result {
+ data class Search(val width:Int=5,val fanout:Int=6,val pool:Set<String>?=null)
+ fun recommend(input:StrategicEngine.State, memory:SituationCache?=null, incumbent:String?=null,search:Search=Search()):StrategicEngine.Result {
   fun ordered(players:List<StrategicEngine.Player>)=players.map{it.copy(items=it.items.sorted())}.sortedBy{it.toString()}
   val s=input.copy(enemies=ordered(input.enemies),allies=ordered(input.allies),owned=input.owned.sorted())
   val db=GameData13.current?:return waiting("Catálogo indisponível")
@@ -119,13 +120,12 @@ object Strategy13 {
   val builds=ranked.ifEmpty{sameLane}.ifEmpty{allBuilds.filter{it.rank=="all"}}
   val seeds=(builds.filter{it.type=="played"}.sortedByDescending{it.frequency}.take(6)+
     builds.filter{it.type in setOf("guide","curated")}.take(4)).ifEmpty{builds.take(8)}
-  val skillTags=db.skills[h.name].orEmpty().flatMap{it.tags}.toSet()
   val collectiveStart=System.nanoTime()
   val team=StrategicMemory.analyze(db,s)
   memory?.teamUs=(System.nanoTime()-collectiveStart)/1000
   val rows=db.knowledge.rows.getValue(h.name)
   val eligibleItems=db.items.values.filter { i ->
-    eligible(db,i) && i.price!=null && (seeds.any{i.name in it.items} ||
+    (search.pool==null || i.name in search.pool) && eligible(db,i) && i.price!=null && (seeds.any{i.name in it.items} ||
       !(h.damage=="Magic" && i.category=="Attack" && "Physical Attack" in i.bonus && "Adaptive" !in i.bonus ||
         h.damage=="Physical" && "Support" !in h.roles && i.category=="Magic" && "Magic Power" in i.bonus))
   }
@@ -134,12 +134,16 @@ object Strategy13 {
     grades.map{it.name}.sorted()==eligibleItems.map{it.name}.sorted()
   } else null
   val simulationStart=System.nanoTime()
-  val candidates=loaded ?: eligibleItems.map { i ->
+  val references=eligibleItems.associate { i ->
     val reference=seeds.maxOfOrNull { b ->
       val pos=b.items.indexOf(i.name)
       if(pos<0)0.0 else (1-.12*pos)*(if(b.type=="played")1.0 else .85)
     } ?: 0.0
-    val gain=Combat132.marginal(db,h.name,owned,i.name,s.ownLevel,s.enemies)
+    i.name to reference
+  }
+  val candidates=loaded ?: eligibleItems.map { i ->
+    val reference=references.getValue(i.name)
+    val gain=Combat132.marginal(db,h.name,owned,i.name,s.ownLevel,s.enemies,team)
     val quote=if(s.inventoryKnown&&!unknown)Recipe131.quote(db,i.name,owned,s.budget)else null
     StrategicMemory.grade(team,h,i,rows.getValue(i.name),s,reference,gain,quote)
   }.sortedWith(compareByDescending<StrategicMemory.Grade>{it.score}.thenBy{it.name}).also{
@@ -170,24 +174,39 @@ object Strategy13 {
    if (owned.size < 6) return Recipe131.quote(db,name,owned,null)!=null
    return !unknown && firstQuotes.getOrPut(name) { Recipe131.quote(db,name,owned,null) }?.consumed?.let { it > 0 } == true
   }
-  data class Path(val items:List<String>,val score:Double)
-  var beam=listOf(Path(emptyList(),0.0));var evaluated=0
+  data class Path(val items:List<String>,val stock:List<String>,val score:Double)
+  var beam=listOf(Path(emptyList(),owned,0.0))
+  var evaluated=0
+  val memo=mutableMapOf<Pair<List<String>,String>,Double>()
   for(depth in 0 until (6-full.size).coerceAtLeast(0)){
-   val next=beam.flatMap{path->candidates.filter{valid(it.name,full+path.items)&&
-    (depth!=0||canStart(it.name))}.map{c->
-    evaluated++
-    val combo=if(c.name in setOf("Golden Staff","Demon Hunter Sword","Corrosion Scythe")&&path.items.any{it in setOf("Golden Staff","Demon Hunter Sword","Corrosion Scythe")}&&"basic attack" in skillTags)6.0 else 0.0
-    val continuity=if(depth==0 && !team.urgent && incumbent==c.name) 2.0 else 0.0
-    Path(path.items+c.name,path.score+(c.score+combo+continuity)/(1+depth*.65))
-   }}
+   val next=beam.flatMap { path ->
+    val stock=path.stock
+    val choices=candidates.asSequence().filter{valid(it.name,stock)}
+    val shortlist=if(depth==0)choices.toList() else choices.take(search.fanout).toList()
+    shortlist.mapNotNull { c ->
+     val q=Recipe131.quote(db,c.name,stock,null)?:return@mapNotNull null
+     if(stock.size==6 && q.consumed==0)return@mapNotNull null
+     evaluated++
+     val value=if(depth==0)c.score else memo.getOrPut(stock to c.name){
+      val state=s.copy(owned=stock,budget=null,prices=emptyMap())
+      val gain=Combat132.marginal(db,h.name,stock,c.name,s.ownLevel,s.enemies,team)
+      StrategicMemory.grade(team,h,db.items.getValue(c.name),rows.getValue(c.name),state,
+       references.getValue(c.name),gain,q).score
+     }
+     val after=(stock.filterIndexed{idx,_->idx !in q.consumedIndices}+c.name).sorted()
+     val continuity=if(depth==0 && !team.urgent && incumbent==c.name)2.0 else 0.0
+     Path(path.items+c.name,after,path.score+(value+continuity)/(1+depth*.85))
+    }
+   }
    if(next.isEmpty())break
-   beam=next.sortedWith(compareByDescending<Path>{it.score}.thenBy{it.items.joinToString("|")}).take(24)
+   beam=next.sortedWith(compareByDescending<Path>{it.score}.thenBy{it.items.joinToString("|")})
+     .distinctBy{it.stock}.take(search.width)
   }
   val comparisonTargets=s.enemies.filter{it.level!=null}.take(5)
   val evaluatedBuilds=if(comparisonTargets.isNotEmpty()&&s.ownLevel!=null&&beam.first().items.isNotEmpty())
-      BuildCompare14.rank(db,h.name,s.ownLevel,beam.map{full+it.items},comparisonTargets).associateBy{it.items}
+      BuildCompare14.rank(db,h.name,s.ownLevel,beam.map{it.stock},comparisonTargets).associateBy{it.items}
       else emptyMap()
-  fun pathScore(p:Path)=p.score+(evaluatedBuilds[full+p.items]?.score?.coerceIn(-10.0,20.0)?:0.0)
+  fun pathScore(p:Path)=p.score+(evaluatedBuilds[p.stock]?.score?.coerceIn(-10.0,20.0)?:0.0)
   val orderedPaths=beam.sortedWith(compareByDescending<Path>{pathScore(it)}.thenBy{it.items.joinToString("|")})
   val path=orderedPaths.first().items
   val runner=orderedPaths.firstOrNull { it.items.firstOrNull()!=path.firstOrNull() }
@@ -199,11 +218,17 @@ object Strategy13 {
   val reason=(choice?.reason?: "Sem compra válida").trimEnd('.')+
    (if(!s.inventoryKnown||unknown)". Inventário parcial: sugestão provisória" else "")+". Dados comunitários "+db.date+"; não certificados pelo patch."
   val alternatives = candidates.filter { valid(it.name, full) && it.name != next }.partition { canStart(it.name) }
+  val alternative=runner?.items?.firstOrNull()?.takeIf { other ->
+    decision?.component==null && choice!=null && s.inventoryKnown && team.risks.size>=2 &&
+    pathMargin!=null && pathMargin in 0..180 && db.items[other]?.category!=db.items[next]?.category &&
+    alternatives.first.any{it.name==other && abs(it.score-choice.score)<=3 && it.reason!=choice.reason} &&
+    s.budget?.let{cash->Recipe131.quote(db,other,owned,cash)?.cost?.let{it<=cash}==true}==true
+  }
   val explanation = if (choice == null) null else StrategicEngine.Recommendation(
       item = choice.name, reasons = listOf(choice.reason), enemyEvidence = foes.map { it.first.name },
       remainingCost = decision?.remaining, buyableNow = decision?.remaining?.let { cost ->
           s.budget?.let { it >= cost && canStart(choice.name) }
-      }, componentNow = decision?.component, inventoryConfirmed = s.inventoryKnown && !unknown)
+      }, componentNow = decision?.component, alternative=alternative, inventoryConfirmed = s.inventoryKnown && !unknown)
   return StrategicEngine.Result(next,reason,alternatives.first.take(3).map{it.name},(full+path).take(6),threatText,
     if(seeds.isEmpty())"Perfil factual + regras, sem build observada" else "Perfil factual + "+seeds.size+" builds de referência; "+seeds.first().rank+"/"+seeds.first().lane,purchase,evaluated,
     explanation, alternatives.second.take(3).map { it.name },

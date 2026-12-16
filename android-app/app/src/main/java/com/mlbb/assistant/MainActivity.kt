@@ -115,7 +115,7 @@ class MainActivity : Activity() {
         }
         ui.addView(consentBox)
         ui.addView(button("▶  INICIAR ANÁLISE OFFLINE", true) { startCapture() })
-        ui.addView(label("SME 0.19 • leitura e decisão no aparelho",12,muted))
+        ui.addView(label("SME 0.20 • leitura e decisão no aparelho",12,muted))
         ui.addView(space(11))
         ui.addView(button("♜  SUGESTÃO DE PERSONAGEM") { showDraft() })
         ui.addView(space(9))
